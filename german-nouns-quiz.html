@@ -10,23 +10,23 @@
 <style>
 :root{
   --bg:#EEF1F6; --surface:#FFFFFF; --ink:#18202E; --muted:#5A6577; --line:#D5DBE5;
-  --der:#2453C9; --die:#C8323F; --das:#1A8A57; --verb:#B8640B;
-  --der-soft:#E3EAFB; --die-soft:#FBE5E7; --das-soft:#E1F3EA; --verb-soft:#FBEEDD;
+  --der:#2453C9; --die:#C8323F; --das:#1A8A57; --verb:#B8640B; --pron:#7A3FC4;
+  --der-soft:#E3EAFB; --die-soft:#FBE5E7; --das-soft:#E1F3EA; --verb-soft:#FBEEDD; --pron-soft:#EFE6FA;
   --focus:#E0A100;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#121722; --surface:#1B2230; --ink:#E9EDF4; --muted:#9AA5B8; --line:#2E3747;
-    --der:#7C9EF5; --die:#F27984; --das:#5CCB95; --verb:#F0A656;
-    --der-soft:#1E2A47; --die-soft:#3A1E24; --das-soft:#173226; --verb-soft:#3A2A16;
+    --der:#7C9EF5; --die:#F27984; --das:#5CCB95; --verb:#F0A656; --pron:#C3A3F7;
+    --der-soft:#1E2A47; --die-soft:#3A1E24; --das-soft:#173226; --verb-soft:#3A2A16; --pron-soft:#2D2342;
     --focus:#F2C14E; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#121722; --surface:#1B2230; --ink:#E9EDF4; --muted:#9AA5B8; --line:#2E3747;
-  --der:#7C9EF5; --die:#F27984; --das:#5CCB95; --verb:#F0A656;
-  --der-soft:#1E2A47; --die-soft:#3A1E24; --das-soft:#173226; --verb-soft:#3A2A16;
+  --der:#7C9EF5; --die:#F27984; --das:#5CCB95; --verb:#F0A656; --pron:#C3A3F7;
+  --der-soft:#1E2A47; --die-soft:#3A1E24; --das-soft:#173226; --verb-soft:#3A2A16; --pron-soft:#2D2342;
   --focus:#F2C14E; color-scheme:dark;
 }
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -39,7 +39,7 @@ header{margin-bottom:18px}
 .logo{font-weight:800;font-size:clamp(32px,7vw,46px);line-height:1;letter-spacing:-0.025em;margin:0}
 .flag{display:flex;gap:4px;margin:10px 0 0}
 .flag i{display:block;height:5px;width:34px;border-radius:3px}
-.flag i:nth-child(1){background:var(--der)} .flag i:nth-child(2){background:var(--die)} .flag i:nth-child(3){background:var(--das)} .flag i:nth-child(4){background:var(--verb)}
+.flag i:nth-child(1){background:var(--der)} .flag i:nth-child(2){background:var(--die)} .flag i:nth-child(3){background:var(--das)} .flag i:nth-child(4){background:var(--verb)} .flag i:nth-child(5){background:var(--pron)}
 .sub{color:var(--muted);margin:10px 0 0;font-size:15px}
 /* modules */
 .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 0}
@@ -48,7 +48,7 @@ header{margin-bottom:18px}
 .mod span{font-size:14px;color:var(--muted)}
 .mod[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -5px 0 var(--accent,var(--ink))}
 .mod.soon{border-style:dashed;cursor:default;opacity:.7}
-.mod[data-mod="nouns"]{--accent:var(--der)} .mod[data-mod="verbs"]{--accent:var(--verb)}
+.mod[data-mod="nouns"]{--accent:var(--der)} .mod[data-mod="verbs"]{--accent:var(--verb)} .mod[data-mod="pron"]{--accent:var(--pron)}
 .subnav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px}
 .subnav button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 16px;border-radius:999px;cursor:pointer}
 .subnav button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -64,13 +64,13 @@ h2{font-size:22px;margin:0 0 4px;font-weight:800;letter-spacing:-0.01em}
 .chiplabel{flex-basis:100%;font-size:14px;font-weight:600;color:var(--muted);margin:12px 0 0}
 .chiplabel small{font-weight:400}
 .rulehint{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border-left:5px solid var(--line)}
-.rulehint.r-der{border-left-color:var(--der)} .rulehint.r-die{border-left-color:var(--die)} .rulehint.r-das{border-left-color:var(--das)} .rulehint.r-verb{border-left-color:var(--verb)}
+.rulehint.r-der{border-left-color:var(--der)} .rulehint.r-die{border-left-color:var(--die)} .rulehint.r-das{border-left-color:var(--das)} .rulehint.r-verb{border-left-color:var(--verb)} .rulehint.r-pron{border-left-color:var(--pron)}
 .rulehint p{margin:2px 0;font-size:15.5px}
 .rulehint .rh-title{font-weight:600}
 .rulehint .rh-tag{font-weight:800}
 .rulehint small{color:var(--muted);font-weight:400}
 .rtag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;color:var(--muted);white-space:nowrap}
-.rtag.r-der{color:var(--der);border-color:var(--der)} .rtag.r-die{color:var(--die);border-color:var(--die)} .rtag.r-das{color:var(--das);border-color:var(--das)} .rtag.r-verb{color:var(--verb);border-color:var(--verb)}
+.rtag.r-der{color:var(--der);border-color:var(--der)} .rtag.r-die{color:var(--die);border-color:var(--die)} .rtag.r-das{color:var(--das);border-color:var(--das)} .rtag.r-verb{color:var(--verb);border-color:var(--verb)} .rtag.r-pron{color:var(--pron);border-color:var(--pron)}
 .rtag.exc{border-style:dashed}
 .section-title{font-size:22px;font-weight:800;margin:30px 0 0;letter-spacing:-0.01em}
 .section-sub{color:var(--muted);margin:2px 0 0;font-size:15px}
@@ -168,15 +168,15 @@ details.vrow .vbody{padding:0 4px 16px}
 .rgroup{font-size:21px;font-weight:800;margin:32px 0 4px;letter-spacing:-0.01em}
 .rgroup-sub{color:var(--muted);margin:0 0 12px;font-size:15px}
 .rule{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin-bottom:12px}
-.rule.r-der{border-left-color:var(--der)} .rule.r-die{border-left-color:var(--die)} .rule.r-das{border-left-color:var(--das)} .rule.r-verb{border-left-color:var(--verb)}
+.rule.r-der{border-left-color:var(--der)} .rule.r-die{border-left-color:var(--die)} .rule.r-das{border-left-color:var(--das)} .rule.r-verb{border-left-color:var(--verb)} .rule.r-pron{border-left-color:var(--pron)}
 .rhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .badge{font-weight:800;font-size:24px;letter-spacing:-0.02em}
-.r-der .badge{color:var(--der)} .r-die .badge{color:var(--die)} .r-das .badge{color:var(--das)} .r-verb .badge{color:var(--verb)}
+.r-der .badge{color:var(--der)} .r-die .badge{color:var(--die)} .r-das .badge{color:var(--das)} .r-verb .badge{color:var(--verb)} .r-pron .badge{color:var(--pron)}
 .rart{font-size:20px}
 .rule h3{margin:4px 0 4px;font-size:17px}
 .rule p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
 .rule .lesson p,.rule .lesson li{color:var(--ink)}
-.rule .lesson ul{margin:0 0 12px;padding-left:20px}
+.rule .lesson ul,.rule .lesson ol{margin:0 0 12px;padding-left:20px}
 .rule .lesson li{margin:3px 0;font-size:15.5px}
 .exs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .exs.col{flex-direction:column;align-items:flex-start}
@@ -191,6 +191,7 @@ details.vrow .vbody{padding:0 4px 16px}
 .seg.big,.rule .board .seg.big{font-size:21px;font-weight:600}
 .seg.todo{opacity:.28}
 .seg.now{background:var(--verb-soft)}
+.r-pron .seg.now{background:var(--pron-soft)} .r-pron .de{color:var(--pron)} .r-pron .lprog span{background:var(--pron)}
 .seg.turn,.rule .board .seg.turn{color:var(--muted);font-style:italic}
 .de.art-der{color:var(--der)} .de.art-die{color:var(--die)} .de.art-das{color:var(--das)}
 .tmode{margin:18px 0 0}
@@ -213,7 +214,7 @@ footer{color:var(--muted);font-size:13px;margin-top:34px}
 <div class="wrap">
   <header>
     <h1 class="logo">Deutsch üben</h1>
-    <div class="flag" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="flag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <p class="sub">Everyday German with English and Bangla meanings. Pick a topic, learn the rules, then test yourself.</p>
     <div class="mods" id="mods"></div>
   </header>
@@ -280,9 +281,53 @@ footer{color:var(--muted);font-size:13px;margin-top:34px}
   <!-- ===== VERBS: LEARN ===== -->
   <section id="vlearn" hidden></section>
 
+  <!-- ===== PRONOUNS ===== -->
+  <section id="plearn" hidden></section>
+  <section id="pteach" hidden></section>
+  <section id="psetup" class="panel" hidden>
+    <h2>Pronouns quiz</h2>
+    <div class="field">
+      <p>What do you want to practise?</p>
+      <div class="chips" data-key="pmode">
+        <button class="chip" data-v="exam">Exam-style: everything mixed</button>
+        <button class="chip" data-v="forms">The pronoun table <small>(mich, mir, mein …)</small></button>
+        <button class="chip" data-v="nom">ich, du, er … and er/sie/es for things</button>
+        <button class="chip" data-v="akk">Akkusativ <small>(mich, dich, ihn …)</small></button>
+        <button class="chip" data-v="dat">Dativ <small>(mir, dir, ihm …)</small></button>
+        <button class="chip" data-v="poss">my, your, his <small>(mein, dein, sein …)</small></button>
+        <button class="chip" data-v="more">es, man, wer/wen/wem, sich, nichts …</button>
+      </div>
+      <p class="hint" id="pHint"></p>
+    </div>
+    <div class="field">
+      <p>Number of questions</p>
+      <div class="chips" data-key="count">
+        <button class="chip" data-v="10">10</button>
+        <button class="chip" data-v="20">20</button>
+        <button class="chip" data-v="50">50</button>
+        <button class="chip" data-v="all">All</button>
+      </div>
+    </div>
+    <div class="field">
+      <p>Pronunciation</p>
+      <div class="chips" data-key="auto">
+        <button class="chip" data-v="on">Read the answer aloud automatically</button>
+        <button class="chip" data-v="off">Only when I tap it</button>
+      </div>
+      <div class="chips" data-key="rate" style="margin-top:8px">
+        <button class="chip" data-v="normal">Normal speed</button>
+        <button class="chip" data-v="slow">Slow</button>
+      </div>
+      <div class="voiceHint"></div>
+    </div>
+    <div class="row"><button class="btn" id="pStartBtn">Start quiz</button></div>
+    <p class="hint">Each question is a sentence like the ones in the exam. After you answer, you’ll see the rule and hear the full sentence.</p>
+  </section>
+
   <!-- ===== TEACHER (filled by openTeach) ===== -->
   <section id="vteach" hidden></section>
   <section id="nteach" hidden></section>
+  <!-- pteach sits with the pronoun sections -->
 
   <!-- ===== VERBS: SETUP ===== -->
   <section id="vsetup" class="panel" hidden>
@@ -1180,7 +1225,7 @@ const VRAW = `1|sein|to be|হওয়া / থাকা|sein|gewesen|H|||Ich b
 
 /* ===================== shared helpers ===================== */
 const $ = id => document.getElementById(id);
-const S = {mode:"article",lang:"en",cats:new Set(CATS.map((_,i)=>i)),count:"20",auto:"on",rate:"normal",vmode:"present",vset:"all"};
+const S = {mode:"article",lang:"en",cats:new Set(CATS.map((_,i)=>i)),count:"20",auto:"on",rate:"normal",vmode:"present",vset:"all",pmode:"exam"};
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 const mean = w => S.lang==="en" ? w.en : w.bn;
@@ -1199,6 +1244,7 @@ document.addEventListener("click",e=>{
   const key=b.parentElement.dataset.key; S[key]=b.dataset.v; syncChips();
   if(key==="mode") renderCats();
   if(key==="vmode"||key==="vset") renderVHint();
+  if(key==="pmode") renderPHint();
 });
 
 /* ---------- voice ---------- */
@@ -1382,12 +1428,12 @@ function renderNextLesson(){
 $("rNext").addEventListener("click",e=>{
   const b=e.target.closest("[data-nx]"); if(!b || !quizFrom) return;
   const cid=quizFrom.cid, i=+b.dataset.nx, play = i!==quizFrom.i;
-  if(cid!=="nouns") tVmode=cid;
-  show(cid==="nouns" ? "nteach" : "vteach");
+  if(cid==="vrules"||cid==="verbs") tVmode=cid;
+  show(cid==="nouns" ? "nteach" : cid==="pron" ? "pteach" : "vteach");
   goLesson(i);
   if(play) playStep();
 });
-$("newBtn").onclick=()=>show(quizMod==="verbs"?"vsetup":"setup");
+$("newBtn").onclick=()=>show({verbs:"vsetup",pron:"psetup"}[quizMod]||"setup");
 
 /* ===================== NOUNS & WORDS module ===================== */
 
@@ -2039,7 +2085,7 @@ function nounCourse(){
   return {id:"nouns", unit:"Lesson", groups:["Getting started","Rules that always work","Rules that usually work","A weak rule","Everything else"], items};
 }
 const COURSES = {};
-const course = id => COURSES[id] || (COURSES[id] = id==="nouns" ? nounCourse() : id==="verbs" ? verbCourse() : ruleCourse());
+const course = id => COURSES[id] || (COURSES[id] = id==="nouns" ? nounCourse() : id==="verbs" ? verbCourse() : id==="pron" ? pronCourse() : ruleCourse());
 
 /* ---- player ---- */
 const T = {cid:"vrules", i:0, s:0, k:-1, run:0, playing:false, end:false}, TPOS = {};
@@ -2128,14 +2174,15 @@ function renderTeach(){
   renderTeachBoard();
 }
 function openTeach(sec){
-  const cid = sec==="nteach" ? "nouns" : tVmode;
+  const cid = sec==="nteach" ? "nouns" : sec==="pteach" ? "pron" : tVmode;
   if(T.cid!==cid){ TPOS[T.cid]={i:T.i,s:T.s}; stopLecture(); T.cid=cid; const p=TPOS[cid]||{i:0,s:0}; T.i=p.i; T.s=p.s; T.end=false; }
-  $(sec==="nteach" ? "vteach" : "nteach").innerHTML = "";
-  const nouns = sec==="nteach";
+  ["vteach","nteach","pteach"].forEach(x=>{ if(x!==sec) $(x).innerHTML = ""; });
+  const nouns = sec==="nteach", pron = sec==="pteach";
   $(sec).innerHTML = `<div class="golden"><h2>Your German teacher</h2><p>${nouns
       ? "I’ll explain the der, die and das rules out loud, one by one, as if you’re starting from zero."
+      : pron ? "I’ll explain every pronoun you need for A1 out loud, step by step, as if you’re starting from zero."
       : "I’ll explain everything out loud, step by step, as if you’re starting from zero."} When you see “Your turn”, say the German out loud. Tap any coloured word to hear it again.</p></div>
-    ${nouns ? "" : `<div class="chips tmode" role="group" aria-label="What to learn"><button class="chip" data-tmode="vrules" aria-pressed="${tVmode==="vrules"}">Verb rules</button><button class="chip" data-tmode="verbs" aria-pressed="${tVmode==="verbs"}">Verb by verb</button></div>
+    ${nouns || pron ? "" : `<div class="chips tmode" role="group" aria-label="What to learn"><button class="chip" data-tmode="vrules" aria-pressed="${tVmode==="vrules"}">Verb rules</button><button class="chip" data-tmode="verbs" aria-pressed="${tVmode==="verbs"}">Verb by verb</button></div>
     <p class="hint">${tVmode==="vrules" ? "All the A1 verb rules, in 24 short lessons. Start here." : "All 100 verbs, one at a time: meaning, forms, the rules each one follows, its past form and an example."}</p>`}
     <label class="tlabel" id="tlabel" for="tsel">Lesson</label>
     <select id="tsel" class="lsel"></select>
@@ -2176,7 +2223,7 @@ function teachClick(e){
   else if(b.dataset.tc==="again"){ goLesson(T.i); playStep(); }
   else if(b.dataset.tc==="practise"){ stopLecture(); course(T.cid).items[T.i].pr.run(); quizFrom = {cid:T.cid, i:T.i}; }
 }
-["vteach","nteach"].forEach(id=>{
+["vteach","nteach","pteach"].forEach(id=>{
   $(id).addEventListener("click", teachClick);
   $(id).addEventListener("change", e=>{ if(e.target.id==="tsel") goLesson(+e.target.value); });
 });
@@ -2191,19 +2238,335 @@ function renderVList(){
 }
 $("vsearch").addEventListener("input",renderVList);
 
+
+/* ===================== pronouns module ===================== */
+/* Pronoun table: nominative, English, Bangla, Akkusativ, Dativ, possessive (my, your …) */
+const PT = [
+ ["ich","I","আমি","mich","mir","mein"],
+ ["du","you (one friend)","তুমি","dich","dir","dein"],
+ ["er","he / it (der word)","সে (ছেলে) / এটা","ihn","ihm","sein"],
+ ["sie","she / it (die word)","সে (মেয়ে) / এটা","sie","ihr","ihr"],
+ ["es","it (das word)","এটা","es","ihm","sein"],
+ ["wir","we","আমরা","uns","uns","unser"],
+ ["ihr","you (several friends)","তোমরা","euch","euch","euer"],
+ ["sie","they","তারা","sie","ihnen","ihr"],
+ ["Sie","you (polite)","আপনি / আপনারা","Sie","Ihnen","Ihr"]
+];
+const PCASE = {nom:["Nominativ",0],akk:["Akkusativ",3],dat:["Dativ",4],poss:["possessive (my, your …)",5]};
+/* Exam-style gap sentences: topic|sentence with _|answer|wrong,wrong,wrong|English|why */
+const PRAW = `nom|_ heiße Anna.|Ich|Mich,Mir,Mein|My name is Anna.|ich is the subject, the person doing the action. heiße ends in -e, which goes with ich.
+nom|Woher kommst _?|du|dich,dir,Sie|Where are you from?|kommst ends in -st, which goes with du.
+nom|Das ist Tom. _ wohnt in Berlin.|Er|Sie,Es,Ihn|That’s Tom. He lives in Berlin.|Tom is a man and he is the subject, so use er.
+nom|Das ist Maria. _ ist Lehrerin.|Sie|Er,Ihr,Es|That’s Maria. She’s a teacher.|Maria is a woman and she is the subject, so use sie.
+nom|Peter und ich spielen Fußball. _ spielen jeden Samstag.|Wir|Ihr,Sie,Uns|Peter and I play football. We play every Saturday.|Peter und ich means we: wir.
+nom|Anna und Tom, wo wohnt _?|ihr|du,Sie,euch|Anna and Tom, where do you live?|You are talking to two friends, so use ihr. The verb ends in -t: ihr wohnt.
+nom|Frau Müller, wie heißen _?|Sie|du,ihr,sie|Mrs Müller, what’s your name?|Frau Müller is someone you don’t know well, so use the polite Sie with a capital S.
+nom|Meine Eltern kommen aus Indien. _ sprechen Hindi.|Sie|Er,Wir,Ihr|My parents come from India. They speak Hindi.|Meine Eltern means they: sie. At the start of a sentence it is written with a capital S.
+nom|Entschuldigung, sprechen _ Englisch?|Sie|du,ihr,er|Excuse me, do you speak English?|A polite question to a stranger uses Sie.
+nom|Liebe Sara, wie geht es dir? _ bin jetzt in Berlin.|Ich|Mich,Mir,Er|Dear Sara, how are you? I’m in Berlin now.|bin only goes with ich.
+thing|Der Tisch ist neu. _ kostet 80 Euro.|Er|Sie,Es,Ihn|The table is new. It costs 80 euros.|der Tisch → er. German uses er, sie and es for things too, following the article.
+thing|Die Lampe ist schön. _ ist aus Italien.|Sie|Er,Es,Ihr|The lamp is nice. It’s from Italy.|die Lampe → sie.
+thing|Das Auto ist alt, aber _ fährt gut.|es|er,sie,ihn|The car is old, but it runs well.|das Auto → es.
+thing|Wo ist mein Handy? Ich finde _ nicht.|es|er,sie,ihn|Where’s my phone? I can’t find it.|das Handy → es. In the Akkusativ, es stays es.
+thing|Ich habe einen neuen Computer. Ich finde _ super.|ihn|er,es,ihm|I have a new computer. I think it’s great.|der Computer is the object (Akkusativ), so er becomes ihn.
+thing|Wie findest du die Jacke? – Ich finde _ toll.|sie|er,ihn,ihr|What do you think of the jacket? – I think it’s great.|die Jacke → sie. In the Akkusativ, sie stays sie.
+thing|Die Kinder spielen. _ sind im Garten.|Sie|Er,Es,Ihr|The children are playing. They’re in the garden.|Plural words (die Kinder) → sie.
+thing|Der Kaffee ist kalt. Ich trinke _ nicht.|ihn|er,es,ihm|The coffee is cold. I’m not drinking it.|der Kaffee is the object (Akkusativ), so er becomes ihn.
+akk|Ich liebe _.|dich|dir,du,dein|I love you.|lieben takes an Akkusativ object: du → dich.
+akk|Kennst du _? Ich bin Paul.|mich|mir,ich,mein|Do you know me? I’m Paul.|kennen takes an Akkusativ object: ich → mich.
+akk|Wo ist Peter? Ich sehe _ nicht.|ihn|ihm,er,sein|Where’s Peter? I can’t see him.|sehen takes an Akkusativ object: er → ihn. er is the only one that changes a lot.
+akk|Ich rufe _ morgen an, Frau Weber.|Sie|Ihnen,ihr,dich|I’ll call you tomorrow, Mrs Weber.|anrufen takes an Akkusativ object. The polite Sie stays Sie.
+akk|Wir besuchen _ am Sonntag, Oma!|dich|dir,du,euch|We’ll visit you on Sunday, Grandma!|besuchen takes an Akkusativ object: du → dich.
+akk|Kommt ihr zur Party? Wir laden _ ein.|euch|ihr,uns,dich|Are you coming to the party? We’re inviting you.|einladen takes an Akkusativ object: ihr → euch.
+akk|Das Geschenk ist für _, Mama.|dich|dir,du,deine|The present is for you, Mum.|für always takes the Akkusativ: du → dich.
+akk|Ohne _ gehe ich nicht!|dich|dir,du,dein|I’m not going without you!|ohne always takes the Akkusativ: du → dich.
+akk|Lisa ist nett. Ich mag _.|sie|ihr,ihn,es|Lisa is nice. I like her.|mögen takes an Akkusativ object. sie stays sie.
+akk|Wir sind am Bahnhof. Holst du _ ab?|uns|wir,unser,euch|We’re at the station. Will you pick us up?|abholen takes an Akkusativ object: wir → uns.
+dat|Kannst du _ helfen?|mir|mich,ich,mein|Can you help me?|helfen always takes the Dativ: ich → mir.
+dat|Wie geht es _?|dir|dich,du,dein|How are you? (to a friend)|In “Wie geht es …?” the person is in the Dativ: du → dir.
+dat|Wie geht es _, Herr Schmidt?|Ihnen|Sie,ihnen,Ihr|How are you, Mr Schmidt?|The polite Dativ is Ihnen, with a capital I.
+dat|Das Essen schmeckt _ sehr gut.|mir|mich,ich,mein|I like the food a lot.|schmecken takes the Dativ: ich → mir.
+dat|Gefällt _ die Stadt?|dir|dich,du,deine|Do you like the city?|gefallen takes the Dativ: du → dir.
+dat|Gehört das Buch Paul? – Ja, es gehört _.|ihm|ihn,er,sein|Does the book belong to Paul? – Yes, it belongs to him.|gehören takes the Dativ: er → ihm.
+dat|Vielen Dank, Anna! Ich danke _ für die Hilfe.|dir|dich,du,ihr|Thank you, Anna! Thanks for your help.|danken takes the Dativ: du → dir.
+dat|Ich fahre mit _ nach Hamburg.|ihm|ihn,er,sein|I’m going to Hamburg with him.|mit always takes the Dativ: er → ihm.
+dat|Meine Freundin hat Geburtstag. Ich schenke _ Blumen.|ihr|sie,ihn,ihm|It’s my friend’s birthday. I’m giving her flowers.|With schenken, the person who gets something is in the Dativ: sie → ihr.
+dat|Wir möchten das Foto sehen. Kannst du _ das Foto zeigen?|uns|wir,unser,euch|We’d like to see the photo. Can you show us the photo?|With zeigen, the person you show it to is in the Dativ: wir → uns.
+dat|Die Kinder haben Hunger. Ich gebe _ Brot.|ihnen|sie,ihr,Ihnen|The children are hungry. I’m giving them bread.|With geben, the person who gets something is in the Dativ: sie (they) → ihnen.
+dat|Lieber Ben, leider kann ich nicht kommen. Ich schreibe _ morgen wieder.|dir|dich,du,dein|Dear Ben, unfortunately I can’t come. I’ll write to you again tomorrow.|schreiben: the person you write to is in the Dativ: du → dir.
+dat|Das tut _ leid!|mir|mich,ich,mein|I’m sorry!|A fixed phrase with the Dativ: Das tut mir leid.
+poss|Das ist _ Bruder.|mein|meine,meinen,mir|That’s my brother.|der Bruder as the subject: mein, with no ending.
+poss|Das ist _ Schwester.|meine|mein,meinen,mir|That’s my sister.|die Schwester: meine.
+poss|Wie ist _ Name?|dein|deine,deinen,dir|What’s your name?|der Name as the subject: dein, with no ending.
+poss|Wie ist _ Adresse, bitte?|Ihre|Ihr,deine,Ihnen|What’s your address, please? (polite)|Polite your is Ihr. die Adresse → Ihre.
+poss|Ich suche _ Schlüssel.|meinen|mein,meine,mich|I’m looking for my key.|der Schlüssel is the object (Akkusativ), so mein → meinen.
+poss|Anna und _ Mann haben zwei Kinder.|ihr|sein,ihre,sie|Anna and her husband have two children.|Anna is a woman, so her = ihr. der Mann as the subject: no ending.
+poss|Tom und _ Schwester wohnen in Köln.|seine|sein,ihre,seinen|Tom and his sister live in Cologne.|Tom is a man, so his = sein. die Schwester → seine.
+poss|Herr Braun, ist das _ Tasche?|Ihre|Ihr,seine,deine|Mr Braun, is this your bag?|Polite your is Ihr. die Tasche → Ihre.
+poss|Wir besuchen _ Großeltern.|unsere|unser,unseren,uns|We’re visiting our grandparents.|Plural words → unsere.
+poss|Kinder, wo sind _ Bücher?|eure|euer,euch,ihr|Children, where are your books?|ihr → euer. In the plural it becomes eure (the middle e drops).
+poss|Peter liebt _ Hund.|seinen|sein,seine,ihn|Peter loves his dog.|der Hund is the object (Akkusativ), so sein → seinen.
+poss|Hast du _ Handy dabei?|dein|deinen,deine,dich|Have you got your phone with you?|das Handy → dein. das words never add an ending here.
+poss|Sehr geehrte Damen und Herren, ich möchte _ Termin absagen.|meinen|mein,meine,mich|Dear Sir or Madam, I’d like to cancel my appointment.|der Termin is the object (Akkusativ), so mein → meinen.
+poss|Sehr geehrte Frau Klein, vielen Dank für _ E-Mail.|Ihre|deine,Ihr,Ihnen|Dear Ms Klein, thank you for your email.|A formal email uses Ihr with a capital I. die E-Mail → Ihre.
+poss|Ich wohne mit _ Familie in Dhaka.|meiner|meine,mein,mir|I live in Dhaka with my family.|mit takes the Dativ, and die Familie → meiner.
+es|_ regnet heute.|Es|Er,Sie,Man|It’s raining today.|Weather always uses es: es regnet, es schneit.
+es|Wie spät ist _?|es|er,sie,man|What time is it?|Times use es: Es ist drei Uhr.
+es|In meiner Stadt gibt _ einen Park.|es|er,sie,man|There’s a park in my town.|“There is” is es gibt, always with es.
+es|Wie geht _ dir?|es|er,du,sie|How are you?|A fixed phrase: Wie geht es dir?
+man|Hier darf _ nicht parken.|man|wir,ihr,Mann|You’re not allowed to park here.|man means people in general and takes the er form of the verb: man darf. It is not Mann (man).
+man|Wie sagt _ das auf Deutsch?|man|wir,ihr,Mann|How do you say that in German?|man means people in general and takes the er form of the verb: man sagt.
+wer|_ ist das? – Das ist meine Mutter.|Wer|Wen,Wem,Was|Who’s that? – That’s my mother.|Asking about a person who is the subject: wer.
+wer|_ machst du am Wochenende?|Was|Wer,Wen,Wem|What are you doing at the weekend?|Asking about a thing or an action: was.
+wer|_ besuchst du? – Meine Oma.|Wen|Wer,Wem,Was|Who are you visiting? – My grandma.|besuchen takes the Akkusativ, so who becomes wen.
+wer|_ hilfst du? – Meinem Bruder.|Wem|Wen,Wer,Was|Who are you helping? – My brother.|helfen takes the Dativ, so who becomes wem.
+wer|_ Farbe magst du? – Blau.|Welche|Welcher,Welches,Was|Which colour do you like? – Blue.|welcher works like der, die, das. die Farbe → welche.
+refl|Ich freue _ auf das Wochenende.|mich|mir,ich,sich|I’m looking forward to the weekend.|sich freuen: ich → mich.
+refl|Darf ich _ vorstellen? Ich bin Ali.|mich|mir,sich,ich|May I introduce myself? I’m Ali.|sich vorstellen: ich → mich.
+refl|Wie fühlst du _?|dich|dir,sich,du|How do you feel?|sich fühlen: du → dich.
+refl|Er interessiert _ für Musik.|sich|ihn,ihm,er|He’s interested in music.|For er, sie, es, sie (they) and Sie, the pronoun is always sich.
+little|Ich habe heute _ gegessen. Ich habe Hunger!|nichts|etwas,alles,niemand|I haven’t eaten anything today. I’m hungry!|nichts means nothing.
+little|Möchtest du _ trinken?|etwas|nichts,niemand,jemand|Would you like something to drink?|etwas means something.
+little|Ist _ zu Hause? – Nein, niemand.|jemand|niemand,etwas,nichts|Is anyone at home? – No, nobody.|jemand means someone or anyone. niemand means nobody.
+little|Ist das _? – Ja, danke.|alles|nichts,jemand,niemand|Is that everything? – Yes, thanks.|alles means everything. You’ll hear “Ist das alles?” in shops.`;
+const PBANK = PRAW.split("\n").map((l,i)=>{ const [t,s,a,w,en,why]=l.split("|"); return {id:i,t,s,a,w:w.split(","),en,why}; });
+const PTOPIC = {nom:"personal pronoun",thing:"pronoun for a thing",akk:"Akkusativ",dat:"Dativ",poss:"my, your, his …",es:"es",man:"man",wer:"question word",refl:"sich",little:"little words"};
+const PMODES = {nom:["nom","thing"], akk:["akk"], dat:["dat"], poss:["poss"], more:["es","man","wer","refl","little"], exam:Object.keys(PTOPIC)};
+
+/* ---------- pronoun questions ---------- */
+function pFill(t){ const s=$("slot"); if(!s) return; s.textContent=t; s.style.color="var(--pron)"; s.style.borderColor="var(--pron)"; }
+const pFull = it => it.s.replace("_", it.a);
+function pQ(it){
+  const full=pFull(it), [pre,post]=it.s.split("_");
+  return {key:"p"+it.id, prompt:"Fill the gap.", size:"small",
+    word:`${esc(pre)}<span class="slot" id="slot">?</span>${esc(post)}`, gloss:esc(it.en), layout:"",
+    opts:shuffle([it.a,...it.w]).map(x=>({v:x,html:esc(x)})), ans:it.a, sayBefore:null, sayAfter:full,
+    reveal:()=>pFill(it.a),
+    feedback:ok=>`<div class="rulehint r-pron"><p class="rh-title">${ok?"Rule":"Remember this rule"}: <span class="rh-tag">${esc(PTOPIC[it.t])}</span></p><p>${esc(it.why)}</p></div><p>${sayBtn(full, esc(full))} <span class="tip">${esc(it.en)}</span></p>`,
+    miss:`<li><span>${esc(full)} <span class="rtag r-pron">${esc(PTOPIC[it.t])}</span></span><span>${esc(it.en)}</span></li>`,
+    redo:()=>pQ(it)};
+}
+/* table drill: "du in the Akkusativ?" */
+function pFormQ(r, c){
+  const row=PT[r], [cname,col]=PCASE[c], ans=row[col];
+  const same=[row[0],row[3],row[4],row[5]].filter(x=>x!==ans);
+  const others=shuffle(PT.map(x=>x[col]).filter(x=>x!==ans));
+  const d=[...new Set([...same,...others])].slice(0,3);
+  const tbl=`<div class="tbl-wrap"><table class="mini"><tr><th></th><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th><th>my, your …</th></tr><tr><td>${esc(row[1])}</td><td>${esc(row[0])}</td><td>${esc(row[3])}</td><td>${esc(row[4])}</td><td>${esc(row[5])}</td></tr></table></div>`;
+  return {key:"pf"+r+c, prompt:`Which form is the ${cname}?`, size:"mid",
+    word:`<span class="pron">${esc(row[0])}</span> → <span class="slot" id="slot">?</span>`, gloss:`${esc(row[1])} · <span class="bn">${esc(row[2])}</span>`, layout:"",
+    opts:shuffle([ans,...d]).map(x=>({v:x,html:esc(x)})), ans, sayBefore:row[0], sayAfter:`${row[0]}, ${ans}`,
+    reveal:()=>pFill(ans),
+    feedback:ok=>`<div class="rulehint r-pron"><p class="rh-title">${ok?"Right":"Remember"}: <span class="rh-tag">${esc(row[0])}</span></p><p>All the forms of ${esc(row[0])} (${esc(row[1])}):</p>${tbl}</div>`,
+    miss:`<li><span><span class="vb">${esc(row[0])}</span> <span class="rtag r-pron">${esc(cname)}</span></span><span>${esc(ans)}</span></li>`,
+    redo:()=>pFormQ(r,c)};
+}
+const pFormPool = () => PT.flatMap((_,r)=>["akk","dat","poss"].map(c=>[r,c]));
+function pPool(mode){ return mode==="forms" ? pFormPool() : PBANK.filter(it=>PMODES[mode].includes(it.t)); }
+function startPronQuiz(mode, count){
+  quizFrom = null;
+  const pool=shuffle(pPool(mode));
+  runQuiz(take(pool, count).map(x=>mode==="forms" ? pFormQ(x[0],x[1]) : pQ(x)), "pron");
+}
+function renderPHint(){ const n=pPool(S.pmode).length; $("pHint").textContent=`${n} ${S.pmode==="forms"?"forms":"exam-style sentences"} in this set.`; }
+$("pStartBtn").onclick=()=>startPronQuiz(S.pmode, S.count);
+
+/* ---------- pronoun lessons ---------- */
+const ptbl = cols => tbl([cols.map(c=>c[0]), ...PT.map(r=>cols.map(c=>typeof c[1]==="number"?esc(r[c[1]]):c[1](r)))]);
+const PGROUPS = [
+ ["The basics","Who is doing something: I, you, he, she, it, we, they."],
+ ["Akkusativ and Dativ","me, you, him, her … after a verb or a preposition."],
+ ["my, your, his, her","Possessive words, with the same endings as ein."],
+ ["Other pronouns you need","es, man, wer and wen, sich, and little words like nichts."],
+ ["Pronouns in the exam","Where they come up in the Goethe and telc A1 exams, and what to check."]
+];
+const PLESSONS = [
+ {grp:0, tag:"ich du er sie es", title:"Personal pronouns",
+  html:`<p>These replace a name or a noun. They are the subject of the sentence: the person or thing doing the action.</p>`+ptbl([["German",0],["English",1],["বাংলা",r=>`<span class="bn">${esc(r[2])}</span>`]])+`<p class="warn"><b>sie</b> can mean <b>she</b> or <b>they</b>, and <b>Sie</b> with a capital S is the polite <b>you</b>. The verb tells you which: sie wohn<b>t</b> = she lives, sie wohn<b>en</b> = they live.</p>`,
+  ex:[["Ich heiße Anna.","My name is Anna."],["Er kommt aus Spanien.","He comes from Spain."],["Wir lernen Deutsch.","We’re learning German."],["Woher kommen Sie?","Where are you from? (polite)"]],
+  pr:{label:"Practise personal pronouns", mode:"nom"}},
+ {grp:0, tag:"der → er", title:"er, sie, es for things",
+  html:`<p>In German, things are also he, she or it, depending on their article. A table is <b>er</b> because it’s <b>der</b> Tisch. All plurals are <b>sie</b>.</p>`+tbl([["article","subject","object (Akk)","Dativ","example"],["der","er","ihn","ihm","Der Tisch ist neu. <b>Er</b> ist schön."],["die","sie","sie","ihr","Die Lampe ist alt. <b>Sie</b> ist kaputt."],["das","es","es","ihm","Das Auto ist neu. <b>Es</b> ist rot."],["plural","sie","sie","ihnen","Die Schuhe sind toll. <b>Sie</b> sind neu."]]),
+  ex:[["Der Kaffee ist kalt. Ich trinke ihn nicht.","The coffee is cold. I’m not drinking it."],["Wie findest du die Jacke? Ich finde sie toll.","What do you think of the jacket? I think it’s great."]],
+  pr:{label:"Practise pronouns for things", mode:"nom"}},
+ {grp:0, tag:"du · ihr · Sie", title:"du, ihr or Sie?",
+  html:`<ul><li><b>du</b>: one friend, family member or child.</li><li><b>ihr</b>: several of them.</li><li><b>Sie</b>: polite, for one or more people you don’t know well. Always with a capital S, and the same goes for <b>Ihnen</b> and <b>Ihr</b>.</li></ul><p>Choose one and stick to it. In an email you start with Liebe/Lieber for du, or Sehr geehrte/Sehr geehrter for Sie.</p>`,
+  ex:[["Wie heißt du?","What’s your name? (informal)"],["Wie heißen Sie?","What’s your name? (polite)"],["Kommt ihr heute?","Are you coming today? (to several friends)"]],
+  pr:{label:"Practise personal pronouns", mode:"nom"}},
+
+ {grp:1, tag:"Nom · Akk · Dat", title:"What is a case?",
+  html:`<p>A pronoun changes its form depending on its job in the sentence. German calls these jobs <b>cases</b>. At A1 you need three:</p>`+tbl([["case","job","question","example"],["Nominativ","the subject: who does it","wer?","<b>Ich</b> sehe Tom."],["Akkusativ","the person or thing directly affected","wen?","Tom sieht <b>mich</b>."],["Dativ","the person who receives, or to whom","wem?","Tom gibt <b>mir</b> das Buch."]])+`<p>Some verbs and prepositions always take the same case, so you can learn them in groups.</p>`,
+  ex:[["Ich gebe dir das Buch.","I’m giving you the book."]], pr:{label:"Drill the pronoun table", mode:"forms"}},
+ {grp:1, tag:"mich dich ihn", title:"Akkusativ pronouns",
+  html:ptbl([["subject",0],["Akkusativ",3],["English",1]])+`<ul><li>Most verbs take the Akkusativ: sehen, kennen, lieben, besuchen, fragen, anrufen, einladen, abholen, mögen, finden.</li><li>These prepositions always take it: <b>für, ohne, gegen, um, durch</b>.</li><li>Only <b>er</b> really changes: er → <b>ihn</b>. sie, es, Sie stay the same.</li></ul>`,
+  ex:[["Ich liebe dich.","I love you."],["Ich rufe dich morgen an.","I’ll call you tomorrow."],["Das Geschenk ist für ihn.","The present is for him."]],
+  pr:{label:"Practise Akkusativ pronouns", mode:"akk"}},
+ {grp:1, tag:"mir dir ihm", title:"Dativ pronouns",
+  html:ptbl([["subject",0],["Dativ",4],["English",1]])+`<ul><li>Verbs that always take the Dativ: <b>helfen, danken, gefallen, gehören, schmecken, antworten, gratulieren</b>.</li><li>With giving verbs like <b>geben, schenken, zeigen, bringen, schreiben</b>, the person who gets something is in the Dativ: Ich gebe <b>dir</b> das Buch.</li><li>These prepositions always take it: <b>mit, bei, nach, von, zu, aus, seit</b>.</li><li>Fixed phrases: Wie geht es <b>dir</b>? Das tut <b>mir</b> leid. <b>Mir</b> ist kalt.</li></ul><p class="warn">Careful: <b>ihr</b> can be “you (friends)” or “to her”, and <b>ihnen</b> (to them) is different from <b>Ihnen</b> (to you, polite).</p>`,
+  ex:[["Kannst du mir helfen?","Can you help me?"],["Das Essen schmeckt mir.","I like the food."],["Wie geht es Ihnen?","How are you? (polite)"],["Ich fahre mit ihm.","I’m going with him."]],
+  pr:{label:"Practise Dativ pronouns", mode:"dat"}},
+ {grp:1, tag:"the big table", title:"All the forms together",
+  html:ptbl([["Nominativ",0],["Akkusativ",3],["Dativ",4],["my, your …",5]])+`<p>Tips: <b>wir</b> and <b>ihr</b> look the same in the Akkusativ and Dativ (uns, euch). <b>mich/mir</b> and <b>dich/dir</b> are the pairs people mix up most: m/d + <b>ch</b> for the Akkusativ, + <b>r</b> for the Dativ.</p>`,
+  ex:[], pr:{label:"Drill the pronoun table", mode:"forms"}},
+
+ {grp:2, tag:"mein dein sein", title:"my, your, his, her",
+  html:ptbl([["person",0],["possessive",5],["meaning",r=>esc({ich:"my",du:"your",er:"his / its",es:"its",wir:"our",ihr:"your"}[r[0]] || (r[0]==="Sie"?"your (polite)":r[1]==="they"?"their":"her / its"))]])+`<p>Polite <b>Ihr</b> (your) has a capital I. Small <b>ihr</b> means her or their.</p>`,
+  ex:[["Das ist mein Bruder.","That’s my brother."],["Wie ist Ihr Name?","What’s your name? (polite)"],["Unsere Wohnung ist klein.","Our flat is small."]],
+  pr:{label:"Practise my, your, his …", mode:"poss"}},
+ {grp:2, tag:"mein · meine · meinen", title:"Endings on mein, dein …",
+  html:`<p>They take the same endings as <b>ein</b> and <b>kein</b>:</p>`+tbl([["","der","die","das","plural"],["Nominativ","mein","meine","mein","meine"],["Akkusativ","mein<b>en</b>","meine","mein","meine"],["Dativ (good to know)","meinem","meiner","meinem","meinen"]])+`<p>The Akkusativ only changes for <b>der</b> words: Ich suche mein<b>en</b> Schlüssel. <b>euer</b> drops its middle e when it gets an ending: eure Kinder.</p>`,
+  ex:[["Ich suche meinen Schlüssel.","I’m looking for my key."],["Das ist meine Schwester.","That’s my sister."],["Ich wohne mit meiner Familie in Dhaka.","I live in Dhaka with my family."]],
+  pr:{label:"Practise the endings", mode:"poss"}},
+ {grp:2, tag:"his · her", title:"sein or ihr?",
+  html:`<p>Two questions decide the word:</p><ol><li><b>Whose is it?</b> A man or a der/das word → <b>sein</b>. A woman, a die word or a plural → <b>ihr</b>.</li><li><b>What is it?</b> The ending follows the thing owned: Tom und sein<b>e</b> Schwester, Anna und ihr Bruder.</li></ol>`,
+  ex:[["Anna und ihr Mann haben zwei Kinder.","Anna and her husband have two children."],["Tom und seine Schwester wohnen in Köln.","Tom and his sister live in Cologne."],["Peter liebt seinen Hund.","Peter loves his dog."]],
+  pr:{label:"Practise my, your, his …", mode:"poss"}},
+
+ {grp:3, tag:"es regnet · es gibt", title:"es: the “it” that means nothing",
+  html:`<p>Some phrases always use <b>es</b>, even though it doesn’t refer to anything:</p><ul><li>Weather: Es regnet. Es schneit. Es ist kalt.</li><li>Time: Wie spät ist es? Es ist drei Uhr.</li><li>There is / there are: <b>es gibt</b> + Akkusativ: Es gibt einen Park.</li><li>Fixed phrases: Wie geht es dir? Es tut mir leid.</li></ul>`,
+  ex:[["Es regnet heute.","It’s raining today."],["Es gibt hier keinen Supermarkt.","There’s no supermarket here."],["Wie spät ist es?","What time is it?"]],
+  pr:{label:"Practise es, man, wer …", mode:"more"}},
+ {grp:3, tag:"man", title:"man: people in general",
+  html:`<p><b>man</b> means “you”, “one” or “people” in general. It takes the <b>er</b> form of the verb. You’ll see it on signs and in rules. Don’t confuse it with <b>der Mann</b> (the man).</p>`,
+  ex:[["Hier darf man nicht rauchen.","You’re not allowed to smoke here."],["Wie sagt man das auf Deutsch?","How do you say that in German?"],["Man kann hier gut essen.","You can eat well here."]],
+  pr:{label:"Practise es, man, wer …", mode:"more"}},
+ {grp:3, tag:"wer · wen · wem", title:"Question words for people",
+  html:tbl([["word","case","example"],["wer","Nominativ (who does it)","Wer ist das?"],["wen","Akkusativ","Wen besuchst du?"],["wem","Dativ","Wem hilfst du?"],["was","things","Was machst du?"],["welcher / welche / welches","like der / die / das","Welche Farbe magst du?"]]),
+  ex:[["Wer ist das?","Who’s that?"],["Wen rufst du an?","Who are you calling?"],["Wem gehört das?","Who does this belong to?"]],
+  pr:{label:"Practise es, man, wer …", mode:"more"}},
+ {grp:3, tag:"mich · dich · sich", title:"sich: a few reflexive phrases",
+  html:`<p>Some verbs come with a pronoun that points back to the subject. At A1 you only need a few set phrases.</p>`+tbl([["subject","pronoun"],["ich","mich"],["du","dich"],["er / sie / es","sich"],["wir","uns"],["ihr","euch"],["sie / Sie","sich"]]),
+  ex:[["Darf ich mich vorstellen?","May I introduce myself?"],["Ich freue mich auf das Wochenende.","I’m looking forward to the weekend."],["Wie fühlst du dich?","How do you feel?"]],
+  pr:{label:"Practise es, man, wer …", mode:"more"}},
+ {grp:3, tag:"etwas · nichts · alles", title:"Little words: something, nothing, everything",
+  html:tbl([["German","English"],["etwas","something"],["nichts","nothing"],["alles","everything"],["jemand","someone"],["niemand","nobody"]]),
+  ex:[["Möchtest du etwas trinken?","Would you like something to drink?"],["Ich verstehe nichts.","I don’t understand anything."],["Ist das alles?","Is that everything?"]],
+  pr:{label:"Practise es, man, wer …", mode:"more"}},
+
+ {grp:4, tag:"Goethe · telc A1", title:"Where pronouns come up in the exam",
+  html:`<ul><li><b>Lesen and Hören:</b> short texts use er, sie, ihn and ihm instead of repeating names. Ask yourself who each pronoun means.</li><li><b>Schreiben, part 1 (form):</b> the form asks for <b>Ihr</b> Name, <b>Ihre</b> Adresse, <b>Ihr</b> Geburtsdatum. That polite Ihr means “your”.</li><li><b>Schreiben, part 2 (email):</b> to a friend use du, dich, dir, dein. To an office or a teacher use Sie, Ihnen, Ihr, with capitals. Don’t mix them.</li><li><b>Sprechen:</b> introduce yourself (Ich heiße … Mein Name ist …), ask and answer with word cards (Was ist dein Hobby?), and make requests (Können Sie mir helfen? Gib mir bitte das Buch.).</li></ul>`+tbl([["email to a friend","formal email"],["Liebe Anna, / Lieber Ben,","Sehr geehrte Frau Klein, / Sehr geehrter Herr Braun,"],["Wie geht es dir?","Vielen Dank für Ihre E-Mail."],["Ich lade dich ein.","Können Sie mir bitte helfen?"],["Viele Grüße, dein Ali","Mit freundlichen Grüßen"]]),
+  ex:[["Mein Name ist Ali. Ich komme aus Bangladesch.","My name is Ali. I come from Bangladesh."],["Können Sie mir bitte helfen?","Could you help me, please?"],["Liebe Anna, vielen Dank für deine Einladung.","Dear Anna, thank you for your invitation."]],
+  pr:{label:"Exam-style practice: everything mixed", mode:"exam"}}
+];
+const PCHECK = [
+  "ich, du, er, sie, es, wir, ihr, sie, Sie, and what each means.",
+  "er, sie or es for things, following der, die, das.",
+  "Akkusativ: mich, dich, ihn, sie, es, uns, euch, sie, Sie.",
+  "Dativ: mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen.",
+  "helfen, danken, gefallen, gehören, schmecken take the Dativ.",
+  "für and ohne take the Akkusativ; mit takes the Dativ.",
+  "mein, dein, sein, ihr, unser, euer, ihr, Ihr, with -e for die words and -en for der objects.",
+  "Polite Sie, Ihnen and Ihr always have a capital letter.",
+  "es regnet, es ist drei Uhr, es gibt, Wie geht es dir?",
+  "man takes the er form: man darf, man kann.",
+  "In emails, don’t mix du and Sie."
+];
+function renderPLearn(){
+  let h=`<div class="golden"><h2>How to learn pronouns</h2><p>Learn them as rows, not one by one: <b>ich – mich – mir – mein</b>, <b>du – dich – dir – dein</b>. Then the only question is which job the word has in the sentence. Tap any example to hear it.</p></div>`;
+  h+=`<nav class="toc" aria-label="Pronoun chapters"><p class="rgroup-sub">Work through the chapters in order. Together they cover the pronouns for the A1 exam.</p><div class="chips">${PGROUPS.map(([t],i)=>`<button class="chip" data-jump="${i}">${i+1}. ${esc(t)}</button>`).join("")}<button class="chip" data-jump="check">Exam checklist</button></div></nav>`;
+  let g=-1;
+  PLESSONS.forEach((l,i)=>{
+    if(l.grp!==g){ g=l.grp; h+=`<h2 class="rgroup" id="pg-${g}" tabindex="-1">${g+1}. ${esc(PGROUPS[g][0])}</h2><p class="rgroup-sub">${esc(PGROUPS[g][1])}</p>`; }
+    const n = l.pr ? pPool(l.pr.mode).length : 0;
+    h+=`<article class="rule r-pron"><div class="rhead"><span class="badge">${esc(l.tag)}</span></div><h3>${esc(l.title)}</h3><div class="lesson">${l.html}</div>
+      ${l.ex.length?`<div class="exs col">${l.ex.map(([d,e])=>ex2(d,e)).join("")}</div>`:""}
+      ${l.pr&&n?`<button class="btn ghost small" data-pp="${i}">${esc(l.pr.label)} (${n>20?"20 of "+n:n})</button>`:""}</article>`;
+  });
+  h+=`<div class="golden" id="pg-check" tabindex="-1" style="margin-top:32px"><h2>Exam checklist</h2><p>Before the exam, check that you can do each of these without thinking:</p><ul>${PCHECK.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`;
+  $("plearn").innerHTML=h;
+}
+$("plearn").addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");
+  if(j){ const t=$("pg-"+j.dataset.jump); if(t){ t.scrollIntoView({behavior:"smooth",block:"start"}); t.focus({preventScroll:true}); } return; }
+  const b=e.target.closest("[data-pp]"); if(!b) return;
+  startPronQuiz(PLESSONS[+b.dataset.pp].pr.mode, "20");
+  quizFrom = {cid:"pron", i:+b.dataset.pp};
+});
+
+/* ---------- pronoun teacher script (one entry per PLESSONS lesson) ---------- */
+const PLECT = [
+ [["Hello! Today we learn pronouns. A pronoun is a short word that replaces a name, like I, you or she.","Let’s start with the most important ones."],
+  ["{ich}, I.","{du}, you, for one friend.","{er}, he.","{sie}, she.","{es}, it.","Repeat:","~"],
+  ["{wir}, we.","{ihr}, you, for several friends.","{sie}, they.","{Sie}, with a capital S, polite you.","Repeat:","~"],
+  ["Did you notice? {sie} appears three times: she, they, and polite you.","The verb helps you: {sie wohnt} means she lives. {sie wohnen} means they live."],
+  ["Let’s use them.","{Ich heiße Anna.}","{Er kommt aus Spanien.}","{Wir lernen Deutsch.}","Your turn: say each sentence.","~"]],
+ [["Here’s something special about German: things are also he, she or it.","It depends on the article."],
+  ["{der Tisch} is a der word, so the table is {er}.","{Der Tisch ist neu. Er ist schön.}"],
+  ["{die Lampe} is a die word, so the lamp is {sie}.","{Die Lampe ist alt. Sie ist kaputt.}"],
+  ["{das Auto} is a das word, so the car is {es}.","And everything in the plural is {sie}.","{Die Schuhe sind toll. Sie sind neu.}"],
+  ["Quick test: {der Kaffee}. Is it er, sie or es?","~","It’s {er}, because it’s {der Kaffee}."]],
+ [["Three ways to say you. {du} for one friend or family member. {ihr} for several of them.","{Sie}, with a capital S, for people you don’t know well, like a teacher or a shop assistant."],
+  ["{Wie heißt du?}","{Wie heißen Sie?}","{Kommt ihr heute?}"],
+  ["Choose one and don’t mix. If you start with {Sie}, keep using {Sie}, {Ihnen} and {Ihr}, all with capital letters."]],
+ [["Now an important idea: the case. A pronoun changes its form depending on its job in the sentence.","At A1 you need three jobs."],
+  ["Job one: the subject, the one who does it. This is the {Nominativ}.","{Ich sehe Tom.} {ich} is the subject."],
+  ["Job two: the person or thing directly affected. This is the {Akkusativ}.","{Tom sieht mich.} Tom sees me. Now I am {mich}."],
+  ["Job three: the person who receives something. This is the {Dativ}.","{Tom gibt mir das Buch.} Tom gives the book to me. Now I am {mir}."],
+  ["So: {ich}, {mich}, {mir}. Same person, three jobs.","~","In the next lessons we learn all the forms."]],
+ [["Let’s learn the {Akkusativ}. It’s for the person or thing directly affected.","Repeat each pair after me."],
+  ["{ich, mich}","{du, dich}","{er, ihn}","{sie, sie}","{es, es}","~"],
+  ["{wir, uns}","{ihr, euch}","{sie, sie}","{Sie, Sie}","~"],
+  ["Good news: only {er} really changes, to {ihn}.","Most verbs take the {Akkusativ}: {sehen}, {kennen}, {lieben}, {besuchen}, {anrufen}.","{Ich liebe dich.}","{Ich rufe dich morgen an.}"],
+  ["Some little words always take it: {für}, {ohne}, {gegen}, {um}, {durch}.","{Das Geschenk ist für dich.}","~"]],
+ [["Now the {Dativ}. It’s for the person who receives something, or to whom something happens.","Repeat each pair."],
+  ["{ich, mir}","{du, dir}","{er, ihm}","{sie, ihr}","{es, ihm}","~"],
+  ["{wir, uns}","{ihr, euch}","{sie, ihnen}","{Sie, Ihnen}","~"],
+  ["Some verbs always take the {Dativ}: {helfen}, {danken}, {gefallen}, {gehören}, {schmecken}.","{Kannst du mir helfen?}","{Das Essen schmeckt mir.}","~"],
+  ["With giving verbs, the person who gets something is in the {Dativ}.","{Ich gebe dir das Buch.}","And after {mit}, {bei}, {nach}, {von}, {zu}, {aus} and {seit}: {Ich fahre mit ihm.}"],
+  ["And some fixed phrases: {Wie geht es dir?}","{Das tut mir leid.}","{Mir ist kalt.}","~"]],
+ [["Let’s put it all together, row by row. Repeat each row.","{ich, mich, mir, mein}","~","{du, dich, dir, dein}","~"],
+  ["{er, ihn, ihm, sein}","~","{sie, sie, ihr, ihr}","~","{wir, uns, uns, unser}","~"],
+  ["{ihr, euch, euch, euer}","~","{Sie, Sie, Ihnen, Ihr}","~"],
+  ["A tip: people mix up {mich} and {mir} the most. {mich} is the {Akkusativ}, {mir} is the {Dativ}. Same with {dich} and {dir}."]],
+ [["Now: my, your, his, her. These go in front of a noun.","{mein}, my.","{dein}, your.","{sein}, his.","{ihr}, her.","~"],
+  ["{unser}, our.","{euer}, your, for several friends.","{ihr}, their.","{Ihr}, with a capital I, polite your.","~"],
+  ["{Das ist mein Bruder.}","{Wie ist Ihr Name?}","{Unsere Wohnung ist klein.}","~"]],
+ [["{mein} and the others take the same endings as {ein}.","With die words, add e: {meine Schwester}.","With plurals too: {meine Eltern}."],
+  ["With der words as the object, the {Akkusativ}, add e n: {Ich suche meinen Schlüssel.}","~"],
+  ["With das words, nothing changes: {mein Handy}.","And after {mit}, it’s the {Dativ}: {mit meiner Familie}."]],
+ [["How do you choose between {sein} and {ihr}? Ask: whose is it?","A man’s, or a der or das word’s: {sein}. A woman’s, or a die word’s, or a plural’s: {ihr}."],
+  ["{Anna und ihr Mann.} Anna’s husband.","{Tom und seine Schwester.} Tom’s sister.","The ending follows the thing owned: {Schwester} is a die word, so {seine}."],
+  ["Quick test: Peter loves his dog. {der Hund}, object. Is it {sein}, {seine} or {seinen}?","~","{Peter liebt seinen Hund.}"]],
+ [["Some phrases always use {es}, even though it means nothing.","Weather: {Es regnet.}","{Es ist kalt.}"],
+  ["Time: {Wie spät ist es?}","{Es ist drei Uhr.}"],
+  ["There is, there are: {es gibt}.","{Es gibt einen Park.}","And: {Wie geht es dir?}","~"]],
+ [["{man} means people in general, or you in general. It takes the er form of the verb.","{Hier darf man nicht rauchen.}","You see it on signs."],
+  ["{Wie sagt man das auf Deutsch?}","How do you say that in German? A very useful question! Repeat:","~"],
+  ["Don’t confuse it with {der Mann}, the man."]],
+ [["Question words for people. {wer} asks for the subject: {Wer ist das?}","{wen} is the {Akkusativ}: {Wen besuchst du?}","{wem} is the {Dativ}: {Wem hilfst du?}"],
+  ["{was} asks about things: {Was machst du?}","And {welche} means which: {Welche Farbe magst du?}","~"]],
+ [["Some verbs come with a little pronoun that points back to the subject. At A1 you only need a few phrases.","{Darf ich mich vorstellen?}","May I introduce myself?","~"],
+  ["{Ich freue mich auf das Wochenende.}","I’m looking forward to the weekend.","{Wie fühlst du dich?}"],
+  ["For er, sie, es and they, it’s always {sich}: {Er interessiert sich für Musik.}"]],
+ [["Five little words you’ll hear all the time.","{etwas}, something.","{nichts}, nothing.","{alles}, everything.","{jemand}, someone.","{niemand}, nobody.","~"],
+  ["{Möchtest du etwas trinken?}","{Ich verstehe nichts.}","{Ist das alles?}","~"]],
+ [["Last lesson: pronouns in the exam.","In reading and listening, texts use {er}, {sie}, {ihn} and {ihm} instead of names. Always ask yourself who each one means."],
+  ["In writing, part one is a form. It asks for {Ihr Name} and {Ihre Adresse}. That polite {Ihr} means your."],
+  ["Part two is a short email. To a friend: {Liebe Anna}, and use {du}, {dich}, {dir}, {dein}.","To an office: {Sehr geehrte Damen und Herren}, and use {Sie}, {Ihnen}, {Ihr}, with capitals. Don’t mix them."],
+  ["In speaking, you introduce yourself: {Ich heiße Ali. Mein Name ist Ali.}","And you make requests: {Können Sie mir bitte helfen?}","~"],
+  ["Well done! You’ve finished all the pronoun lessons. Now try the exam-style practice.","{Viel Erfolg!}"]]
+];
+function pronCourse(){
+  return {id:"pron", unit:"Lesson", groups:PGROUPS.map((g,i)=>`Chapter ${i+1}: ${g[0]}`), items:PLESSONS.map((l,i)=>({grp:l.grp, tag:l.tag, title:l.title, a:"pron", steps:PLECT[i],
+    notes:()=>`<div class="lesson">${l.html}</div>${l.ex.length?`<div class="exs col">${l.ex.map(([d,e])=>ex2(d,e)).join("")}</div>`:""}`,
+    pr: l.pr ? {label:l.pr.label, run:()=>startPronQuiz(l.pr.mode, "20")} : null}))};
+}
+
 /* ===================== navigation ===================== */
 const MODULES=[
   {id:"nouns", name:"Nouns & words", desc:`${WORDS.length} words · der, die, das`, tabs:[["setup","Quiz"],["rules","Rules"],["nteach","Teacher"],["list","Word list"]], home:"setup"},
-  {id:"verbs", name:"Verbs", desc:`${VERBS.length} verbs · forms & Perfekt`, tabs:[["vlearn","Learn"],["vteach","Teacher"],["vsetup","Quiz"],["vlist","Verb list"]], home:"vlearn"}
+  {id:"verbs", name:"Verbs", desc:`${VERBS.length} verbs · forms & Perfekt`, tabs:[["vlearn","Learn"],["vteach","Teacher"],["vsetup","Quiz"],["vlist","Verb list"]], home:"vlearn"},
+  {id:"pron", name:"Pronouns", desc:"ich, mich, mir, mein …", tabs:[["plearn","Learn"],["pteach","Teacher"],["psetup","Quiz"]], home:"plearn"}
 ];
-const VIEWS=["setup","rules","list","nteach","vlearn","vteach","vsetup","vlist","quiz","results"];
-const VIEW_MOD={setup:"nouns",rules:"nouns",list:"nouns",nteach:"nouns",vlearn:"verbs",vteach:"verbs",vsetup:"verbs",vlist:"verbs"};
-let curMod="nouns"; const lastView={nouns:"setup",verbs:"vlearn"};
+const VIEWS=["setup","rules","list","nteach","vlearn","vteach","plearn","pteach","psetup","vsetup","vlist","quiz","results"];
+const VIEW_MOD={setup:"nouns",rules:"nouns",list:"nouns",nteach:"nouns",plearn:"pron",pteach:"pron",psetup:"pron",vlearn:"verbs",vteach:"verbs",vsetup:"verbs",vlist:"verbs"};
+let curMod="nouns"; const lastView={nouns:"setup",verbs:"vlearn",pron:"plearn"};
 function show(id){
   curMod = (id==="quiz"||id==="results") ? quizMod : VIEW_MOD[id];
   lastView[curMod]=id;
   if(id==="rules") renderRules(); if(id==="list") renderList(); if(id==="vlearn") renderVLearn(); if(id==="vlist") renderVList();
-  if(id==="vteach"||id==="nteach") openTeach(id); else stopLecture();
+  if(id==="vteach"||id==="nteach"||id==="pteach") openTeach(id); else stopLecture();
+  if(id==="plearn") renderPLearn(); if(id==="psetup") renderPHint();
   if(id==="vsetup") renderVHint(); if(id==="setup") renderCats();
   VIEWS.forEach(v=>$(v).hidden = v!==id);
   $("mods").innerHTML = MODULES.map(m=>`<button class="mod" data-mod="${m.id}" aria-pressed="${m.id===curMod}"><strong>${m.name}</strong><span>${m.desc}</span></button>`).join("")+`<div class="mod soon" aria-hidden="true"><strong>More topics</strong><span>coming soon</span></div>`;
@@ -2225,7 +2588,7 @@ $("subnav").addEventListener("click",e=>{
 });
 window.addEventListener("hashchange",()=>{ const m=location.hash.slice(1); if(MODULES.some(x=>x.id===m) && m!==curMod) show(MODULES.find(x=>x.id===m).home); });
 syncChips();
-show(location.hash==="#verbs" ? "vlearn" : "setup");
+show((MODULES.find(m=>"#"+m.id===location.hash)||MODULES[0]).home);
 </script>
 </body>
 </html>
