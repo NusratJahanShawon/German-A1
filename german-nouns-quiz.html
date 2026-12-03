@@ -3,30 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deutsch üben: nouns, articles and verbs</title>
+<title>Deutsch üben: German A1 trainer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EEF1F6; --surface:#FFFFFF; --ink:#18202E; --muted:#5A6577; --line:#D5DBE5;
-  --der:#2453C9; --die:#C8323F; --das:#1A8A57; --verb:#B8640B; --pron:#7A3FC4;
-  --der-soft:#E3EAFB; --die-soft:#FBE5E7; --das-soft:#E1F3EA; --verb-soft:#FBEEDD; --pron-soft:#EFE6FA;
+  --der:#2453C9; --die:#C8323F; --das:#1A8A57; --verb:#B8640B; --pron:#7A3FC4; --adj:#0B7A84; --exam:#B0266F;
+  --der-soft:#E3EAFB; --die-soft:#FBE5E7; --das-soft:#E1F3EA; --verb-soft:#FBEEDD; --pron-soft:#EFE6FA; --adj-soft:#DDF1F2; --exam-soft:#FAE3EF;
   --focus:#E0A100;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#121722; --surface:#1B2230; --ink:#E9EDF4; --muted:#9AA5B8; --line:#2E3747;
-    --der:#7C9EF5; --die:#F27984; --das:#5CCB95; --verb:#F0A656; --pron:#C3A3F7;
-    --der-soft:#1E2A47; --die-soft:#3A1E24; --das-soft:#173226; --verb-soft:#3A2A16; --pron-soft:#2D2342;
+    --der:#7C9EF5; --die:#F27984; --das:#5CCB95; --verb:#F0A656; --pron:#C3A3F7; --adj:#5CCFD8; --exam:#F38BC3;
+    --der-soft:#1E2A47; --die-soft:#3A1E24; --das-soft:#173226; --verb-soft:#3A2A16; --pron-soft:#2D2342; --adj-soft:#14313A; --exam-soft:#3A1C2E;
     --focus:#F2C14E; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#121722; --surface:#1B2230; --ink:#E9EDF4; --muted:#9AA5B8; --line:#2E3747;
-  --der:#7C9EF5; --die:#F27984; --das:#5CCB95; --verb:#F0A656; --pron:#C3A3F7;
-  --der-soft:#1E2A47; --die-soft:#3A1E24; --das-soft:#173226; --verb-soft:#3A2A16; --pron-soft:#2D2342;
+  --der:#7C9EF5; --die:#F27984; --das:#5CCB95; --verb:#F0A656; --pron:#C3A3F7; --adj:#5CCFD8; --exam:#F38BC3;
+  --der-soft:#1E2A47; --die-soft:#3A1E24; --das-soft:#173226; --verb-soft:#3A2A16; --pron-soft:#2D2342; --adj-soft:#14313A; --exam-soft:#3A1C2E;
   --focus:#F2C14E; color-scheme:dark;
 }
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -39,7 +39,7 @@ header{margin-bottom:18px}
 .logo{font-weight:800;font-size:clamp(32px,7vw,46px);line-height:1;letter-spacing:-0.025em;margin:0}
 .flag{display:flex;gap:4px;margin:10px 0 0}
 .flag i{display:block;height:5px;width:34px;border-radius:3px}
-.flag i:nth-child(1){background:var(--der)} .flag i:nth-child(2){background:var(--die)} .flag i:nth-child(3){background:var(--das)} .flag i:nth-child(4){background:var(--verb)} .flag i:nth-child(5){background:var(--pron)}
+.flag i:nth-child(1){background:var(--der)} .flag i:nth-child(2){background:var(--die)} .flag i:nth-child(3){background:var(--das)} .flag i:nth-child(4){background:var(--verb)} .flag i:nth-child(5){background:var(--pron)} .flag i:nth-child(6){background:var(--adj)} .flag i:nth-child(7){background:var(--exam)}
 .sub{color:var(--muted);margin:10px 0 0;font-size:15px}
 /* modules */
 .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 0}
@@ -48,7 +48,7 @@ header{margin-bottom:18px}
 .mod span{font-size:14px;color:var(--muted)}
 .mod[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -5px 0 var(--accent,var(--ink))}
 .mod.soon{border-style:dashed;cursor:default;opacity:.7}
-.mod[data-mod="nouns"]{--accent:var(--der)} .mod[data-mod="verbs"]{--accent:var(--verb)} .mod[data-mod="pron"]{--accent:var(--pron)}
+.mod[data-mod="nouns"]{--accent:var(--der)} .mod[data-mod="verbs"]{--accent:var(--verb)} .mod[data-mod="pron"]{--accent:var(--pron)} .mod[data-mod="adj"]{--accent:var(--adj)} .mod[data-mod="exam"]{--accent:var(--exam)}
 .subnav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px}
 .subnav button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 16px;border-radius:999px;cursor:pointer}
 .subnav button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -64,13 +64,13 @@ h2{font-size:22px;margin:0 0 4px;font-weight:800;letter-spacing:-0.01em}
 .chiplabel{flex-basis:100%;font-size:14px;font-weight:600;color:var(--muted);margin:12px 0 0}
 .chiplabel small{font-weight:400}
 .rulehint{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border-left:5px solid var(--line)}
-.rulehint.r-der{border-left-color:var(--der)} .rulehint.r-die{border-left-color:var(--die)} .rulehint.r-das{border-left-color:var(--das)} .rulehint.r-verb{border-left-color:var(--verb)} .rulehint.r-pron{border-left-color:var(--pron)}
+.rulehint.r-der{border-left-color:var(--der)} .rulehint.r-die{border-left-color:var(--die)} .rulehint.r-das{border-left-color:var(--das)} .rulehint.r-verb{border-left-color:var(--verb)} .rulehint.r-pron{border-left-color:var(--pron)} .rulehint.r-adj{border-left-color:var(--adj)} .rulehint.r-exam{border-left-color:var(--exam)}
 .rulehint p{margin:2px 0;font-size:15.5px}
 .rulehint .rh-title{font-weight:600}
 .rulehint .rh-tag{font-weight:800}
 .rulehint small{color:var(--muted);font-weight:400}
 .rtag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;color:var(--muted);white-space:nowrap}
-.rtag.r-der{color:var(--der);border-color:var(--der)} .rtag.r-die{color:var(--die);border-color:var(--die)} .rtag.r-das{color:var(--das);border-color:var(--das)} .rtag.r-verb{color:var(--verb);border-color:var(--verb)} .rtag.r-pron{color:var(--pron);border-color:var(--pron)}
+.rtag.r-der{color:var(--der);border-color:var(--der)} .rtag.r-die{color:var(--die);border-color:var(--die)} .rtag.r-das{color:var(--das);border-color:var(--das)} .rtag.r-verb{color:var(--verb);border-color:var(--verb)} .rtag.r-pron{color:var(--pron);border-color:var(--pron)} .rtag.r-adj{color:var(--adj);border-color:var(--adj)} .rtag.r-exam{color:var(--exam);border-color:var(--exam)}
 .rtag.exc{border-style:dashed}
 .section-title{font-size:22px;font-weight:800;margin:30px 0 0;letter-spacing:-0.01em}
 .section-sub{color:var(--muted);margin:2px 0 0;font-size:15px}
@@ -168,10 +168,10 @@ details.vrow .vbody{padding:0 4px 16px}
 .rgroup{font-size:21px;font-weight:800;margin:32px 0 4px;letter-spacing:-0.01em}
 .rgroup-sub{color:var(--muted);margin:0 0 12px;font-size:15px}
 .rule{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin-bottom:12px}
-.rule.r-der{border-left-color:var(--der)} .rule.r-die{border-left-color:var(--die)} .rule.r-das{border-left-color:var(--das)} .rule.r-verb{border-left-color:var(--verb)} .rule.r-pron{border-left-color:var(--pron)}
+.rule.r-der{border-left-color:var(--der)} .rule.r-die{border-left-color:var(--die)} .rule.r-das{border-left-color:var(--das)} .rule.r-verb{border-left-color:var(--verb)} .rule.r-pron{border-left-color:var(--pron)} .rule.r-adj{border-left-color:var(--adj)} .rule.r-exam{border-left-color:var(--exam)}
 .rhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .badge{font-weight:800;font-size:24px;letter-spacing:-0.02em}
-.r-der .badge{color:var(--der)} .r-die .badge{color:var(--die)} .r-das .badge{color:var(--das)} .r-verb .badge{color:var(--verb)} .r-pron .badge{color:var(--pron)}
+.r-der .badge{color:var(--der)} .r-die .badge{color:var(--die)} .r-das .badge{color:var(--das)} .r-verb .badge{color:var(--verb)} .r-pron .badge{color:var(--pron)} .r-adj .badge{color:var(--adj)} .r-exam .badge{color:var(--exam)}
 .rart{font-size:20px}
 .rule h3{margin:4px 0 4px;font-size:17px}
 .rule p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
@@ -192,6 +192,7 @@ details.vrow .vbody{padding:0 4px 16px}
 .seg.todo{opacity:.28}
 .seg.now{background:var(--verb-soft)}
 .r-pron .seg.now{background:var(--pron-soft)} .r-pron .de{color:var(--pron)} .r-pron .lprog span{background:var(--pron)}
+.r-adj .seg.now{background:var(--adj-soft)} .r-adj .de{color:var(--adj)} .r-adj .lprog span{background:var(--adj)}
 .seg.turn,.rule .board .seg.turn{color:var(--muted);font-style:italic}
 .de.art-der{color:var(--der)} .de.art-die{color:var(--die)} .de.art-das{color:var(--das)}
 .tmode{margin:18px 0 0}
@@ -205,6 +206,24 @@ details.notes .lesson{margin-top:10px}
 .nextcard{margin:18px 0 4px;padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
 .nextcard h3{margin:4px 0 2px;font-size:18px}
 .warn{background:var(--die-soft);border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:15px}
+/* exam */
+.word.text{font-size:16.5px;font-weight:400;letter-spacing:0;line-height:1.5}
+.xtext{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:16px;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+.xsign{border:2px solid var(--ink);font-weight:600;text-align:center}
+.xlab{display:inline-block;margin-right:8px;font-weight:800;color:var(--exam)}
+.xq{font-weight:700;font-size:clamp(19px,4.8vw,24px);margin:10px 0 0;line-height:1.3;letter-spacing:-0.01em}
+.word .xq:first-child{margin-top:0}
+.xscript{margin-top:12px}
+.xscript p{margin:4px 0}
+.xformgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.xformgrid label span{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+.xformgrid input:disabled{opacity:.7}
+.xarea{resize:vertical;min-height:150px;margin-top:6px;line-height:1.5}
+.xcardbox{border:2px dashed var(--exam);border-radius:16px;padding:16px;text-align:center;margin:12px 0;max-width:320px}
+.xcw{font-size:28px;font-weight:800;margin:4px 0;color:var(--exam)}
+.xtips li{margin:6px 0}
+#xschreiben .panel,#xsprechen .panel{margin-bottom:12px}
+#xschreiben .panel h2,#xsprechen .panel h2{font-size:19px}
 footer{color:var(--muted);font-size:13px;margin-top:34px}
 [hidden]{display:none !important}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
@@ -214,7 +233,7 @@ footer{color:var(--muted);font-size:13px;margin-top:34px}
 <div class="wrap">
   <header>
     <h1 class="logo">Deutsch üben</h1>
-    <div class="flag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="flag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="sub">Everyday German with English and Bangla meanings. Pick a topic, learn the rules, then test yourself.</p>
     <div class="mods" id="mods"></div>
   </header>
@@ -324,6 +343,72 @@ footer{color:var(--muted);font-size:13px;margin-top:34px}
     <p class="hint">Each question is a sentence like the ones in the exam. After you answer, you’ll see the rule and hear the full sentence.</p>
   </section>
 
+  <!-- ===== ADJECTIVES ===== -->
+  <section id="alearn" hidden></section>
+  <section id="ateach" hidden></section>
+  <section id="asetup" class="panel" hidden>
+    <h2>Adjectives quiz</h2>
+    <div class="field">
+      <p>What do you want to practise?</p>
+      <div class="chips" data-key="amode">
+        <button class="chip" data-v="exam">Exam-style sentences: everything mixed</button>
+        <button class="chip" data-v="meaning">Meanings</button>
+        <button class="chip" data-v="opp">Opposites <small>(groß ↔ klein)</small></button>
+        <button class="chip" data-v="basics">After sein, sehr / zu / nicht, Wie findest du …?</button>
+        <button class="chip" data-v="comp">Comparing <small>(größer, am besten …)</small></button>
+        <button class="chip" data-v="col">Colours</button>
+        <button class="chip" data-v="end">Endings before a noun <small>(good to know)</small></button>
+      </div>
+      <p class="hint" id="aHint"></p>
+    </div>
+    <div class="field" id="aSetField">
+      <p>Which words?</p>
+      <div class="chips" data-key="aset" id="aSetChips"></div>
+    </div>
+    <div class="field" id="aLangField">
+      <p>Show meanings in</p>
+      <div class="chips" data-key="lang">
+        <button class="chip" data-v="en">English</button>
+        <button class="chip bn" data-v="bn">বাংলা</button>
+      </div>
+    </div>
+    <div class="field">
+      <p>Number of questions</p>
+      <div class="chips" data-key="count">
+        <button class="chip" data-v="10">10</button>
+        <button class="chip" data-v="20">20</button>
+        <button class="chip" data-v="50">50</button>
+        <button class="chip" data-v="all">All</button>
+      </div>
+    </div>
+    <div class="field">
+      <p>Pronunciation</p>
+      <div class="chips" data-key="auto">
+        <button class="chip" data-v="on">Read aloud automatically</button>
+        <button class="chip" data-v="off">Only when I tap Listen</button>
+      </div>
+      <div class="chips" data-key="rate" style="margin-top:8px">
+        <button class="chip" data-v="normal">Normal speed</button>
+        <button class="chip" data-v="slow">Slow</button>
+      </div>
+      <div class="voiceHint"></div>
+    </div>
+    <div class="row"><button class="btn" id="aStartBtn">Start quiz</button></div>
+    <p class="hint">The exam-style sentences show the rule after each answer and read the full sentence aloud.</p>
+  </section>
+  <section id="alist" hidden>
+    <input class="search" id="asearch" type="search" placeholder="Search adjectives in German, English or বাংলা" aria-label="Search adjectives">
+    <p class="hint">Tap an adjective to see its opposite, how to compare it and an example sentence.</p>
+    <div id="alistBody"></div>
+  </section>
+
+  <!-- ===== A1 EXAM ===== -->
+  <section id="xinfo" hidden></section>
+  <section id="xhoren" hidden></section>
+  <section id="xlesen" hidden></section>
+  <section id="xschreiben" hidden></section>
+  <section id="xsprechen" hidden></section>
+
   <!-- ===== TEACHER (filled by openTeach) ===== -->
   <section id="vteach" hidden></section>
   <section id="nteach" hidden></section>
@@ -430,7 +515,7 @@ footer{color:var(--muted);font-size:13px;margin-top:34px}
     <ul class="miss" id="rMiss"></ul>
   </section>
 
-  <footer>Word lists adapted from Life360 Germany’s “200 German Nouns”, “Top 500 German Words (A1)” and “100 German Verbs”, with articles, Bangla meanings, verb forms and a few corrections added.</footer>
+  <footer>Word lists adapted from Life360 Germany’s “200 German Nouns”, “Top 500 German Words (A1)” and “100 German Verbs”, and their adjective lessons, with articles, Bangla meanings, verb forms and a few corrections added.</footer>
 </div>
 
 <script>
@@ -1225,7 +1310,7 @@ const VRAW = `1|sein|to be|হওয়া / থাকা|sein|gewesen|H|||Ich b
 
 /* ===================== shared helpers ===================== */
 const $ = id => document.getElementById(id);
-const S = {mode:"article",lang:"en",cats:new Set(CATS.map((_,i)=>i)),count:"20",auto:"on",rate:"normal",vmode:"present",vset:"all",pmode:"exam"};
+const S = {mode:"article",lang:"en",cats:new Set(CATS.map((_,i)=>i)),count:"20",auto:"on",rate:"normal",vmode:"present",vset:"all",pmode:"exam",amode:"exam",aset:"all"};
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 const mean = w => S.lang==="en" ? w.en : w.bn;
@@ -1245,6 +1330,7 @@ document.addEventListener("click",e=>{
   if(key==="mode") renderCats();
   if(key==="vmode"||key==="vset") renderVHint();
   if(key==="pmode") renderPHint();
+  if(key==="amode"||key==="aset") renderAHint();
 });
 
 /* ---------- voice ---------- */
@@ -1411,6 +1497,7 @@ function results(){
   $("retryMissBtn").hidden = !uniq.length;
   $("rMiss").innerHTML = uniq.map(q=>q.miss).join("");
   $("retryMissBtn").onclick=()=>runQuiz(shuffle(uniq.map(q=>q.redo())), quizMod);
+  if(quizMod==="exam") $("rMsg").textContent += pct>=60 ? " That would be a pass in the real exam (60% needed)." : " In the real exam you need 60% to pass.";
   renderNextLesson();
 }
 // After practising a lesson, offer the next Teacher lesson. quizFrom = {cid, i} is set by the practise buttons.
@@ -1429,11 +1516,11 @@ $("rNext").addEventListener("click",e=>{
   const b=e.target.closest("[data-nx]"); if(!b || !quizFrom) return;
   const cid=quizFrom.cid, i=+b.dataset.nx, play = i!==quizFrom.i;
   if(cid==="vrules"||cid==="verbs") tVmode=cid;
-  show(cid==="nouns" ? "nteach" : cid==="pron" ? "pteach" : "vteach");
+  show(cid==="nouns" ? "nteach" : cid==="pron" ? "pteach" : cid==="adj" ? "ateach" : "vteach");
   goLesson(i);
   if(play) playStep();
 });
-$("newBtn").onclick=()=>show({verbs:"vsetup",pron:"psetup"}[quizMod]||"setup");
+$("newBtn").onclick=()=>show({verbs:"vsetup",pron:"psetup",adj:"asetup",exam:quizTab||"xinfo"}[quizMod]||"setup");
 
 /* ===================== NOUNS & WORDS module ===================== */
 
@@ -2085,7 +2172,7 @@ function nounCourse(){
   return {id:"nouns", unit:"Lesson", groups:["Getting started","Rules that always work","Rules that usually work","A weak rule","Everything else"], items};
 }
 const COURSES = {};
-const course = id => COURSES[id] || (COURSES[id] = id==="nouns" ? nounCourse() : id==="verbs" ? verbCourse() : id==="pron" ? pronCourse() : ruleCourse());
+const course = id => COURSES[id] || (COURSES[id] = id==="nouns" ? nounCourse() : id==="verbs" ? verbCourse() : id==="pron" ? pronCourse() : id==="adj" ? adjCourse() : ruleCourse());
 
 /* ---- player ---- */
 const T = {cid:"vrules", i:0, s:0, k:-1, run:0, playing:false, end:false}, TPOS = {};
@@ -2174,15 +2261,16 @@ function renderTeach(){
   renderTeachBoard();
 }
 function openTeach(sec){
-  const cid = sec==="nteach" ? "nouns" : sec==="pteach" ? "pron" : tVmode;
+  const cid = sec==="nteach" ? "nouns" : sec==="pteach" ? "pron" : sec==="ateach" ? "adj" : tVmode;
   if(T.cid!==cid){ TPOS[T.cid]={i:T.i,s:T.s}; stopLecture(); T.cid=cid; const p=TPOS[cid]||{i:0,s:0}; T.i=p.i; T.s=p.s; T.end=false; }
-  ["vteach","nteach","pteach"].forEach(x=>{ if(x!==sec) $(x).innerHTML = ""; });
-  const nouns = sec==="nteach", pron = sec==="pteach";
+  ["vteach","nteach","pteach","ateach"].forEach(x=>{ if(x!==sec) $(x).innerHTML = ""; });
+  const nouns = sec==="nteach", pron = sec==="pteach", adj = sec==="ateach";
   $(sec).innerHTML = `<div class="golden"><h2>Your German teacher</h2><p>${nouns
       ? "I’ll explain the der, die and das rules out loud, one by one, as if you’re starting from zero."
       : pron ? "I’ll explain every pronoun you need for A1 out loud, step by step, as if you’re starting from zero."
+      : adj ? "I’ll explain the A1 adjectives out loud: where they go, opposites, colours, comparing, and how they come up in the exam."
       : "I’ll explain everything out loud, step by step, as if you’re starting from zero."} When you see “Your turn”, say the German out loud. Tap any coloured word to hear it again.</p></div>
-    ${nouns || pron ? "" : `<div class="chips tmode" role="group" aria-label="What to learn"><button class="chip" data-tmode="vrules" aria-pressed="${tVmode==="vrules"}">Verb rules</button><button class="chip" data-tmode="verbs" aria-pressed="${tVmode==="verbs"}">Verb by verb</button></div>
+    ${nouns || pron || adj ? "" : `<div class="chips tmode" role="group" aria-label="What to learn"><button class="chip" data-tmode="vrules" aria-pressed="${tVmode==="vrules"}">Verb rules</button><button class="chip" data-tmode="verbs" aria-pressed="${tVmode==="verbs"}">Verb by verb</button></div>
     <p class="hint">${tVmode==="vrules" ? "All the A1 verb rules, in 24 short lessons. Start here." : "All 100 verbs, one at a time: meaning, forms, the rules each one follows, its past form and an example."}</p>`}
     <label class="tlabel" id="tlabel" for="tsel">Lesson</label>
     <select id="tsel" class="lsel"></select>
@@ -2223,7 +2311,7 @@ function teachClick(e){
   else if(b.dataset.tc==="again"){ goLesson(T.i); playStep(); }
   else if(b.dataset.tc==="practise"){ stopLecture(); course(T.cid).items[T.i].pr.run(); quizFrom = {cid:T.cid, i:T.i}; }
 }
-["vteach","nteach","pteach"].forEach(id=>{
+["vteach","nteach","pteach","ateach"].forEach(id=>{
   $(id).addEventListener("click", teachClick);
   $(id).addEventListener("change", e=>{ if(e.target.id==="tsel") goLesson(+e.target.value); });
 });
@@ -2552,29 +2640,951 @@ function pronCourse(){
     pr: l.pr ? {label:l.pr.label, run:()=>startPronQuiz(l.pr.mode, "20")} : null}))};
 }
 
+/* ===================== adjectives module ===================== */
+const AGROUPS = ["Size, age & weight","How things are","Colours","People: looks & character","Feelings & health","Food & temperature","Weather","Opinions","Time & order","Personal details","More words from the A1 list"];
+/* adjective|english|bangla|opposite|group|example DE|example EN */
+const ARAW = `groß|big, tall|বড়, লম্বা|klein|0|Unser Haus ist groß.|Our house is big.
+klein|small, short (person)|ছোট|groß|0|Die Wohnung ist klein, aber schön.|The flat is small but nice.
+lang|long|লম্বা|kurz|0|Der Film ist sehr lang.|The film is very long.
+kurz|short|ছোট, খাটো|lang|0|Die Pause ist nur kurz.|The break is only short.
+hoch|high, tall (building)|উঁচু|niedrig|0|Der Berg ist sehr hoch.|The mountain is very high.
+niedrig|low|নিচু|hoch|0|Die Preise sind niedrig.|The prices are low.
+alt|old|পুরানো (জিনিস), বৃদ্ধ (মানুষ)|neu, jung|0|Mein Auto ist schon alt.|My car is already old.
+neu|new|নতুন|alt|0|Ist das Handy neu?|Is the phone new?
+jung|young|তরুণ, অল্পবয়সী|alt|0|Meine Schwester ist noch jung.|My sister is still young.
+dick|fat, thick|মোটা|dünn|0|Das Buch ist sehr dick.|The book is very thick.
+dünn|thin|পাতলা|dick|0|Die Wände sind dünn.|The walls are thin.
+schlank|slim|ছিপছিপে, পাতলা|dick|0|Er ist groß und schlank.|He is tall and slim.
+schwer|heavy; hard|ভারী, কঠিন|leicht|0|Der Koffer ist schwer.|The suitcase is heavy.
+leicht|light; easy|হালকা, সহজ|schwer|0|Die Tasche ist leicht.|The bag is light.
+weit|far|দূর|nah|0|Der Bahnhof ist nicht weit.|The station isn’t far.
+nah|near, close|কাছে|weit|0|Die Schule ist ganz nah.|The school is very close.
+gut|good|ভালো|schlecht|1|Das Hotel ist gut.|The hotel is good.
+schlecht|bad|খারাপ|gut|1|Das Wetter ist schlecht.|The weather is bad.
+schön|beautiful, nice|সুন্দর|hässlich|1|Die Stadt ist sehr schön.|The city is very beautiful.
+hässlich|ugly|কুৎসিত|schön|1|Ich finde das Bild hässlich.|I think the picture is ugly.
+teuer|expensive|দামি|billig|1|Das Restaurant ist teuer.|The restaurant is expensive.
+billig|cheap|সস্তা|teuer|1|Die Schuhe waren billig.|The shoes were cheap.
+günstig|good value, low-priced|সাশ্রয়ী, কম দামের|teuer|1|Das Angebot ist günstig.|The offer is good value.
+kostenlos|free (costs nothing)|বিনামূল্যে|teuer|1|Der Eintritt ist kostenlos.|Entry is free.
+sauber|clean|পরিষ্কার|schmutzig|1|Das Zimmer ist sauber.|The room is clean.
+schmutzig|dirty|নোংরা|sauber|1|Meine Hose ist schmutzig.|My trousers are dirty.
+laut|loud, noisy|জোরে, উচ্চ শব্দে|leise|1|Die Straße ist sehr laut.|The street is very noisy.
+leise|quiet, soft (sound)|আস্তে, কম শব্দে|laut|1|Bitte sprechen Sie leise.|Please speak quietly.
+ruhig|calm, quiet|শান্ত|laut|1|Wir wohnen sehr ruhig.|We live somewhere very quiet.
+hell|bright, light|উজ্জ্বল, আলোকিত|dunkel|1|Das Zimmer ist schön hell.|The room is nice and bright.
+dunkel|dark|অন্ধকার|hell|1|Im Winter ist es früh dunkel.|In winter it gets dark early.
+voll|full|পরিপূর্ণ, ভর্তি|leer|1|Der Bus ist voll.|The bus is full.
+leer|empty|খালি|voll|1|Der Kühlschrank ist leer.|The fridge is empty.
+offen|open|খোলা|geschlossen|1|Die Tür ist offen.|The door is open.
+geöffnet|open (shops, offices)|খোলা (দোকান, অফিস)|geschlossen|1|Die Apotheke ist bis 20 Uhr geöffnet.|The chemist is open until 8 pm.
+geschlossen|closed|বন্ধ|geöffnet|1|Am Sonntag ist die Bank geschlossen.|The bank is closed on Sunday.
+frei|free, available|খালি, মুক্ত|besetzt|1|Ist der Platz noch frei?|Is this seat still free?
+besetzt|taken, occupied|দখল করা, ব্যস্ত|frei|1|Die Toilette ist besetzt.|The toilet is occupied.
+kaputt|broken|ভাঙা, নষ্ট||1|Mein Fahrrad ist kaputt.|My bike is broken.
+nass|wet|ভেজা|trocken|1|Meine Jacke ist nass.|My jacket is wet.
+trocken|dry|শুকনো|nass|1|Die Wäsche ist noch nicht trocken.|The washing isn’t dry yet.
+schnell|fast|দ্রুত|langsam|1|Der Zug ist schnell.|The train is fast.
+langsam|slow|ধীরে|schnell|1|Bitte sprechen Sie langsam.|Please speak slowly.
+einfach|easy, simple|সহজ|schwierig|1|Die Aufgabe ist einfach.|The task is easy.
+schwierig|difficult|কঠিন|einfach|1|Deutsch ist nicht so schwierig.|German isn’t that difficult.
+bequem|comfortable|আরামদায়ক|unbequem|1|Das Sofa ist bequem.|The sofa is comfortable.
+unbequem|uncomfortable|অস্বস্তিকর|bequem|1|Die Schuhe sind unbequem.|The shoes are uncomfortable.
+möglich|possible|সম্ভব|unmöglich|1|Ist das möglich?|Is that possible?
+unmöglich|impossible|অসম্ভব|möglich|1|Heute ist das leider unmöglich.|Unfortunately that’s impossible today.
+richtig|right, correct|সঠিক|falsch|1|Die Antwort ist richtig.|The answer is correct.
+falsch|wrong|ভুল|richtig|1|Die Nummer ist falsch.|The number is wrong.
+klar|clear|পরিষ্কার, স্পষ্ট|unklar|1|Alles klar!|All clear! (OK!)
+unklar|unclear|অস্পষ্ট|klar|1|Die Frage ist unklar.|The question is unclear.
+wichtig|important|গুরুত্বপূর্ণ|unwichtig|1|Der Termin ist wichtig.|The appointment is important.
+unwichtig|unimportant|অগুরুত্বপূর্ণ|wichtig|1|Das ist jetzt unwichtig.|That’s not important now.
+praktisch|practical, handy|কাজের, সুবিধাজনক|unpraktisch|1|Die Tasche ist sehr praktisch.|The bag is very handy.
+modern|modern|আধুনিক|altmodisch|1|Die Küche ist modern.|The kitchen is modern.
+rot|red|লাল||2|Die Tomate ist rot.|The tomato is red.
+blau|blue|নীল||2|Der Himmel ist blau.|The sky is blue.
+grün|green|সবুজ||2|Das Gras ist grün.|The grass is green.
+gelb|yellow|হলুদ||2|Die Banane ist gelb.|The banana is yellow.
+weiß|white|সাদা|schwarz|2|Der Schnee ist weiß.|The snow is white.
+schwarz|black|কালো|weiß|2|Ich trinke den Kaffee schwarz.|I drink my coffee black.
+grau|grey|ধূসর||2|Heute ist der Himmel grau.|Today the sky is grey.
+braun|brown|বাদামি||2|Er hat braune Augen.|He has brown eyes.
+orange|orange|কমলা||2|Die Jacke ist orange.|The jacket is orange.
+rosa|pink|গোলাপি||2|Das Kleid ist rosa.|The dress is pink.
+lila|purple|বেগুনি||2|Meine Lieblingsfarbe ist Lila.|My favourite colour is purple.
+bunt|colourful|রঙিন||2|Die Blumen sind bunt.|The flowers are colourful.
+freundlich|friendly|আন্তরিক, বন্ধুসুলভ|unfreundlich|3|Die Verkäuferin ist sehr freundlich.|The shop assistant is very friendly.
+unfreundlich|unfriendly|অভদ্র, বিরাগপূর্ণ|freundlich|3|Der Kellner war unfreundlich.|The waiter was unfriendly.
+nett|nice, kind|ভালো, দয়ালু||3|Meine Nachbarn sind nett.|My neighbours are nice.
+sympathisch|likeable|ভালো লাগার মতো, মিশুক|unsympathisch|3|Ich finde ihn sympathisch.|I like him.
+lustig|funny|মজার||3|Mein Onkel ist sehr lustig.|My uncle is very funny.
+interessant|interesting|আকর্ষণীয়|langweilig|3|Das Buch ist interessant.|The book is interesting.
+langweilig|boring|একঘেয়ে, বিরক্তিকর|interessant|3|Der Film war langweilig.|The film was boring.
+fleißig|hard-working|পরিশ্রমী|faul|3|Sie ist sehr fleißig.|She is very hard-working.
+faul|lazy|অলস|fleißig|3|Am Sonntag bin ich faul.|On Sundays I’m lazy.
+reich|rich|ধনী|arm|3|Er ist nicht reich.|He isn’t rich.
+arm|poor|গরীব|reich|3|Die Familie ist arm.|The family is poor.
+stark|strong|শক্তিশালী|schwach|3|Mein Bruder ist sehr stark.|My brother is very strong.
+schwach|weak|দুর্বল|stark|3|Nach der Grippe bin ich noch schwach.|After the flu I’m still weak.
+hübsch|pretty|সুন্দর, সুশ্রী|hässlich|3|Das Baby ist hübsch.|The baby is pretty.
+blond|blond|সোনালি চুলের||3|Sie hat blonde Haare.|She has blond hair.
+glücklich|happy|সুখী|traurig|4|Wir sind sehr glücklich.|We are very happy.
+traurig|sad|দুঃখিত, বিষণ্ণ|glücklich|4|Warum bist du traurig?|Why are you sad?
+froh|glad|খুশি|traurig|4|Ich bin froh, dass du da bist.|I’m glad you’re here.
+zufrieden|satisfied, content|সন্তুষ্ট|unzufrieden|4|Sind Sie zufrieden?|Are you satisfied?
+müde|tired|ক্লান্ত|wach|4|Ich bin heute sehr müde.|I’m very tired today.
+wach|awake|জাগ্রত|müde|4|Bist du schon wach?|Are you awake yet?
+krank|ill, sick|অসুস্থ|gesund|4|Mein Kind ist krank.|My child is ill.
+gesund|healthy|সুস্থ|krank|4|Obst ist gesund.|Fruit is healthy.
+hungrig|hungry|ক্ষুধার্ত|satt|4|Die Kinder sind hungrig.|The children are hungry.
+satt|full (after eating)|পেট ভরা|hungrig|4|Danke, ich bin satt.|Thanks, I’m full.
+durstig|thirsty|তৃষ্ণার্ত||4|Nach dem Sport bin ich durstig.|After sport I’m thirsty.
+nervös|nervous|নার্ভাস, উদ্বিগ্ন|ruhig|4|Vor der Prüfung bin ich nervös.|Before the exam I’m nervous.
+böse|angry; bad|রাগান্বিত||4|Bist du böse auf mich?|Are you angry with me?
+allein|alone|একা|zusammen|4|Ich wohne allein.|I live alone.
+fertig|ready, finished|প্রস্তুত, শেষ||4|Das Essen ist fertig.|The food is ready.
+lecker|tasty|সুস্বাদু||5|Die Suppe ist lecker.|The soup is tasty.
+süß|sweet|মিষ্টি|sauer|5|Der Kuchen ist sehr süß.|The cake is very sweet.
+sauer|sour|টক|süß|5|Die Zitrone ist sauer.|The lemon is sour.
+salzig|salty|নোনতা||5|Die Suppe ist zu salzig.|The soup is too salty.
+scharf|spicy, hot|ঝাল||5|Ich esse gern scharf.|I like spicy food.
+frisch|fresh|তাজা||5|Das Brot ist frisch.|The bread is fresh.
+heiß|hot|গরম|kalt|5|Vorsicht, der Tee ist heiß!|Careful, the tea is hot!
+warm|warm|উষ্ণ|kalt|5|Heute ist es warm.|It’s warm today.
+kühl|cool|শীতল|warm|5|Am Abend ist es kühl.|In the evening it’s cool.
+kalt|cold|ঠাণ্ডা|warm|5|Mir ist kalt.|I’m cold.
+vegetarisch|vegetarian|নিরামিষ||5|Ich esse vegetarisch.|I eat vegetarian food.
+sonnig|sunny|রৌদ্রোজ্জ্বল||6|Morgen wird es sonnig.|Tomorrow will be sunny.
+windig|windy|ঝোড়ো হাওয়া||6|An der Nordsee ist es oft windig.|It’s often windy by the North Sea.
+bewölkt|cloudy|মেঘলা||6|Der Himmel ist bewölkt.|The sky is cloudy.
+regnerisch|rainy|বৃষ্টিময়||6|Der April ist oft regnerisch.|April is often rainy.
+toll|great|দারুণ||7|Die Party war toll!|The party was great!
+super|super, great|চমৎকার||7|Das Essen ist super.|The food is great.
+prima|great, fine|খুব ভালো||7|Prima, das machen wir!|Great, let’s do that!
+wunderbar|wonderful|চমৎকার, অসাধারণ||7|Das Wetter ist wunderbar.|The weather is wonderful.
+schrecklich|terrible|ভয়ানক||7|Der Stau war schrecklich.|The traffic jam was terrible.
+lieb|dear, sweet|প্রিয়, মিষ্টি||7|Das ist sehr lieb von dir.|That’s very sweet of you.
+früh|early|তাড়াতাড়ি, ভোরে|spät|8|Ich stehe früh auf.|I get up early.
+spät|late|দেরি|früh|8|Es ist schon spät.|It’s already late.
+pünktlich|on time|সময়মতো|unpünktlich|8|Der Zug ist pünktlich.|The train is on time.
+erste|first|প্রথম|letzte|8|Das ist mein erster Tag.|This is my first day.
+letzte|last|শেষ, গত|erste|8|Letzte Woche war ich krank.|Last week I was ill.
+nächste|next|পরবর্তী||8|Nächste Woche habe ich Urlaub.|Next week I’m on holiday.
+ledig|single (not married)|অবিবাহিত|verheiratet|9|Ich bin ledig.|I’m single.
+verheiratet|married|বিবাহিত|ledig|9|Sind Sie verheiratet?|Are you married?
+geschieden|divorced|তালাকপ্রাপ্ত||9|Meine Eltern sind geschieden.|My parents are divorced.
+deutsch|German|জার্মান||9|Ist das ein deutsches Auto?|Is that a German car?
+bekannt|well-known|পরিচিত, বিখ্যাত|unbekannt|9|Der Sänger ist sehr bekannt.|The singer is very well known.
+privat|private|ব্যক্তিগত|öffentlich|9|Das ist meine private Nummer.|That’s my private number.
+öffentlich|public|জনসাধারণের, সরকারি|privat|9|Ich fahre mit öffentlichen Verkehrsmitteln.|I use public transport.
+viel|much, a lot|অনেক|wenig|10|Ich habe viel Arbeit.|I have a lot of work.
+wenig|little, not much|কম|viel|10|Wir haben wenig Zeit.|We have little time.
+ganz|whole; quite|সম্পূর্ণ, পুরো||10|Ich habe den ganzen Tag gearbeitet.|I worked the whole day.
+andere|other|অন্য||10|Haben Sie eine andere Farbe?|Do you have another colour?
+eigen|own|নিজের||10|Ich habe ein eigenes Zimmer.|I have my own room.
+genau|exact|ঠিক, যথাযথ||10|Genau!|Exactly!
+sicher|sure; safe|নিশ্চিত, নিরাপদ|unsicher|10|Bist du sicher?|Are you sure?
+verschieden|different|ভিন্ন, আলাদা|gleich|10|Die Kinder sind sehr verschieden.|The children are very different.
+gleich|same|একই|verschieden|10|Wir haben das gleiche Auto.|We have the same car.
+ähnlich|similar|একই রকম||10|Die Wörter sind ähnlich.|The words are similar.
+persönlich|personal; in person|ব্যক্তিগত|unpersönlich|10|Ich komme persönlich vorbei.|I’ll come by in person.
+international|international|আন্তর্জাতিক||10|Die Schule ist international.|The school is international.
+halb|half|অর্ধেক||10|Es ist halb drei.|It’s half past two.`;
+const ADJ = ARAW.split("\n").map((l,i)=>{ const [w,en,bn,opp,g,exde,exen]=l.split("|"); return {id:i,w,en,bn,opp,g:+g,exde,exen}; });
+const ADJ_BY = Object.fromEntries(ADJ.map(a=>[a.w,a]));
+
+/* comparison: adjective|comparative|superlative */
+const ACOMP = `gut|besser|am besten
+viel|mehr|am meisten
+gern|lieber|am liebsten
+groß|größer|am größten
+hoch|höher|am höchsten
+nah|näher|am nächsten
+alt|älter|am ältesten
+jung|jünger|am jüngsten
+lang|länger|am längsten
+kurz|kürzer|am kürzesten
+warm|wärmer|am wärmsten
+kalt|kälter|am kältesten
+arm|ärmer|am ärmsten
+stark|stärker|am stärksten
+schwach|schwächer|am schwächsten
+krank|kränker|am kränksten
+teuer|teurer|am teuersten
+dunkel|dunkler|am dunkelsten
+klein|kleiner|am kleinsten
+schnell|schneller|am schnellsten
+billig|billiger|am billigsten
+schön|schöner|am schönsten
+neu|neuer|am neuesten
+heiß|heißer|am heißesten
+interessant|interessanter|am interessantesten
+leicht|leichter|am leichtesten
+schwer|schwerer|am schwersten
+laut|lauter|am lautesten
+leise|leiser|am leisesten
+früh|früher|am frühesten
+spät|später|am spätesten
+langsam|langsamer|am langsamsten`.split("\n").map(l=>{ const [w,c,s]=l.split("|"); return {w,c,s,irr:["gut","viel","gern","groß","hoch","nah"].includes(w),uml:/[äöü]/.test(c)&&!/[äöü]/.test(w)}; });
+
+/* Exam-style gap sentences: topic|sentence with _|answer|wrong,wrong,wrong|English|why */
+const ARAWQ = `pred|Das Hotel ist sehr _.|schön|schöne,schöner,schönes|The hotel is very beautiful.|After sein (ist, sind …) the adjective has no ending: Das Hotel ist schön.
+pred|Mein Bruder ist 20 Jahre _.|alt|alte,alter,alten|My brother is 20 years old.|“… Jahre alt” never changes. After sein there is no ending.
+pred|Der Kaffee ist _. Ich trinke ihn nicht.|kalt|kalter,kalte,kaltes|The coffee is cold. I’m not drinking it.|The adjective comes after ist, so it stays in its basic form.
+pred|Ich finde den Film _.|langweilig|langweiligen,langweiliger,langweilige|I think the film is boring.|Ich finde + something + adjective: no ending.
+pred|Die Kinder sind sehr _.|müde|müden,müder,müdes|The children are very tired.|Even with sind (plural), the adjective after sein has no ending.
+pred|Das Wetter wird morgen _.|schön|schönes,schöne,schönem|The weather will be nice tomorrow.|werden works like sein: the adjective after it has no ending.
+pred|Wie geht es dir? – Danke, _!|gut|guten,gute,guter|How are you? – Fine, thanks!|Alone, as an answer, the adjective has no ending: gut, sehr gut, nicht so gut.
+mean|Die Wohnung kostet 1500 Euro im Monat. Sie ist sehr _.|teuer|billig,klein,leise|The flat costs 1500 euros a month. It’s very expensive.|1500 euros is a lot of money, so it’s teuer (expensive). The opposite is billig.
+mean|Es ist 23 Uhr. Ich gehe ins Bett, ich bin _.|müde|durstig,laut,pünktlich|It’s 11 pm. I’m going to bed, I’m tired.|müde = tired. Going to bed late at night is the clue.
+mean|Kannst du bitte die Heizung anmachen? Mir ist _.|kalt|heiß,warm,satt|Can you turn the heating on, please? I’m cold.|Mir ist kalt = I’m cold. Germans say “mir ist kalt”, not “ich bin kalt”.
+mean|Ich habe seit gestern Fieber. Ich bin _.|krank|gesund,satt,froh|I’ve had a fever since yesterday. I’m ill.|Fieber (fever) means you are krank (ill). The opposite is gesund.
+mean|Ist der Platz hier noch _? – Ja, bitte.|frei|besetzt,voll,kaputt|Is this seat still free? – Yes, please.|frei = free, available. You’ll hear this question on trains, in cafés and in waiting rooms.
+mean|Ist hier frei? – Nein, der Platz ist leider _.|besetzt|frei,leer,offen|Is this free? – No, sorry, the seat is taken.|besetzt = taken, occupied. It is the opposite of frei.
+mean|Die Waschmaschine funktioniert nicht. Sie ist _.|kaputt|neu,frei,fertig|The washing machine doesn’t work. It’s broken.|kaputt = broken. It’s on many signs: Aufzug kaputt (lift out of order).
+mean|Die Bank hat am Sonntag zu. Sie ist _.|geschlossen|offen,voll,frei|The bank is shut on Sunday. It’s closed.|zu haben = geschlossen sein (closed). Open is geöffnet or offen.
+mean|Sind Sie verheiratet? – Nein, ich bin _.|ledig|verheiratet,leer,pünktlich|Are you married? – No, I’m single.|ledig = single. You find it on forms: ledig, verheiratet, geschieden.
+mean|In der Bibliothek muss man _ sein.|leise|laut,schnell,hungrig|You have to be quiet in the library.|leise = quiet (not loud). The opposite is laut.
+mean|Ich habe Durst. Ich bin _.|durstig|hungrig,müde,satt|I’m thirsty.|Durst = thirst, so durstig. Hunger = hunger, so hungrig.
+mean|Danke, ich möchte nichts mehr essen. Ich bin _.|satt|hungrig,durstig,leer|Thanks, I don’t want any more food. I’m full.|satt = full after eating. A polite way to say no to more food.
+mean|Der Zug kommt genau um 8 Uhr, wie geplant. Er ist _.|pünktlich|spät,langsam,kaputt|The train arrives at exactly 8, as planned. It’s on time.|pünktlich = on time. Germans love this word!
+deg|Der Koffer ist _ schwer. Ich kann ihn nicht tragen.|zu|sehr,ziemlich,nicht|The suitcase is too heavy. I can’t carry it.|zu = too: more than is good, so there is a problem (I can’t carry it). sehr only means very.
+deg|Die Jacke ist schön, aber _ teuer. Ich kaufe sie nicht.|zu|sehr,nicht,kein|The jacket is nice, but too expensive. I’m not buying it.|zu teuer = too expensive, so I don’t buy it. That’s the zu idea: a problem.
+deg|Das Essen ist _ gut! Ich nehme noch etwas.|sehr|zu,nicht,kein|The food is very good! I’ll have some more.|sehr = very, positive. zu gut doesn’t make sense here.
+deg|Die Wohnung ist _ groß, nur 25 Quadratmeter.|nicht|sehr,zu,kein|The flat isn’t big, only 25 square metres.|nicht goes before an adjective. kein only goes before a noun (kein Balkon).
+deg|Der Test war _ schwer. Ich habe alles gewusst.|nicht|sehr,zu,kein|The test wasn’t hard. I knew everything.|I knew everything, so it was nicht schwer. Use nicht with adjectives, not kein.
+deg|Mein Zimmer ist _ klein, aber es ist hell.|ziemlich|zu viel,kein,nichts|My room is quite small, but it’s bright.|ziemlich = quite, rather. It’s weaker than sehr.
+opp|Das ist nicht falsch, das ist _!|richtig|falsch,schlecht,klein|That’s not wrong, that’s right!|The opposite of falsch is richtig.
+opp|Die Straße ist nicht ruhig, sie ist sehr _.|laut|leise,still,leer|The street isn’t quiet, it’s very loud.|The opposite of ruhig or leise is laut.
+opp|Der Bus ist nicht voll, er ist fast _.|leer|voll,offen,frei|The bus isn’t full, it’s almost empty.|voll ↔ leer (full ↔ empty).
+opp|Das Zimmer ist nicht hell, es ist _.|dunkel|hell,sauber,neu|The room isn’t bright, it’s dark.|hell ↔ dunkel (bright ↔ dark).
+opp|Mein Handy ist nicht neu, es ist schon fünf Jahre _.|alt|neu,jung,kurz|My phone isn’t new, it’s already five years old.|For things, the opposite of neu is alt. For people, the opposite of alt is jung.
+opp|Die Aufgabe ist nicht schwierig. Sie ist ganz _.|einfach|schwer,teuer,lang|The task isn’t difficult. It’s quite easy.|schwierig ↔ einfach. leicht also means easy.
+opp|Er ist nicht arm, er ist _.|reich|stark,alt,groß|He isn’t poor, he’s rich.|arm ↔ reich (poor ↔ rich).
+opp|Das ist nicht möglich, das ist _!|unmöglich|möglich,falsch,schlecht|That isn’t possible, that’s impossible!|un- in front makes the opposite: möglich → unmöglich, freundlich → unfreundlich.
+col|Die Banane ist _.|gelb|blau,lila,rosa|The banana is yellow.|gelb = yellow.
+col|Die Tomate ist _.|rot|blau,grau,lila|The tomato is red.|rot = red.
+col|Das Gras ist _.|grün|rot,rosa,gelb|The grass is green.|grün = green.
+col|Die Milch ist _.|weiß|schwarz,grün,blau|Milk is white.|weiß = white. Opposite: schwarz.
+col|Kaffee ohne Milch ist _.|schwarz|weiß,gelb,rosa|Coffee without milk is black.|schwarz = black. “Ich trinke den Kaffee schwarz.”
+col|Die Schokolade ist _.|braun|blau,grün,rosa|The chocolate is brown.|braun = brown.
+col|Die Sonne scheint und der Himmel ist _.|blau|grau,schwarz,braun|The sun is shining and the sky is blue.|blau = blue. A grey sky (grau) means clouds.
+col|Welche _ hat dein Auto? – Rot.|Farbe|Größe,Zeit,Nummer|What colour is your car? – Red.|Ask about colour with “Welche Farbe hat …?”. Answer with the colour alone, no ending.
+comp|Berlin ist _ als Bonn.|größer|groß,am größten,großer|Berlin is bigger than Bonn.|To compare two things: adjective + er + als. Short words often get an umlaut: groß → größer.
+comp|Mein Bruder ist zwei Jahre _ als ich.|älter|alter,alt,am ältesten|My brother is two years older than me.|alt → älter (with umlaut) → am ältesten.
+comp|Ich trinke _ Tee als Kaffee.|lieber|gerner,mehr gern,am liebsten|I prefer tea to coffee.|gern is irregular: gern → lieber → am liebsten. Never “gerner”.
+comp|Pizza ist gut, aber Döner ist _.|besser|guter,mehr gut,bester|Pizza is good, but döner is better.|gut is irregular: gut → besser → am besten.
+comp|Tom hat viel Geld, aber Anna hat noch _.|mehr|vieler,viel,meisten|Tom has a lot of money, but Anna has even more.|viel is irregular: viel → mehr → am meisten.
+comp|Im Sommer ist es _ als im Winter.|wärmer|warmer,mehr warm,am wärmsten|In summer it’s warmer than in winter.|warm → wärmer → am wärmsten (with umlaut).
+comp|Der ICE ist _ als der Bus.|schneller|schnell,mehr schnell,am schnellsten|The ICE is faster than the bus.|schnell → schneller. Two things compared: -er + als.
+comp|Das Kleid ist _ als die Bluse.|teurer|teuerer,teuer,am teuersten|The dress is more expensive than the blouse.|teuer drops an e: teurer (not teuerer). The same with dunkel → dunkler.
+comp|Wer ist am _ in deiner Familie?|größten|größer,groß,größte|Who is the tallest in your family?|The highest degree: am + adjective + sten. groß → am größten.
+comp|Am _ esse ich Pizza.|liebsten|lieber,gernsten,meisten|Most of all I like eating pizza.|gern → lieber → am liebsten. “Am liebsten …” = what I like most.
+comp|Anna ist so groß _ ihre Mutter.|wie|als,so,dann|Anna is as tall as her mother.|Equal: so … wie (as … as). Different: -er + als.
+comp|Mein Auto ist kleiner _ dein Auto.|als|wie,dann,so|My car is smaller than your car.|After a comparative (kleiner, größer …) use als (than).
+wie|Wie _ du das Buch? – Ich finde es toll.|findest|gefällt,bist,hast|What do you think of the book? – I think it’s great.|Wie findest du …? – Ich finde … + adjective. A typical speaking question.
+wie|Wie _ das Wetter in Hamburg? – Es regnet oft.|ist|hat,macht,findet|What’s the weather like in Hamburg? – It often rains.|Wie ist …? asks what something is like. Answer with sein + adjective.
+wie|_ ist dein neuer Lehrer? – Sehr nett.|Wie|Was,Wer,Wo|What’s your new teacher like? – Very nice.|Wie ist …? = What is … like? The answer is an adjective.
+wie|Das Kleid _ mir gut.|gefällt|finde,mag,bin|I like the dress.|gefallen: Das Kleid gefällt mir. The thing you like is the subject.
+wie|Die Suppe _ sehr gut.|schmeckt|isst,trinkt,kocht|The soup tastes very good.|schmecken + adjective: Das schmeckt gut / lecker.
+end|Das ist ein _ Auto.|neues|neue,neuer,neu|That’s a new car.|Good to know: before a das noun after ein, the adjective ends in -es: ein neues Auto.
+end|Er ist ein _ Mann.|netter|nette,netten,nettes|He is a nice man.|Good to know: before a der noun after ein (subject), the ending is -er: ein netter Mann.
+end|Das ist eine _ Wohnung.|schöne|schönen,schöner,schönes|That’s a beautiful flat.|Good to know: before a die noun, the ending is -e: eine schöne Wohnung.
+end|Ich habe einen _ Hund.|kleinen|kleiner,kleine,kleines|I have a small dog.|Good to know: after einen (der word, object), the ending is -en: einen kleinen Hund.
+end|Der _ Computer ist kaputt.|neue|neuer,neuen,neues|The new computer is broken.|Good to know: after der, die, das (subject) the ending is -e: der neue Computer.
+end|Ich kaufe den _ Pullover.|blauen|blaue,blauer,blaues|I’m buying the blue jumper.|Good to know: after den, the ending is -en: den blauen Pullover.
+end|Wir haben ein _ Haus mit Garten.|großes|große,großer,großen|We have a big house with a garden.|Good to know: ein + das word: -es, both as subject and object: ein großes Haus.
+end|Sie hat _ Haare.|lange|langen,langer,langes|She has long hair.|Good to know: plural without an article ends in -e: lange Haare, braune Augen.
+exam|Das Konzert ist _: Der Eintritt kostet nichts.|kostenlos|teuer,voll,besetzt|The concert is free: entry costs nothing.|kostenlos (or frei, gratis) = costs nothing. Typical in Lesen, Teil 2 and 3.
+exam|Das Geschäft ist von 8 bis 20 Uhr _.|geöffnet|geschlossen,besetzt,kaputt|The shop is open from 8 am to 8 pm.|Signs: geöffnet = open, geschlossen = closed. Very common in Lesen, Teil 3.
+exam|Das Zimmer ist _: nur 15 Quadratmeter, aber hell und ruhig.|klein|groß,laut,dunkel|The room is small: only 15 square metres, but bright and quiet.|15 m² is small. aber contrasts the bad point (klein) with the good ones (hell, ruhig).
+exam|Das Wetter ist heute _: Es regnet und es ist kalt.|schlecht|schön,sonnig,warm|The weather is bad today: it’s raining and cold.|Rain and cold = schlecht. Weather comes up in Hören, Teil 2 (radio).
+exam|Morgen wird es _: 30 Grad und viel Sonne.|heiß|kalt,kühl,bewölkt|Tomorrow it will be hot: 30 degrees and lots of sun.|30 Grad = heiß. In the exam, listen for the numbers and the weather words.
+exam|Achtung! Der Boden ist _.|nass|trocken,leer,frei|Caution! The floor is wet.|A warning sign: nass = wet. The opposite is trocken.
+exam|Der Kurs ist _: Wir haben keine Plätze mehr.|voll|leer,frei,offen|The course is full: we have no more places.|voll = full, so no places. The opposite is frei (places available).
+exam|Die Waschmaschine ist neu und sehr _: nur 199 Euro.|günstig|teuer,laut,schwer|The washing machine is new and very good value: only 199 euros.|“nur 199 Euro” tells you the price is low: günstig or billig.
+exam|Sehr _ Damen und Herren,|geehrte|geehrter,geehrtes,gute|Dear Sir or Madam,|The formal email start: Sehr geehrte Damen und Herren, / Sehr geehrter Herr …, / Sehr geehrte Frau …
+exam|Mit _ Grüßen|freundlichen|freundliche,freundlicher,freundlich|Kind regards|The formal email ending is always “Mit freundlichen Grüßen”. Learn it as one block.
+exam|Mein Deutsch ist noch nicht so _.|gut|guter,gute,besser|My German isn’t that good yet.|A useful sentence for the speaking test. After sein: no ending.
+exam|Der Arzt sagt: Sie sind _. Bleiben Sie drei Tage im Bett.|krank|gesund,fertig,pünktlich|The doctor says: you are ill. Stay in bed for three days.|krank = ill. A typical phone message in Hören, Teil 3, or an email in Schreiben.`;
+const ABANK = ARAWQ.split("\n").map((l,i)=>{ const [t,s,a,w,en,why]=l.split("|"); return {id:i,t,s,a,w:w.split(","),en,why}; });
+const ATOPIC = {pred:"after sein: no ending",mean:"meaning in context",deg:"sehr, zu, nicht",opp:"opposites",col:"colours",comp:"comparing",wie:"Wie ist …? Wie findest du …?",end:"endings (good to know)",exam:"exam situations"};
+const AMODES = {exam:Object.keys(ATOPIC), basics:["pred","deg","wie","mean"], comp:["comp"], end:["end"], col:["col"]};
+
+/* ---------- adjective questions ---------- */
+function aFill(t){ const s=$("slot"); if(!s) return; s.textContent=t; s.style.color="var(--adj)"; s.style.borderColor="var(--adj)"; }
+const aFull = it => it.s.replace("_", it.a);
+const aTag = t => `<span class="rtag r-adj">${esc(t)}</span>`;
+function aQ(it){
+  const full=aFull(it), [pre,post]=it.s.split("_");
+  return {key:"a"+it.id, prompt:"Fill the gap.", size:"small",
+    word:`${esc(pre)}<span class="slot" id="slot">?</span>${esc(post)}`, gloss:esc(it.en), layout:"",
+    opts:shuffle([it.a,...it.w]).map(x=>({v:x,html:esc(x)})), ans:it.a, sayBefore:null, sayAfter:full,
+    reveal:()=>aFill(it.a),
+    feedback:ok=>`<div class="rulehint r-adj"><p class="rh-title">${ok?"Rule":"Remember this rule"}: <span class="rh-tag">${esc(ATOPIC[it.t])}</span></p><p>${esc(it.why)}</p></div><p>${sayBtn(full, esc(full))} <span class="tip">${esc(it.en)}</span></p>`,
+    miss:`<li><span>${esc(full)} ${aTag(ATOPIC[it.t])}</span><span>${esc(it.en)}</span></li>`,
+    redo:()=>aQ(it)};
+}
+const enWords = s => s.toLowerCase().split(/[^a-z]+/).filter(x=>x.length>2 && !["not","the","after","things","people","person","much"].includes(x));
+const tooClose = (a,b) => a.w===b.w || enWords(a.en).some(x=>enWords(b.en).includes(x)) || a.bn.split(/[,\s]+/).some(x=>x.length>1 && b.bn.split(/[,\s]+/).includes(x));
+function aDistract(a, n){
+  const same = shuffle(ADJ.filter(b=>b.g===a.g && !tooClose(a,b))), rest = shuffle(ADJ.filter(b=>b.g!==a.g && !tooClose(a,b)));
+  const out=[]; for(const b of [...same,...rest]){ if(out.length>=n) break; if(!out.some(c=>tooClose(c,b))) out.push(b); }
+  return out;
+}
+const aEx = a => `<p>${sayBtn(a.exde, esc(a.exde))} <span class="tip">${esc(a.exen)}</span></p>`;
+function aMeanQ(a){
+  const opts=shuffle([a,...aDistract(a,3)]);
+  return {key:"am"+a.id, prompt:"What does this mean?", size:"", word:esc(a.w), gloss:"", layout:"",
+    opts:opts.map(b=>({v:String(b.id), html:meanHTML(b)})), ans:a.id, sayBefore:a.w, sayAfter:a.w,
+    feedback:ok=>`<p><b>${esc(a.w)}</b> = ${esc(a.en)} · <span class="bn">${esc(a.bn)}</span>${a.opp?` <span class="tip">↔ ${esc(a.opp)}</span>`:""}</p>${aEx(a)}`,
+    miss:`<li><span><b>${esc(a.w)}</b>${a.opp?` <span class="tip">↔ ${esc(a.opp)}</span>`:""}</span><span>${esc(a.en)} · <span class="bn">${esc(a.bn)}</span></span></li>`,
+    redo:()=>aMeanQ(a)};
+}
+const oppOf = a => a.opp && !a.opp.includes(",") ? a.opp : "";
+function aOppQ(a){
+  const ans=oppOf(a);
+  const pool=shuffle(ADJ.filter(b=>b.w!==ans && b.w!==a.w && !tooClose(b, ADJ_BY[ans]||{w:ans,en:"",bn:""}) && !tooClose(b,a)));
+  const ws=[...new Set(pool.filter(b=>b.g===a.g).concat(pool).map(b=>b.w))].slice(0,3);
+  return {key:"ao"+a.id, prompt:"What is the opposite?", size:"", word:`${esc(a.w)} <span class="pron">↔</span> <span class="slot" id="slot">?</span>`, gloss:`${esc(a.en)} · <span class="bn">${esc(a.bn)}</span>`, layout:"",
+    opts:shuffle([ans,...ws]).map(x=>({v:x,html:esc(x)})), ans, sayBefore:a.w, sayAfter:`${a.w}, ${ans}`,
+    reveal:()=>aFill(ans),
+    feedback:ok=>{ const o=ADJ_BY[ans]; return `<p><b>${esc(a.w)}</b> (${esc(a.en)}) ↔ <b>${esc(ans)}</b>${o?` (${esc(o.en)} · <span class="bn">${esc(o.bn)}</span>)`:""}</p>${o?aEx(o):""}`; },
+    miss:`<li><span><b>${esc(a.w)}</b> ↔ <b>${esc(ans)}</b></span><span>${esc(a.en)}</span></li>`,
+    redo:()=>aOppQ(a)};
+}
+function aCompQ(c, sup){
+  const ans = sup ? c.s : c.c, naive = c.w+"er";
+  const wrong = sup ? [c.c, "am "+c.w+"sten", "am meisten "+c.w, "am "+c.c+"sten"] : [c.s, naive, "mehr "+c.w, "am "+c.c];
+  const ws=[...new Set(wrong.filter(x=>x!==ans))].slice(0,3);
+  const a=ADJ_BY[c.w], en = a ? a.en : c.w==="gern" ? "gladly, like to" : "";
+  const why = c.irr ? `${c.w} is irregular: learn ${c.w} → ${c.c} → ${c.s} by heart.` : c.uml ? `Short adjective with a, o or u: it gets an umlaut. ${c.w} → ${c.c} → ${c.s}.`
+    : /^(teuer|dunkel)$/.test(c.w) ? `The e before r or l drops: ${c.w} → ${c.c}, but ${c.s}.` : /esten$/.test(c.s) ? `Comparative: add -er. Superlative: words ending in t, d, s, ß or z add -esten: ${c.s}.` : `Regular: add -er to compare (${c.c} als …), am …sten for the most (${c.s}).`;
+  return {key:"ac"+c.w+(sup?"s":"c"), prompt: sup ? "The most: am …sten?" : "Comparative (… als …)?", size:"mid",
+    word:`${esc(c.w)} → <span class="slot" id="slot">?</span>`, gloss:esc(en), layout:"",
+    opts:shuffle([ans,...ws]).map(x=>({v:x,html:esc(x)})), ans, sayBefore:c.w, sayAfter:`${c.w}, ${c.c}, ${c.s}`,
+    reveal:()=>aFill(ans),
+    feedback:ok=>`<div class="rulehint r-adj"><p class="rh-title"><span class="rh-tag">${esc(c.w)} → ${esc(c.c)} → ${esc(c.s)}</span></p><p>${esc(why)}</p></div>`,
+    miss:`<li><span><b>${esc(c.w)}</b> ${aTag(sup?"superlative":"comparative")}</span><span>${esc(c.w)} → ${esc(c.c)} → ${esc(c.s)}</span></li>`,
+    redo:()=>aCompQ(c, sup)};
+}
+const aSetWords = () => S.aset==="all" ? ADJ : ADJ.filter(a=>a.g===+S.aset);
+function aPool(mode){
+  if(mode==="meaning") return aSetWords().map(a=>["m",a]);
+  if(mode==="opp") return aSetWords().filter(oppOf).map(a=>["o",a]);
+  const gaps = ABANK.filter(it=>AMODES[mode].includes(it.t)).map(it=>["g",it]);
+  if(mode==="comp") return gaps.concat(ACOMP.flatMap(c=>[["c",c,false],["c",c,true]]));
+  if(mode==="col") return gaps.concat(ADJ.filter(a=>a.g===2).map(a=>["m",a]));
+  return gaps;
+}
+const aMake = x => x[0]==="m" ? aMeanQ(x[1]) : x[0]==="o" ? aOppQ(x[1]) : x[0]==="c" ? aCompQ(x[1],x[2]) : aQ(x[1]);
+function startAdjQuiz(mode, count){
+  quizFrom = null;
+  runQuiz(take(shuffle(aPool(mode)), count).map(aMake), "adj");
+}
+function renderAHint(){
+  const n=aPool(S.amode).length, wordMode = S.amode==="meaning"||S.amode==="opp";
+  $("aSetField").hidden = !wordMode; $("aLangField").hidden = S.amode!=="meaning";
+  $("aHint").textContent = n ? `${n} questions in this set.` : "No words with an opposite in this group. Pick another group.";
+  $("aStartBtn").disabled = !n;
+}
+$("aStartBtn").onclick=()=>startAdjQuiz(S.amode, S.count);
+$("aSetChips").innerHTML = `<button class="chip" data-v="all">All ${ADJ.length}</button>`+AGROUPS.map((g,i)=>`<button class="chip" data-v="${i}">${esc(g)}</button>`).join("");
+
+/* ---------- adjective list ---------- */
+function renderAList(){
+  const q=$("asearch").value.trim().toLowerCase(); let h="";
+  AGROUPS.forEach((g,gi)=>{
+    const ws=ADJ.filter(a=>a.g===gi && (!q || (a.w+" "+a.en+" "+a.bn+" "+a.opp).toLowerCase().includes(q)));
+    if(!ws.length) return;
+    h+=`<div class="group"><h3>${esc(g)}</h3>${ws.map(a=>{ const c=ACOMP.find(x=>x.w===a.w);
+      return `<details class="vrow"><summary><span class="vinf">${esc(a.w)}</span><span class="vmean">${esc(a.en)} · <span class="bn">${esc(a.bn)}</span></span><span class="vforms">${a.opp?"↔ "+esc(a.opp):""}</span></summary>
+      <div class="vbody"><p>${sayBtn(a.w, "")}${a.opp?` Opposite: <b>${esc(a.opp)}</b>`:""}${c?` · Compare: <b>${esc(c.c)}</b>, <b>${esc(c.s)}</b>`:""}</p>${aEx(a)}</div></details>`; }).join("")}</div>`;
+  });
+  $("alistBody").innerHTML = h || `<p class="hint">No adjectives match “${esc(q)}”. Try a shorter search.</p>`;
+}
+$("asearch").addEventListener("input",renderAList);
+
+/* ---------- adjective lessons ---------- */
+const aWords = (list, withOpp) => `<div class="exs">${list.map(w=>{ const a=ADJ_BY[w]; return `<button class="ex" data-t="${esc(w)}">${esc(w)}<span class="en">${a?esc(a.en):""}${withOpp&&a&&a.opp?" ↔ "+esc(a.opp):""}</span></button>`; }).join("")}</div>`;
+const AGROUPS_L = [
+ ["The basics","What an adjective is, where it goes, and how to make it stronger or weaker."],
+ ["Describing things and people","Opposites, colours, people, feelings, food and weather."],
+ ["Comparing","bigger, the biggest, as big as."],
+ ["Before a noun (good to know)","ein neues Auto: the endings, explained simply."],
+ ["Adjectives in the exam","Where they come up in the Goethe and telc A1 exams, and what to check."]
+];
+const ALESSONS = [
+ {grp:0, tag:"Das ist gut.", title:"What is an adjective?",
+  html:`<p>An adjective describes a person or a thing: <b>big, cheap, red, tired</b>. At A1, it mostly comes <b>after sein</b> (ist, sind, bin …). Then it is easy: <b>it never changes</b>. No ending, ever.</p>`+tbl([["German","English"],["Das Hotel <b>ist</b> gut.","The hotel is good."],["Die Wohnung <b>ist</b> gut.","The flat is good."],["Die Zimmer <b>sind</b> gut.","The rooms are good."],["Ich <b>bin</b> müde.","I am tired."]])+`<p>The same is true after <b>werden</b> (become), <b>finden</b> (think), <b>schmecken</b> (taste) and <b>aussehen</b> (look): <i>Es wird kalt. Ich finde den Film gut. Die Suppe schmeckt lecker. Du siehst müde aus.</i></p><p>Many adjectives also work as adverbs, with no change at all: <i>Er fährt <b>schnell</b>.</i> (He drives fast.)</p>`,
+  ex:[["Das Wetter ist schön.","The weather is nice."],["Ich finde den Film langweilig.","I think the film is boring."],["Er fährt schnell.","He drives fast."]],
+  pr:{label:"Practise adjectives after sein", mode:"basics"}},
+ {grp:0, tag:"sehr · zu · nicht", title:"sehr, zu, ziemlich, nicht",
+  html:tbl([["word","meaning","example"],["sehr","very","Das ist <b>sehr</b> gut."],["zu","too (a problem!)","Das ist <b>zu</b> teuer. Ich kaufe es nicht."],["ziemlich","quite, rather","Es ist <b>ziemlich</b> kalt."],["ein bisschen","a bit","Ich bin <b>ein bisschen</b> müde."],["nicht","not","Das ist <b>nicht</b> schwer."],["nicht so","not that","Mein Deutsch ist <b>nicht so</b> gut."],["gar nicht","not at all","Das ist <b>gar nicht</b> teuer."]])+`<p class="warn">Careful: <b>zu</b> does not mean very. “zu teuer” means it costs too much, so you don’t buy it. And before an adjective you say <b>nicht</b>, never kein: <i>nicht groß</i>, but <i>kein Balkon</i>.</p>`,
+  ex:[["Der Koffer ist zu schwer.","The suitcase is too heavy."],["Die Wohnung ist nicht groß, aber sehr schön.","The flat isn’t big, but very nice."],["Mein Deutsch ist noch nicht so gut.","My German isn’t that good yet."]],
+  pr:{label:"Practise sehr, zu, nicht", mode:"basics"}},
+ {grp:1, tag:"groß ↔ klein", title:"Learn adjectives in pairs",
+  html:`<p>Most adjectives have an opposite. Learn them as pairs and you learn twice as many words.</p>`+tbl([["","",""],["groß ↔ klein","alt ↔ neu / jung","gut ↔ schlecht"],["teuer ↔ billig","schnell ↔ langsam","laut ↔ leise"],["voll ↔ leer","hell ↔ dunkel","nass ↔ trocken"],["sauber ↔ schmutzig","heiß ↔ kalt","schwer ↔ leicht"],["reich ↔ arm","stark ↔ schwach","dick ↔ schlank"],["glücklich ↔ traurig","krank ↔ gesund","früh ↔ spät"],["offen ↔ geschlossen","frei ↔ besetzt","richtig ↔ falsch"]]).replace(/<tr><th><\/th><th><\/th><th><\/th><\/tr>/,"")+`<p><b>un-</b> makes an opposite: freundlich → <b>un</b>freundlich, möglich → <b>un</b>möglich, klar → <b>un</b>klar, bequem → <b>un</b>bequem.</p><p class="warn"><b>alt</b> has two opposites: an old car is new (<b>neu</b>), an old man is young (<b>jung</b>). <b>schwer</b> means heavy and also difficult.</p>`,
+  ex:[["Das Auto ist nicht neu, es ist alt.","The car isn’t new, it’s old."],["Der Verkäufer ist unfreundlich.","The salesman is unfriendly."]],
+  pr:{label:"Practise opposites", mode:"opp"}},
+ {grp:1, tag:"rot · blau · grün", title:"Colours",
+  html:aWords(["rot","blau","grün","gelb","weiß","schwarz","grau","braun","orange","rosa","lila","bunt"])+`<p>Ask: <b>Welche Farbe hat …?</b> (What colour is …?) Answer: <i>Mein Auto ist rot.</i></p><p><b>hell-</b> and <b>dunkel-</b> make a colour light or dark, written as one word: <b>hellblau</b> (light blue), <b>dunkelgrün</b> (dark green).</p><p>As a noun, a colour has a capital letter and is <b>das</b>: <i>Meine Lieblingsfarbe ist Blau.</i></p>`,
+  ex:[["Welche Farbe hat dein Fahrrad? – Es ist schwarz.","What colour is your bike? – It’s black."],["Ich möchte die Jacke in Dunkelblau.","I’d like the jacket in dark blue."],["Meine Lieblingsfarbe ist Grün.","My favourite colour is green."]],
+  pr:{label:"Practise colours", mode:"col"}},
+ {grp:1, tag:"Wie ist er?", title:"Describing people",
+  html:`<p><b>Looks:</b> groß, klein, schlank, dick, jung, alt, hübsch, blond. <i>Er hat kurze Haare und braune Augen.</i></p><p><b>Character:</b> nett, freundlich, lustig, sympathisch, fleißig, faul, ruhig, interessant.</p>`+aWords(["nett","freundlich","lustig","sympathisch","fleißig","faul","ruhig","schlank","hübsch"])+`<p>Ask: <b>Wie ist dein Lehrer?</b> (What is your teacher like?) – <i>Er ist sehr nett und ein bisschen lustig.</i></p>`,
+  ex:[["Wie ist deine Schwester? – Sie ist klein und sehr lustig.","What is your sister like? – She’s small and very funny."],["Meine Nachbarn sind nett.","My neighbours are nice."]],
+  pr:{label:"Practise words for people", mode:"meaning", set:"3"}},
+ {grp:1, tag:"Mir ist kalt.", title:"Feelings and health",
+  html:aWords(["glücklich","traurig","froh","müde","krank","gesund","hungrig","durstig","satt","nervös","zufrieden","fertig"])+`<p>With feelings you use <b>sein</b>: <i>Ich bin müde. Bist du krank?</i></p><p class="warn">Cold and hot are different! For your body, say <b>Mir ist kalt</b> / <b>Mir ist warm</b>. “Ich bin kalt” sounds like you are an unfriendly person.</p><p><b>Wie geht es dir?</b> – <i>Sehr gut! / Gut, danke. / Es geht. / Nicht so gut, ich bin krank.</i></p>`,
+  ex:[["Mir ist kalt.","I’m cold."],["Ich bin krank. Ich gehe zum Arzt.","I’m ill. I’m going to the doctor."],["Danke, ich bin satt.","Thanks, I’m full."]],
+  pr:{label:"Practise feelings and health", mode:"meaning", set:"4"}},
+ {grp:1, tag:"lecker · sonnig", title:"Food, temperature and weather",
+  html:`<p><b>Food:</b> lecker, süß, sauer, salzig, scharf, frisch, heiß, kalt. <i>Die Suppe schmeckt lecker.</i></p><p><b>Weather:</b> sonnig, windig, bewölkt, regnerisch, warm, heiß, kühl, kalt.</p>`+aWords(["lecker","süß","salzig","scharf","frisch","sonnig","windig","bewölkt","regnerisch","kühl"])+`<p>Weather sentences start with <b>es</b>: <i>Es ist kalt. Es ist sonnig. Morgen wird es warm.</i> And: <i>Es regnet. Es schneit.</i> (verbs).</p>`,
+  ex:[["Wie ist das Wetter? – Es ist sonnig und warm.","What’s the weather like? – It’s sunny and warm."],["Das Essen ist zu scharf.","The food is too spicy."],["Morgen wird es kalt und windig.","Tomorrow it’ll be cold and windy."]],
+  pr:{label:"Practise food and weather words", mode:"meaning", set:"5"}},
+ {grp:1, tag:"Wie findest du …?", title:"Giving your opinion",
+  html:tbl([["question","answer"],["Wie findest du das Buch?","Ich finde es <b>toll</b> / <b>interessant</b> / <b>langweilig</b>."],["Wie ist das Essen?","Es ist <b>super</b>. / Es schmeckt <b>lecker</b>."],["Gefällt dir die Jacke?","Ja, sie gefällt mir. Sie ist <b>schön</b>."],["Wie war der Urlaub?","Er war <b>wunderbar</b>!"]])+`<p>Positive: toll, super, prima, wunderbar, schön, gut, interessant, lecker. Negative: schlecht, langweilig, schrecklich, hässlich.</p>`,
+  ex:[["Wie findest du Berlin? – Ich finde Berlin super.","What do you think of Berlin? – I think Berlin is great."],["Das Kleid gefällt mir. Es ist sehr schön.","I like the dress. It’s very nice."]],
+  pr:{label:"Practise Wie ist …? and Wie findest du …?", mode:"basics"}},
+ {grp:2, tag:"größer als", title:"Comparing two things: -er + als",
+  html:`<p>Add <b>-er</b> to the adjective, then <b>als</b> (than).</p>`+tbl([["","comparative","example"],["klein","klein<b>er</b>","Mein Zimmer ist kleiner <b>als</b> dein Zimmer."],["schnell","schnell<b>er</b>","Der Zug ist schneller als der Bus."],["billig","billig<b>er</b>","Der Bus ist billiger als der Zug."]])+`<p>Short words with a, o or u often get an <b>umlaut</b>: alt → <b>ä</b>lter, groß → gr<b>ö</b>ßer, jung → j<b>ü</b>nger, warm → w<b>ä</b>rmer, kalt → k<b>ä</b>lter, lang → l<b>ä</b>nger, kurz → k<b>ü</b>rzer.</p><p>teuer → <b>teurer</b> and dunkel → <b>dunkler</b> drop an e.</p><p>To say two things are the same: <b>so … wie</b>. <i>Anna ist so groß wie ihre Mutter.</i></p>`,
+  ex:[["Berlin ist größer als Bonn.","Berlin is bigger than Bonn."],["Mein Bruder ist älter als ich.","My brother is older than me."],["Tee ist so teuer wie Kaffee.","Tea is as expensive as coffee."]],
+  pr:{label:"Practise comparing", mode:"comp"}},
+ {grp:2, tag:"gut · besser", title:"The irregular ones: gut, viel, gern",
+  html:tbl([["","comparative","the most"],["gut (good)","<b>besser</b>","am <b>besten</b>"],["viel (a lot)","<b>mehr</b>","am <b>meisten</b>"],["gern (like to)","<b>lieber</b>","am <b>liebsten</b>"],["groß (big)","größer","am <b>größten</b>"],["hoch (high)","<b>höher</b>","am höchsten"],["nah (near)","näher","am <b>nächsten</b>"]])+`<p>These come up all the time. <b>gern → lieber → am liebsten</b> is how you say what you like, prefer and like most: <i>Ich trinke gern Tee, lieber Kaffee, und am liebsten Wasser.</i></p>`,
+  ex:[["Ich spiele gern Fußball, aber noch lieber Tennis.","I like playing football, but I prefer tennis."],["Am liebsten esse ich Reis mit Fisch.","Most of all I like eating rice with fish."],["Dein Deutsch ist besser als mein Deutsch.","Your German is better than mine."]],
+  pr:{label:"Practise comparing", mode:"comp"}},
+ {grp:2, tag:"am größten", title:"The most: am …sten",
+  html:`<p>For the highest degree, say <b>am</b> + adjective + <b>sten</b>.</p>`+tbl([["","the most"],["schnell","am schnell<b>sten</b>"],["klein","am klein<b>sten</b>"],["alt","am ält<b>esten</b>"],["heiß","am heiß<b>esten</b>"],["interessant","am interessant<b>esten</b>"]])+`<p>Words ending in <b>t, d, s, ß, z</b> add an extra e: am ält<b>e</b>sten, am heiß<b>e</b>sten, am kürz<b>e</b>sten.</p>`,
+  ex:[["Wer ist am größten in deiner Familie?","Who is the tallest in your family?"],["Im August ist es am heißesten.","It’s hottest in August."]],
+  pr:{label:"Practise comparing", mode:"comp"}},
+ {grp:3, tag:"ein neues Auto", title:"Adjective endings: good to know",
+  html:`<p>When the adjective comes <b>before a noun</b>, it gets an ending. At A1 you mainly need to <b>recognise</b> this in texts. In your own sentences you can usually put the adjective after sein: <i>Das Auto ist neu.</i></p>`+tbl([["","der word","die word","das word","plural"],["ein / eine (subject)","ein neu<b>er</b> Tisch","eine neu<b>e</b> Lampe","ein neu<b>es</b> Bett","neu<b>e</b> Stühle"],["einen / eine (object)","einen neu<b>en</b> Tisch","eine neu<b>e</b> Lampe","ein neu<b>es</b> Bett","neu<b>e</b> Stühle"],["der / die / das (subject)","der neu<b>e</b> Tisch","die neu<b>e</b> Lampe","das neu<b>e</b> Bett","die neu<b>en</b> Stühle"],["den / die / das (object)","den neu<b>en</b> Tisch","die neu<b>e</b> Lampe","das neu<b>e</b> Bett","die neu<b>en</b> Stühle"]])+`<p>A trick: after <b>ein</b> with no ending, the adjective shows the gender: ein neu<b>er</b> (der), ein neu<b>es</b> (das). After <b>einen</b> and <b>den</b>, it’s always <b>-en</b>.</p><p>Fixed phrases to learn by heart: <i>Guten Morgen! Guten Tag! Schönes Wochenende! Herzlichen Glückwunsch! Mit freundlichen Grüßen. Sehr geehrte Damen und Herren.</i></p>`,
+  ex:[["Ich habe eine kleine Wohnung.","I have a small flat."],["Wir suchen einen neuen Tisch.","We’re looking for a new table."],["Schönes Wochenende!","Have a nice weekend!"]],
+  pr:{label:"Practise endings", mode:"end"}},
+ {grp:4, tag:"Goethe · telc A1", title:"Where adjectives come up in the exam",
+  html:`<ul><li><b>Hören:</b> weather reports (sonnig, kalt, 25 Grad), prices in shop announcements (billig, im Angebot), and opinions in short dialogues (Die rote Tasche ist schön, aber zu klein).</li><li><b>Lesen, Teil 2 and 3:</b> ads and signs: geöffnet / geschlossen, kostenlos, günstig, neu, kaputt, frei / besetzt.</li><li><b>Schreiben, Teil 1 (form):</b> ledig / verheiratet / geschieden.</li><li><b>Schreiben, Teil 2 (email):</b> describe something in one easy sentence: <i>Die Wohnung ist groß und hell.</i> And learn the fixed phrases: <i>Sehr geehrte …, Mit freundlichen Grüßen, Liebe Grüße.</i></li><li><b>Sprechen, Teil 2:</b> questions with Wie: <i>Wie ist das Wetter in deinem Land? Wie findest du Deutsch? Was isst du am liebsten?</i></li></ul><p>Tip: after sein, never add an ending. If a sentence feels difficult, use <b>ist + adjective</b>. It’s always correct.</p>`,
+  ex:[["Die Wohnung ist groß und hell, aber ein bisschen teuer.","The flat is big and bright, but a bit expensive."],["Was isst du am liebsten? – Am liebsten esse ich Fisch.","What do you like eating most? – Most of all, fish."]],
+  pr:{label:"Exam-style practice: everything mixed", mode:"exam"}}
+];
+const ACHECK = [
+  "After sein, werden and finden: no ending. Das ist gut. Ich finde es gut.",
+  "sehr = very, zu = too (a problem), nicht before an adjective.",
+  "The opposites: groß/klein, alt/neu/jung, teuer/billig, laut/leise, voll/leer, offen/geschlossen, frei/besetzt …",
+  "un- makes an opposite: unfreundlich, unmöglich.",
+  "The colours, and “Welche Farbe hat …?”",
+  "Mir ist kalt / warm (not ich bin kalt).",
+  "Wie ist …? Wie findest du …? Ich finde … toll.",
+  "-er + als to compare, so … wie for the same.",
+  "gut – besser – am besten, viel – mehr – am meisten, gern – lieber – am liebsten.",
+  "Recognise endings: ein neuer Tisch, eine neue Lampe, ein neues Bett, einen neuen Tisch.",
+  "Fixed phrases: Sehr geehrte Damen und Herren, Mit freundlichen Grüßen, Schönes Wochenende!"
+];
+function renderALearn(){
+  let h=`<div class="golden"><h2>How to learn adjectives</h2><p>Good news: at A1, an adjective after <b>sein</b> never changes. <i>Das ist gut.</i> Learn adjectives <b>in pairs of opposites</b> and with a short sentence. Tap any example to hear it.</p></div>`;
+  h+=`<nav class="toc" aria-label="Adjective chapters"><p class="rgroup-sub">Work through the chapters in order. Together they cover the adjectives for the A1 exam.</p><div class="chips">${AGROUPS_L.map(([t],i)=>`<button class="chip" data-jump="${i}">${i+1}. ${esc(t)}</button>`).join("")}<button class="chip" data-jump="check">Exam checklist</button></div></nav>`;
+  let g=-1;
+  ALESSONS.forEach((l,i)=>{
+    if(l.grp!==g){ g=l.grp; h+=`<h2 class="rgroup" id="ag-${g}" tabindex="-1">${g+1}. ${esc(AGROUPS_L[g][0])}</h2><p class="rgroup-sub">${esc(AGROUPS_L[g][1])}</p>`; }
+    h+=`<article class="rule r-adj"><div class="rhead"><span class="badge">${esc(l.tag)}</span></div><h3>${esc(l.title)}</h3><div class="lesson">${l.html}</div>
+      ${l.ex.length?`<div class="exs col">${l.ex.map(([d,e])=>ex2(d,e)).join("")}</div>`:""}
+      <button class="btn ghost small" data-ap="${i}">${esc(l.pr.label)}</button></article>`;
+  });
+  h+=`<div class="golden" id="ag-check" tabindex="-1" style="margin-top:32px"><h2>Exam checklist</h2><p>Before the exam, check that you can do each of these without thinking:</p><ul>${ACHECK.map(c=>`<li>${esc(c)}</li>`).join("")}</ul><div class="row" style="margin-top:14px"><button class="btn small" data-go="xinfo" style="background:var(--bg);color:var(--ink)">See the whole A1 exam</button></div></div>`;
+  $("alearn").innerHTML=h;
+}
+function aRunLesson(l){ if(l.pr.set){ S.aset=l.pr.set; syncChips(); } startAdjQuiz(l.pr.mode, "20"); }
+$("alearn").addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");
+  if(j){ const t=$("ag-"+j.dataset.jump); if(t){ t.scrollIntoView({behavior:"smooth",block:"start"}); t.focus({preventScroll:true}); } return; }
+  const b=e.target.closest("[data-ap]"); if(!b) return;
+  aRunLesson(ALESSONS[+b.dataset.ap]);
+  quizFrom = {cid:"adj", i:+b.dataset.ap};
+});
+
+/* ---------- adjective teacher script (one entry per ALESSONS lesson) ---------- */
+const ALECT = [
+ [["Hello! Today we start with adjectives. An adjective describes something: big, cheap, red, tired."],
+  ["Here is the best news about German adjectives at A1.","After the verb {sein}, the adjective never changes.","{Das Hotel ist gut.}","{Die Wohnung ist gut.}","{Die Zimmer sind gut.}","Always just {gut}. No ending."],
+  ["Repeat after me.","{Ich bin müde.}","~","{Das Wetter ist schön.}","~"],
+  ["It’s the same after {werden}, {finden} and {schmecken}.","{Es wird kalt.}","{Ich finde den Film gut.}","{Die Suppe schmeckt lecker.}","~"],
+  ["And many adjectives work as adverbs, with no change.","{Er fährt schnell.} He drives fast.","Well done. That’s the most important rule."]],
+ [["Now let’s make adjectives stronger or weaker."],
+  ["{sehr} means very.","{Das ist sehr gut.}","~"],
+  ["{zu} means too. Too much, so there is a problem.","{Das ist zu teuer.} It costs too much, so I don’t buy it.","~","Don’t use {zu} to mean very."],
+  ["{ziemlich} means quite.","{Es ist ziemlich kalt.}","{ein bisschen} means a bit.","{Ich bin ein bisschen müde.}","~"],
+  ["To say not, use {nicht} before the adjective.","{Das ist nicht schwer.}","{Mein Deutsch ist noch nicht so gut.}","~","Remember: {nicht groß}, but {kein Balkon}. kein only goes before a noun."]],
+ [["Most adjectives have an opposite. Let’s learn them in pairs.","I say one, you say the opposite."],
+  ["{groß}","~","{klein}.","{teuer}","~","{billig}.","{laut}","~","{leise}."],
+  ["{voll}","~","{leer}.","{hell}","~","{dunkel}.","{schnell}","~","{langsam}."],
+  ["{alt} is special. An old car is the opposite of {neu}. An old man is the opposite of {jung}."],
+  ["And the little syllable {un} makes an opposite.","{freundlich}, {unfreundlich}.","{möglich}, {unmöglich}.","Repeat:","~"]],
+ [["Now the colours. Listen and repeat."],
+  ["{rot}, red.","{blau}, blue.","{grün}, green.","{gelb}, yellow.","~"],
+  ["{weiß}, white.","{schwarz}, black.","{grau}, grey.","{braun}, brown.","~"],
+  ["{orange}.","{rosa}, pink.","{lila}, purple.","{bunt}, colourful.","~"],
+  ["To ask about a colour, say:","{Welche Farbe hat dein Auto?}","And answer:","{Mein Auto ist rot.}","~"],
+  ["Light and dark colours are one word.","{hellblau}, light blue.","{dunkelgrün}, dark green.","~"]],
+ [["Let’s describe people.","For looks: {groß}, {klein}, {schlank}, {jung}, {alt}.","~"],
+  ["For character: {nett}, nice.","{freundlich}, friendly.","{lustig}, funny.","{fleißig}, hard-working.","{faul}, lazy.","~"],
+  ["To ask what someone is like, say:","{Wie ist dein Lehrer?}","And answer:","{Er ist sehr nett und ein bisschen lustig.}","Your turn: describe a friend.","~"]],
+ [["Feelings and health. We use {sein}."],
+  ["{Ich bin müde.}","{Ich bin krank.}","{Ich bin glücklich.}","{Ich bin traurig.}","~"],
+  ["{Ich habe Hunger}, or {Ich bin hungrig}.","After eating: {Ich bin satt.}","~"],
+  ["Now an important one. When your body feels cold, say:","{Mir ist kalt.}","And when you feel hot:","{Mir ist warm.}","Don’t say {ich bin kalt}. That sounds like you are an unfriendly person!","~"],
+  ["{Wie geht es dir?}","{Gut, danke.}","{Es geht.}","{Nicht so gut, ich bin krank.}","~"]],
+ [["Food and weather."],
+  ["Food can be {lecker}, tasty.","{süß}, sweet.","{salzig}, salty.","{scharf}, spicy.","{frisch}, fresh.","~"],
+  ["{Die Suppe schmeckt lecker.}","{Das Essen ist zu scharf.}","~"],
+  ["For the weather, we start with {es}.","{Es ist sonnig.}","{Es ist windig.}","{Es ist kalt.}","{Morgen wird es warm.}","~"],
+  ["Ask:","{Wie ist das Wetter?}","And answer:","{Es ist sonnig und warm.}","~"]],
+ [["How do you give your opinion? Use {finden}.","{Wie findest du das Buch?}","{Ich finde es toll.}","~"],
+  ["Positive words: {toll}, {super}, {prima}, {wunderbar}, {interessant}.","Negative words: {schlecht}, {langweilig}, {schrecklich}.","~"],
+  ["You can also ask: {Wie ist das Essen?}","{Es ist super.}","Or: {Gefällt dir die Jacke?}","{Ja, sie gefällt mir. Sie ist schön.}","~"]],
+ [["Now let’s compare two things.","Add {er} to the adjective, then say {als}, which means than."],
+  ["{klein}, {kleiner}.","{Mein Zimmer ist kleiner als dein Zimmer.}","~"],
+  ["Short words with a, o or u often get an umlaut.","{alt}, {älter}.","{groß}, {größer}.","{jung}, {jünger}.","{warm}, {wärmer}.","~"],
+  ["{Berlin ist größer als Bonn.}","{Mein Bruder ist älter als ich.}","~"],
+  ["If two things are the same, say {so} and {wie}.","{Anna ist so groß wie ihre Mutter.}","~"]],
+ [["Some adjectives are irregular. You need these all the time."],
+  ["{gut}, {besser}, {am besten}.","Repeat:","~"],
+  ["{viel}, {mehr}, {am meisten}.","Repeat:","~"],
+  ["{gern}, {lieber}, {am liebsten}.","Repeat:","~"],
+  ["This is how you say what you like, prefer, and like most.","{Ich trinke gern Tee.}","{Ich trinke lieber Kaffee.}","{Am liebsten trinke ich Wasser.}","Your turn: what do you eat most of all?","~"]],
+ [["Now the most. Say {am}, plus the adjective, plus {sten}."],
+  ["{schnell}, {am schnellsten}.","{klein}, {am kleinsten}.","~"],
+  ["Words ending in t, s, or ß add an extra e.","{alt}, {am ältesten}.","{heiß}, {am heißesten}.","~"],
+  ["{Wer ist am größten in deiner Familie?}","Your turn: answer the question.","~"]],
+ [["This lesson is good to know. When an adjective comes before a noun, it gets an ending.","At A1 you mainly need to recognise it when you read."],
+  ["After {ein} with a der word: {ein neuer Tisch}.","With a die word: {eine neue Lampe}.","With a das word: {ein neues Bett}.","~"],
+  ["After {einen} or {den}, it’s always {en}.","{Ich kaufe einen neuen Tisch.}","~"],
+  ["Some fixed phrases to learn by heart.","{Guten Morgen!}","{Schönes Wochenende!}","{Herzlichen Glückwunsch!}","{Mit freundlichen Grüßen}","~"],
+  ["When you’re not sure, use {sein}. {Der Tisch ist neu.} That’s always correct."]],
+ [["Last lesson: adjectives in the exam."],
+  ["In listening, you’ll hear weather reports, like {Morgen wird es sonnig und warm.}","And prices: {Heute im Angebot, sehr günstig.}"],
+  ["In reading, look at signs: {geöffnet}, {geschlossen}, {kostenlos}, {kaputt}."],
+  ["In writing, describe with one easy sentence: {Die Wohnung ist groß und hell.}","And use the fixed phrases: {Sehr geehrte Damen und Herren} and {Mit freundlichen Grüßen}."],
+  ["In speaking, you’ll get questions like {Wie ist das Wetter in deinem Land?} or {Was isst du am liebsten?}","~"],
+  ["Well done! You’ve finished all the adjective lessons. Now try the exam-style practice.","{Viel Erfolg!}"]]
+];
+function adjCourse(){
+  return {id:"adj", unit:"Lesson", groups:AGROUPS_L.map((g,i)=>`Chapter ${i+1}: ${g[0]}`), items:ALESSONS.map((l,i)=>({grp:l.grp, tag:l.tag, title:l.title, a:"adj", steps:ALECT[i],
+    notes:()=>`<div class="lesson">${l.html}</div>${l.ex.length?`<div class="exs col">${l.ex.map(([d,e])=>ex2(d,e)).join("")}</div>`:""}`,
+    pr:{label:l.pr.label, run:()=>aRunLesson(l)}}))};
+}
+
+/* ===================== exam module (Goethe-Zertifikat A1: Start Deutsch 1 format) ===================== */
+/* Hören. t = Teil, s = transcript lines, q = question, a = answer, w = wrong options, sen / qen = English, why = the clue. Teil 2 is Richtig / Falsch. */
+const XH = [
+ {t:1, s:["Entschuldigung, wann fährt der nächste Zug nach Köln?","Um 14 Uhr 20, von Gleis 5.","Danke schön."], q:"Wann fährt der Zug nach Köln?", a:"Um 14:20 Uhr.", w:["Um 14:05 Uhr.","Um 15:20 Uhr."],
+  sen:"Excuse me, when does the next train to Cologne leave? – At 2:20 pm, from platform 5. – Thank you.", qen:"When does the train to Cologne leave?", why:"“14 Uhr 20” = 14:20. Listen carefully to the numbers: you hear each Teil 1 text twice."},
+ {t:1, s:["Was möchten Sie trinken?","Einen Kaffee, bitte. Ach nein, lieber einen Tee mit Milch.","Gern."], q:"Was trinkt der Gast?", a:"Tee mit Milch.", w:["Kaffee mit Milch.","Kaffee ohne Milch."],
+  sen:"What would you like to drink? – A coffee, please. Oh no, I’d rather have a tea with milk. – Sure.", qen:"What does the guest drink?", why:"“Ach nein, lieber …” changes the answer. In the exam, people often change their mind: the last thing they say counts."},
+ {t:1, s:["Hallo Lisa, wie viel hat die Jacke gekostet?","Sie war im Angebot. Nur 39 Euro statt 59 Euro.","Super!"], q:"Wie viel hat die Jacke gekostet?", a:"39 Euro.", w:["59 Euro.","49 Euro."],
+  sen:"Hi Lisa, how much did the jacket cost? – It was on offer. Only 39 euros instead of 59. – Great!", qen:"How much did the jacket cost?", why:"“statt 59 Euro” means instead of 59. The real price is 39. You often hear two numbers: only one is the answer."},
+ {t:1, s:["Entschuldigung, wo ist hier die Post?","Gehen Sie geradeaus und dann die zweite Straße links.","Die zweite links. Vielen Dank!"], q:"Wo ist die Post?", a:"Geradeaus, dann die zweite Straße links.", w:["Geradeaus, dann die erste Straße rechts.","Die zweite Straße rechts."],
+  sen:"Excuse me, where’s the post office? – Go straight on and then take the second street on the left. – Second on the left. Thanks!", qen:"Where is the post office?", why:"geradeaus = straight on, links = left, rechts = right, die zweite = the second."},
+ {t:1, s:["Wann haben Sie Zeit? Am Montag?","Nein, Montag kann ich nicht. Geht Mittwoch um 10 Uhr?","Ja, Mittwoch um 10 ist gut."], q:"Wann ist der Termin?", a:"Mittwoch, 10 Uhr.", w:["Montag, 10 Uhr.","Mittwoch, 12 Uhr."],
+  sen:"When are you free? On Monday? – No, I can’t do Monday. Is Wednesday at 10 OK? – Yes, Wednesday at 10 is good.", qen:"When is the appointment?", why:"Montag is said first, but “kann ich nicht” rules it out. The days of the week come up in almost every Hören test."},
+ {t:1, s:["Was machst du am Wochenende?","Am Samstag spiele ich Fußball, und am Sonntag besuche ich meine Oma."], q:"Was macht er am Sonntag?", a:"Er besucht seine Oma.", w:["Er spielt Fußball.","Er geht ins Kino."],
+  sen:"What are you doing at the weekend? – On Saturday I’m playing football, and on Sunday I’m visiting my grandma.", qen:"What is he doing on Sunday?", why:"The question asks about Sonntag. Fußball is on Samstag."},
+ {t:1, s:["Wie ist das Wetter bei euch?","Leider nicht so gut. Es ist kalt und es regnet schon den ganzen Tag."], q:"Wie ist das Wetter?", a:"Kalt und regnerisch.", w:["Warm und sonnig.","Kalt, aber sonnig."],
+  sen:"What’s the weather like where you are? – Not so good, unfortunately. It’s cold and it’s been raining all day.", qen:"What is the weather like?", why:"es regnet = it’s raining, so regnerisch. kalt = cold."},
+ {t:1, s:["Guten Tag, ich möchte ein Zimmer für zwei Nächte.","Ein Einzelzimmer oder ein Doppelzimmer?","Ein Einzelzimmer, bitte."], q:"Was möchte der Gast?", a:"Ein Einzelzimmer für zwei Nächte.", w:["Ein Doppelzimmer für zwei Nächte.","Ein Einzelzimmer für eine Nacht."],
+  sen:"Hello, I’d like a room for two nights. – A single or a double room? – A single, please.", qen:"What does the guest want?", why:"Two details to check: the room (Einzelzimmer = single) and the nights (zwei)."},
+ {t:1, s:["Welche Telefonnummer hat der Arzt?","Null, drei, null, vier, fünf, sechs, sieben, eins.","Danke."], q:"Welche Nummer hat der Arzt?", a:"030 45671", w:["030 45617","030 54671"],
+  sen:"What’s the doctor’s phone number? – 0, 3, 0, 4, 5, 6, 7, 1. – Thanks.", qen:"What is the doctor’s number?", why:"Write the digits down while you listen. You hear Teil 1 twice, so check them the second time."},
+ {t:1, s:["Möchtest du die rote oder die schwarze Tasche?","Die rote ist schön, aber zu klein. Ich nehme die schwarze."], q:"Welche Tasche kauft sie?", a:"Die schwarze Tasche.", w:["Die rote Tasche.","Keine Tasche."],
+  sen:"Do you want the red bag or the black one? – The red one is nice, but too small. I’ll take the black one.", qen:"Which bag does she buy?", why:"“aber zu klein” = but too small. zu means there is a problem, so she takes the other one."},
+ {t:1, s:["Um wie viel Uhr beginnt der Film?","Um halb acht.","Gut, dann treffen wir uns um sieben vor dem Kino."], q:"Wann beginnt der Film?", a:"Um 19:30 Uhr.", w:["Um 19 Uhr.","Um 18:30 Uhr."],
+  sen:"What time does the film start? – At half past seven. – Good, then let’s meet at seven in front of the cinema.", qen:"When does the film start?", why:"halb acht = half to eight = 7:30! In German, “halb” looks forward to the next hour. 7 o’clock is the meeting time, not the film."},
+
+ {t:2, s:["Achtung am Gleis 3: Der Intercity nach München hat heute 15 Minuten Verspätung."], q:"Der Zug nach München kommt pünktlich.", a:"Falsch", w:["Richtig"],
+  sen:"Attention on platform 3: the Intercity to Munich is 15 minutes late today.", qen:"The train to Munich arrives on time.", why:"Verspätung = delay. A late train is not pünktlich."},
+ {t:2, s:["Liebe Kunden, heute im Angebot: Äpfel aus Deutschland, das Kilo nur 1 Euro 99."], q:"Die Äpfel kosten 1,99 € pro Kilo.", a:"Richtig", w:["Falsch"],
+  sen:"Dear customers, on offer today: apples from Germany, only 1.99 euros a kilo.", qen:"The apples cost €1.99 per kilo.", why:"“1 Euro 99” = €1.99. Prices are said as euros, then cents."},
+ {t:2, s:["Herzlich willkommen am Flughafen Frankfurt. Der Flug LH 452 nach Berlin fliegt heute nicht von Gate A 12, sondern von Gate B 20."], q:"Der Flug nach Berlin geht von Gate A 12.", a:"Falsch", w:["Richtig"],
+  sen:"Welcome to Frankfurt Airport. Flight LH 452 to Berlin is not leaving from gate A12 today, but from gate B20.", qen:"The flight to Berlin leaves from gate A12.", why:"“nicht … sondern …” = not … but … The new information comes after sondern."},
+ {t:2, s:["Sehr geehrte Kunden, unser Geschäft schließt in 15 Minuten. Bitte kommen Sie jetzt zur Kasse."], q:"Das Geschäft macht bald zu.", a:"Richtig", w:["Falsch"],
+  sen:"Dear customers, our shop closes in 15 minutes. Please come to the checkout now.", qen:"The shop is closing soon.", why:"schließt = closes, and zumachen means the same. In 15 minutes = bald (soon)."},
+ {t:2, s:["Und jetzt das Wetter: Morgen wird es sonnig und warm, bis 25 Grad."], q:"Morgen regnet es.", a:"Falsch", w:["Richtig"],
+  sen:"And now the weather: tomorrow it will be sunny and warm, up to 25 degrees.", qen:"Tomorrow it will rain.", why:"sonnig = sunny. No rain."},
+ {t:2, s:["Eine Durchsage für die Fahrgäste nach Hamburg: Der Zug fährt heute nur bis Hannover. Bitte steigen Sie in Hannover um."], q:"Die Fahrgäste nach Hamburg müssen in Hannover umsteigen.", a:"Richtig", w:["Falsch"],
+  sen:"An announcement for passengers to Hamburg: today the train only goes as far as Hanover. Please change in Hanover.", qen:"Passengers to Hamburg have to change in Hanover.", why:"umsteigen = to change trains. The text says exactly that."},
+ {t:2, s:["Liebe Kinder, liebe Eltern! Um 15 Uhr beginnt im ersten Stock das Kindertheater. Der Eintritt ist frei."], q:"Das Kindertheater kostet nichts.", a:"Richtig", w:["Falsch"],
+  sen:"Dear children, dear parents! At 3 pm the children’s theatre starts on the first floor. Entry is free.", qen:"The children’s theatre costs nothing.", why:"Eintritt frei = free entry. frei, kostenlos and gratis all mean it costs nothing."},
+ {t:2, s:["Der kleine Paul sucht seine Mama. Paul wartet an der Information im Erdgeschoss."], q:"Paul wartet im ersten Stock.", a:"Falsch", w:["Richtig"],
+  sen:"Little Paul is looking for his mum. Paul is waiting at the information desk on the ground floor.", qen:"Paul is waiting on the first floor.", why:"Erdgeschoss = ground floor. erster Stock = first floor (one floor up)."},
+
+ {t:3, s:["Hallo Maria, hier ist Jonas. Wir wollten doch morgen um acht ins Kino gehen. Ich kann leider erst um neun. Ist das okay? Ruf mich bitte an. Tschüss!"], q:"Wann kann Jonas ins Kino gehen?", a:"Um 21 Uhr.", w:["Um 20 Uhr.","Morgen früh."],
+  sen:"Hi Maria, it’s Jonas. We wanted to go to the cinema tomorrow at eight. Unfortunately I can’t make it until nine. Is that OK? Please call me. Bye!", qen:"When can Jonas go to the cinema?", why:"“erst um neun” = not until nine (in the evening, so 21 Uhr). Eight was the old plan."},
+ {t:3, s:["Guten Tag, Herr Yilmaz, hier ist die Praxis Dr. Becker. Ihr Termin am Donnerstag geht leider nicht. Können Sie am Freitag um 9 Uhr kommen? Bitte rufen Sie uns zurück."], q:"Wann ist der neue Termin?", a:"Am Freitag um 9 Uhr.", w:["Am Donnerstag um 9 Uhr.","Am Freitag um 10 Uhr."],
+  sen:"Hello Mr Yilmaz, this is Dr Becker’s practice. Unfortunately your appointment on Thursday isn’t possible. Can you come on Friday at 9? Please call us back.", qen:"When is the new appointment?", why:"Donnerstag “geht leider nicht”. The new day is Freitag."},
+ {t:3, s:["Hallo Schatz, ich bin noch im Supermarkt. Wir haben keine Milch mehr, oder? Ich kaufe Milch und Brot. Brauchen wir auch Eier? Schreib mir schnell. Bis gleich!"], q:"Was kauft der Anrufer sicher?", a:"Milch und Brot.", w:["Eier und Milch.","Brot und Käse."],
+  sen:"Hi darling, I’m still at the supermarket. We’re out of milk, aren’t we? I’m buying milk and bread. Do we need eggs too? Text me quickly. See you soon!", qen:"What is the caller definitely buying?", why:"Eier is only a question (Brauchen wir auch Eier?), so it’s not sure. “Ich kaufe Milch und Brot” is sure."},
+ {t:3, s:["Guten Tag, hier ist das Autohaus Schmidt. Ihr Auto ist fertig. Sie können es heute bis 18 Uhr abholen. Unsere Adresse ist Bahnhofstraße 12."], q:"Bis wann kann man das Auto abholen?", a:"Bis 18 Uhr.", w:["Bis 12 Uhr.","Ab 18 Uhr."],
+  sen:"Hello, this is Schmidt’s garage. Your car is ready. You can pick it up today until 6 pm. Our address is Bahnhofstraße 12.", qen:"Until when can you pick up the car?", why:"bis = until, ab = from. 12 is the house number, not a time."},
+ {t:3, s:["Hallo Frau Klein, hier ist Peter Lang aus dem Deutschkurs. Ich bin krank und kann heute nicht kommen. Können Sie mir bitte die Hausaufgaben per E-Mail schicken? Vielen Dank!"], q:"Was möchte Peter?", a:"Die Hausaufgaben per E-Mail.", w:["Einen Termin beim Arzt.","Heute in den Kurs kommen."],
+  sen:"Hello Ms Klein, this is Peter Lang from the German course. I’m ill and can’t come today. Could you please send me the homework by email? Thanks a lot!", qen:"What does Peter want?", why:"The request comes after “Können Sie mir bitte …”. Requests are often the answer in Teil 3."},
+ {t:3, s:["Hallo, hier ist Mama. Dein Bus fährt heute nicht. Papa holt dich um vier an der Schule ab. Warte bitte vor dem Eingang."], q:"Wo soll das Kind warten?", a:"Vor der Schule.", w:["An der Bushaltestelle.","Zu Hause."],
+  sen:"Hi, it’s Mum. Your bus isn’t running today. Dad will pick you up at four at school. Please wait in front of the entrance.", qen:"Where should the child wait?", why:"“vor dem Eingang” of the school = in front of the school. The bus isn’t running, so not at the bus stop."},
+ {t:3, s:["Guten Tag, hier ist die Stadtbibliothek. Ihre Bücher sind seit einer Woche zu spät. Bitte bringen Sie sie bis Montag zurück. Wir haben von 10 bis 18 Uhr geöffnet."], q:"Was soll die Person machen?", a:"Die Bücher bis Montag zurückbringen.", w:["Neue Bücher kaufen.","Am Montag um 10 Uhr anrufen."],
+  sen:"Hello, this is the city library. Your books are a week overdue. Please bring them back by Monday. We’re open from 10 am to 6 pm.", qen:"What should the person do?", why:"“Bitte bringen Sie sie bis Montag zurück” is the request. 10 bis 18 Uhr are just the opening hours."}
+];
+
+/* Lesen. Teil 1: short texts, Richtig / Falsch. Teil 2: two ads, a or b. Teil 3: signs and notices, Richtig / Falsch. */
+const XLT = {
+ lena:["Liebe Sara,\nvielen Dank für deine E-Mail. Am Samstag habe ich Geburtstag und mache eine Party. Sie beginnt um 19 Uhr bei mir zu Hause. Kannst du kommen? Bring bitte deine Gitarre mit! Mein Bruder macht das Essen.\nViele Grüße\nLena","Dear Sara, thanks for your email. On Saturday it’s my birthday and I’m having a party. It starts at 7 pm at my place. Can you come? Please bring your guitar! My brother is making the food. Best wishes, Lena"],
+ vhs:["Sehr geehrte Frau Hoffmann,\nder Deutschkurs am Dienstag fällt leider aus. Die Lehrerin ist krank. Wir machen den Kurs am Donnerstag zur gleichen Zeit, um 18 Uhr, in Raum 204.\nMit freundlichen Grüßen\nVolkshochschule Bremen","Dear Ms Hoffmann, unfortunately the German course on Tuesday is cancelled. The teacher is ill. We’ll hold the course on Thursday at the same time, 6 pm, in room 204. Kind regards, Bremen adult education centre"],
+ wien:["Hallo Tom,\nich bin jetzt in Wien! Die Stadt ist sehr schön, aber das Wetter ist schlecht. Es regnet jeden Tag. Mein Hotel ist klein, aber sehr sauber und nicht teuer. Morgen fahre ich mit dem Zug nach Salzburg.\nBis bald\nAli","Hi Tom, I’m in Vienna now! The city is very beautiful, but the weather is bad. It rains every day. My hotel is small but very clean and not expensive. Tomorrow I’m taking the train to Salzburg. See you soon, Ali"]
+};
+const XL = [
+ {t:1, x:"lena", q:"Lena macht am Samstag eine Party.", a:"Richtig", qen:"Lena is having a party on Saturday.", why:"“Am Samstag … mache eine Party.”"},
+ {t:1, x:"lena", q:"Sara soll Essen mitbringen.", a:"Falsch", qen:"Sara should bring food.", why:"Sara should bring her guitar. Lena’s brother makes the food."},
+ {t:1, x:"lena", q:"Die Party ist bei Lena zu Hause.", a:"Richtig", qen:"The party is at Lena’s home.", why:"“bei mir zu Hause” = at my place."},
+ {t:1, x:"vhs", q:"Der Kurs am Dienstag findet nicht statt.", a:"Richtig", qen:"The course on Tuesday isn’t taking place.", why:"“fällt aus” = is cancelled = findet nicht statt."},
+ {t:1, x:"vhs", q:"Der Kurs am Donnerstag beginnt um 20 Uhr.", a:"Falsch", qen:"The course on Thursday starts at 8 pm.", why:"It’s at the same time, 18 Uhr."},
+ {t:1, x:"wien", q:"Ali ist jetzt in Salzburg.", a:"Falsch", qen:"Ali is in Salzburg now.", why:"He is in Wien now. He goes to Salzburg tomorrow (morgen)."},
+ {t:1, x:"wien", q:"Das Hotel ist günstig.", a:"Richtig", qen:"The hotel is good value.", why:"“nicht teuer” means the same as günstig. The exam often uses different words with the same meaning."},
+ {t:1, x:"wien", q:"In Wien scheint die Sonne.", a:"Falsch", qen:"The sun is shining in Vienna.", why:"“Es regnet jeden Tag.”"},
+
+ {t:2, q:"Sie möchten am Sonntag schwimmen gehen.", qen:"You want to go swimming on Sunday.", ads:[["Hallenbad Mitte\nÖffnungszeiten: Montag bis Samstag 7 bis 21 Uhr. Sonntag geschlossen.","Indoor pool: open Monday to Saturday 7 am to 9 pm. Closed on Sunday."],["Freizeitbad Aqua\nJeden Tag geöffnet, auch am Sonntag: 9 bis 20 Uhr. Sauna und Kinderbecken.","Aqua leisure pool: open every day, Sundays too: 9 am to 8 pm. Sauna and children’s pool."]], a:"b", why:"Ad a: “Sonntag geschlossen”. Ad b is open on Sunday."},
+ {t:2, q:"Sie suchen eine Wohnung mit Balkon.", qen:"You’re looking for a flat with a balcony.", ads:[["2-Zimmer-Wohnung, 55 m², Küche, Bad, Balkon, 650 € warm.","Two-room flat, 55 m², kitchen, bathroom, balcony, €650 including heating."],["WG-Zimmer, 18 m², möbliert, ohne Balkon, 380 €.","Room in a shared flat, 18 m², furnished, no balcony, €380."]], a:"a", why:"Ad b says “ohne Balkon” (without a balcony)."},
+ {t:2, q:"Sie arbeiten am Tag und möchten einen Deutschkurs am Abend machen.", qen:"You work during the day and want to take a German course in the evening.", ads:[["Deutsch A1 – Intensivkurs\nMontag bis Freitag, 9:00 bis 12:30 Uhr","German A1 intensive course: Monday to Friday, 9:00 to 12:30."],["Deutsch A1 – Abendkurs\nDienstag und Donnerstag, 18:30 bis 21:00 Uhr","German A1 evening course: Tuesday and Thursday, 18:30 to 21:00."]], a:"b", why:"Abendkurs = evening course, 18:30. The intensive course is in the morning."},
+ {t:2, q:"Sie möchten billig nach Berlin fahren.", qen:"You want to travel cheaply to Berlin.", ads:[["Fernbus nach Berlin – Tickets ab 9,99 €","Long-distance bus to Berlin: tickets from €9.99."],["Flug nach Berlin – ab 89 €, jeden Tag","Flight to Berlin: from €89, every day."]], a:"a", why:"9,99 € is much cheaper than 89 €."},
+ {t:2, q:"Sie sind am Samstag krank und brauchen einen Arzt.", qen:"You’re ill on Saturday and need a doctor.", ads:[["Dr. med. Weber, Hausarzt\nSprechzeiten: Montag bis Freitag, 8 bis 12 Uhr","Dr Weber, GP: surgery hours Monday to Friday, 8 am to 12 noon."],["Ärztlicher Notdienst am Wochenende\nSamstag und Sonntag, 8 bis 20 Uhr, Telefon 116 117","Out-of-hours doctor service at the weekend: Saturday and Sunday, 8 am to 8 pm, phone 116 117."]], a:"b", why:"Dr Weber only works Monday to Friday. The Notdienst works at the weekend (Wochenende)."},
+ {t:2, q:"Sie möchten ein gebrauchtes Fahrrad kaufen.", qen:"You want to buy a used bike.", ads:[["Fahrradladen Rad & Tat\nNeue Fahrräder ab 399 €. Reparaturen.","Bike shop: new bikes from €399. Repairs."],["Flohmarkt am Samstag\nGebrauchte Fahrräder, Kleidung, Bücher und Spielzeug","Flea market on Saturday: used bikes, clothes, books and toys."]], a:"b", why:"gebraucht = used. The shop only sells new (neue) bikes."},
+ {t:2, q:"Ihr Kind ist 8 Jahre alt und möchte Fußball spielen.", qen:"Your child is 8 and wants to play football.", ads:[["Sportverein Blau-Weiß\nFußball für Kinder von 6 bis 12 Jahren, mittwochs um 16 Uhr","Blue-White sports club: football for children aged 6 to 12, Wednesdays at 4 pm."],["Fußball live im Fernsehen\nSamstag, 15:30 Uhr: Bayern gegen Dortmund","Live football on TV: Saturday 3:30 pm, Bayern v Dortmund."]], a:"a", why:"The child wants to play, not watch TV."},
+
+ {t:3, x:"Praxis Dr. Klein\nWir sind vom 1. bis 14. August im Urlaub.\nVertretung: Dr. Weiß, Bahnhofstraße 3", xen:"Dr Klein’s practice: we are on holiday from 1 to 14 August. Covering doctor: Dr Weiß, Bahnhofstraße 3.", q:"Anfang August können Sie zu Dr. Weiß gehen.", qen:"At the start of August you can go to Dr Weiß.", a:"Richtig", why:"Vertretung = the doctor who works instead, while Dr Klein is on holiday."},
+ {t:3, x:"Bäckerei Brot & Mehr\nÖffnungszeiten:\nMontag bis Samstag 6 bis 18 Uhr\nSonntag 7 bis 11 Uhr", xen:"Bakery opening hours: Monday to Saturday 6 am to 6 pm, Sunday 7 to 11 am.", q:"Am Sonntag kann man hier am Nachmittag Brot kaufen.", qen:"On Sunday you can buy bread here in the afternoon.", a:"Falsch", why:"On Sunday it closes at 11 Uhr, before the afternoon (Nachmittag)."},
+ {t:3, x:"Krankenhaus St. Anna\nRauchen verboten!\nRaucherbereich im Garten", xen:"St Anna Hospital: no smoking! Smoking area in the garden.", q:"Man darf im Garten rauchen.", qen:"You’re allowed to smoke in the garden.", a:"Richtig", why:"Raucherbereich = smoking area. It’s in the garden."},
+ {t:3, x:"Aufzug kaputt!\nBitte benutzen Sie die Treppe.", xen:"Lift out of order! Please use the stairs.", q:"Man kann heute mit dem Aufzug fahren.", qen:"You can take the lift today.", a:"Falsch", why:"kaputt = broken. You have to take the stairs (Treppe)."},
+ {t:3, x:"Deutschkurs A1: Raum 12, 2. Stock\nAnmeldung im Büro, Erdgeschoss", xen:"German course A1: room 12, 2nd floor. Registration in the office, ground floor.", q:"Für die Anmeldung gehen Sie in den 2. Stock.", qen:"To register, you go to the 2nd floor.", a:"Falsch", why:"The course is on the 2nd floor, but registration (Anmeldung) is on the ground floor (Erdgeschoss)."},
+ {t:3, x:"Sommerschlussverkauf!\nAlle T-Shirts 50 % billiger", xen:"Summer sale! All T-shirts 50% cheaper.", q:"T-Shirts kosten jetzt die Hälfte.", qen:"T-shirts now cost half.", a:"Richtig", why:"50 % billiger = half price (die Hälfte)."},
+ {t:3, x:"Liebe Hausbewohner,\nam Mittwoch kommt der Hausmeister von 8 bis 12 Uhr und prüft die Heizung. Bitte seien Sie zu Hause.", xen:"Dear residents, on Wednesday the caretaker is coming from 8 am to 12 noon to check the heating. Please be at home.", q:"Der Hausmeister kommt am Mittwochnachmittag.", qen:"The caretaker is coming on Wednesday afternoon.", a:"Falsch", why:"8 bis 12 Uhr is the morning (Vormittag), not the afternoon."},
+ {t:3, x:"Stadtbibliothek\nHeute Lesenacht für Kinder, 19 Uhr\nEintritt frei!", xen:"City library: reading night for children today, 7 pm. Free entry!", q:"Die Lesenacht kostet Geld.", qen:"The reading night costs money.", a:"Falsch", why:"Eintritt frei = free entry."}
+];
+
+/* Schreiben, Teil 1: fill in a form. ok = a pattern the answer must match (lower case). */
+const XF = [
+ {title:"A holiday booking", text:"Ihre Freundin Maria Lopez möchte mit ihrem Mann und ihren zwei Kindern eine Woche Urlaub an der Ostsee machen. Sie wohnt in Köln, in der Ringstraße 8. Sie möchte vom 3. bis 10. Juli fahren und mit Kreditkarte bezahlen. Die Familie hat kein Auto, sie fährt mit dem Zug.",
+  en:"Your friend Maria Lopez wants to spend a week’s holiday on the Baltic coast with her husband and two children. She lives in Cologne, Ringstraße 8. She wants to go from 3 to 10 July and pay by credit card. The family has no car; they’re going by train.",
+  given:[["Name","Maria Lopez"]],
+  fields:[["Anzahl der Personen","4",/^(4|vier)( personen)?$/],["Wohnort","Köln",/k(ö|oe)ln/],["Reisedatum","3. bis 10. Juli",/3.*10/],["Zahlungsweise (bar / Kreditkarte / Überweisung)","Kreditkarte",/kredit/],["Anreise mit (Auto / Zug / Bus)","Zug",/zug|bahn/]]},
+ {title:"A sports club", text:"Ihr Kollege Ahmed Rahman ist 28 Jahre alt und möchte im Sportverein Fußball spielen. Er wohnt in der Gartenstraße 15 in Bremen. Er möchte dienstags und donnerstags trainieren. Den Beitrag bezahlt er jeden Monat.",
+  en:"Your colleague Ahmed Rahman is 28 and wants to play football at the sports club. He lives at Gartenstraße 15 in Bremen. He wants to train on Tuesdays and Thursdays. He pays the fee every month.",
+  given:[["Name","Ahmed Rahman"]],
+  fields:[["Alter","28",/28|achtundzwanzig/],["Straße, Hausnummer","Gartenstraße 15",/garten.*15/],["Sportart","Fußball",/fu(ß|ss)ball/],["Trainingstage","Dienstag und Donnerstag",/di.*do/],["Zahlung (monatlich / jährlich)","monatlich",/monat/]]},
+ {title:"A German course", text:"Ihre Nachbarin Fatima Hossain kommt aus Bangladesch. Sie ist am 12. März 1995 geboren. Sie spricht Bengali und Englisch. Sie möchte am Vormittag einen Deutschkurs für Anfänger machen, Niveau A1.",
+  en:"Your neighbour Fatima Hossain is from Bangladesh. She was born on 12 March 1995. She speaks Bengali and English. She wants to do a German course for beginners in the morning, level A1.",
+  given:[["Name","Fatima Hossain"]],
+  fields:[["Herkunftsland","Bangladesch",/bangla/],["Geburtsdatum","12.03.1995",/12.*(0?3|m(ä|ae)rz).*(19)?95/],["Sprachen","Bengali, Englisch",/(bengal|bangla).*engl|engl.*(bengal|bangla)/],["Kurszeit (Vormittag / Nachmittag / Abend)","Vormittag",/vormittag/],["Niveau","A1",/a ?1/]]},
+ {title:"A hotel booking", text:"Ihr Freund Kenji Sato macht mit seiner Frau Urlaub in München. Sie kommen am Freitag, 14. Juni, und fahren am Montag, 17. Juni, wieder nach Hause. Sie möchten ein Zimmer für zwei Personen mit Frühstück. Kenji bezahlt bar.",
+  en:"Your friend Kenji Sato is on holiday in Munich with his wife. They arrive on Friday 14 June and go home again on Monday 17 June. They want a room for two people with breakfast. Kenji pays cash.",
+  given:[["Name","Kenji Sato"]],
+  fields:[["Anreise (Datum)","14. Juni",/14/],["Abreise (Datum)","17. Juni",/17/],["Zimmer (Einzelzimmer / Doppelzimmer)","Doppelzimmer",/doppel/],["Frühstück (ja / nein)","ja",/^ja/],["Zahlungsweise (bar / Kreditkarte)","bar",/^bar/]]}
+];
+
+/* Schreiben, Teil 2: a short message (about 30 words) covering three points. */
+const XW = [
+ {to:"du", title:"Birthday: you can’t come", sit:"Ihre Freundin Anna hat Sie zu ihrem Geburtstag am Samstag eingeladen. Sie können nicht kommen. Schreiben Sie Anna eine E-Mail.", sen:"Your friend Anna has invited you to her birthday on Saturday. You can’t go. Write Anna an email.",
+  pts:[["Danken Sie für die Einladung.","Thank her for the invitation."],["Warum können Sie nicht kommen?","Why can’t you come?"],["Machen Sie einen Vorschlag für ein Treffen.","Suggest another meeting."]],
+  model:"Liebe Anna,\nvielen Dank für deine Einladung! Leider kann ich am Samstag nicht kommen, denn meine Eltern besuchen mich. Können wir am Sonntag zusammen Kaffee trinken?\nViele Grüße\nAli", men:"Dear Anna, thank you so much for your invitation! Unfortunately I can’t come on Saturday because my parents are visiting me. Can we have coffee together on Sunday? Best wishes, Ali"},
+ {to:"Sie", title:"Asking a language school", sit:"Sie möchten einen Deutschkurs machen. Schreiben Sie an die Sprachschule „Deutsch Plus“.", sen:"You want to take a German course. Write to the language school “Deutsch Plus”.",
+  pts:[["Gibt es Kurse am Abend?","Are there courses in the evening?"],["Wie viel kostet der Kurs?","How much does the course cost?"],["Wann beginnt der nächste Kurs?","When does the next course start?"]],
+  model:"Sehr geehrte Damen und Herren,\nich möchte einen Deutschkurs A1 machen. Ich arbeite am Tag. Gibt es auch Kurse am Abend? Wie viel kostet der Kurs und wann beginnt der nächste Kurs?\nMit freundlichen Grüßen\nAli Khan", men:"Dear Sir or Madam, I would like to take an A1 German course. I work during the day. Are there evening courses too? How much does the course cost and when does the next one start? Kind regards, Ali Khan"},
+ {to:"Sie", title:"Cancelling a doctor’s appointment", sit:"Sie haben am Montag um 10 Uhr einen Termin bei Dr. Müller. Sie können nicht kommen. Schreiben Sie an die Praxis.", sen:"You have an appointment with Dr Müller on Monday at 10. You can’t go. Write to the practice.",
+  pts:[["Sagen Sie den Termin ab.","Cancel the appointment."],["Warum können Sie nicht kommen?","Why can’t you come?"],["Bitten Sie um einen neuen Termin.","Ask for a new appointment."]],
+  model:"Sehr geehrte Damen und Herren,\nich habe am Montag um 10 Uhr einen Termin bei Dr. Müller. Leider kann ich nicht kommen, denn ich muss arbeiten. Haben Sie am Mittwoch einen neuen Termin für mich?\nMit freundlichen Grüßen\nAli Khan", men:"Dear Sir or Madam, I have an appointment with Dr Müller on Monday at 10. Unfortunately I can’t come because I have to work. Do you have a new appointment for me on Wednesday? Kind regards, Ali Khan"},
+ {to:"du", title:"Your new flat", sit:"Sie haben eine neue Wohnung. Schreiben Sie Ihrem Freund Tom eine E-Mail.", sen:"You have a new flat. Write your friend Tom an email.",
+  pts:[["Wo ist die Wohnung?","Where is the flat?"],["Wie ist die Wohnung?","What is the flat like?"],["Laden Sie Tom zum Essen ein.","Invite Tom for a meal."]],
+  model:"Lieber Tom,\nich habe eine neue Wohnung! Sie ist im Zentrum, in der Goethestraße. Die Wohnung ist klein, aber sehr hell und ruhig. Möchtest du am Samstag zum Essen kommen?\nLiebe Grüße\nAli", men:"Dear Tom, I have a new flat! It’s in the centre, on Goethestraße. The flat is small but very bright and quiet. Would you like to come for dinner on Saturday? Love, Ali"},
+ {to:"Sie", title:"Booking a hotel room", sit:"Sie möchten im Mai nach Hamburg fahren. Schreiben Sie an das Hotel „Am Hafen“.", sen:"You want to go to Hamburg in May. Write to the hotel “Am Hafen”.",
+  pts:[["Wann kommen Sie und wie lange bleiben Sie?","When are you coming and how long are you staying?"],["Wie viele Personen sind Sie?","How many people are you?"],["Fragen Sie nach dem Frühstück.","Ask about breakfast."]],
+  model:"Sehr geehrte Damen und Herren,\nich möchte vom 10. bis 12. Mai ein Zimmer buchen. Wir sind zwei Personen. Haben Sie ein Doppelzimmer frei? Ist das Frühstück im Preis inklusive?\nMit freundlichen Grüßen\nAli Khan", men:"Dear Sir or Madam, I would like to book a room from 10 to 12 May. We are two people. Do you have a double room available? Is breakfast included in the price? Kind regards, Ali Khan"},
+ {to:"du", title:"Going to the cinema", sit:"Ihr Freund Max möchte am Wochenende mit Ihnen ins Kino gehen. Antworten Sie Max.", sen:"Your friend Max wants to go to the cinema with you at the weekend. Reply to Max.",
+  pts:[["Sagen Sie ja.","Say yes."],["Wann und wo treffen Sie sich?","When and where do you meet?"],["Was machen Sie nach dem Kino?","What will you do after the cinema?"]],
+  model:"Hallo Max,\ndanke für deine Nachricht. Ja, ich komme gern mit ins Kino! Treffen wir uns am Samstag um 19 Uhr vor dem Kino? Nach dem Film können wir zusammen Pizza essen.\nBis Samstag\nAli", men:"Hi Max, thanks for your message. Yes, I’d love to come to the cinema! Shall we meet on Saturday at 7 pm in front of the cinema? After the film we can have pizza together. See you Saturday, Ali"},
+ {to:"Sie", title:"Ill: missing your course", sit:"Sie sind krank und können nicht zum Deutschkurs kommen. Schreiben Sie an Ihre Lehrerin, Frau Schulz.", sen:"You’re ill and can’t come to your German course. Write to your teacher, Ms Schulz.",
+  pts:[["Sagen Sie, dass Sie krank sind.","Say that you’re ill."],["Wie lange können Sie nicht kommen?","How long can’t you come for?"],["Fragen Sie nach den Hausaufgaben.","Ask about the homework."]],
+  model:"Liebe Frau Schulz,\nich bin leider krank und kann diese Woche nicht in den Deutschkurs kommen. Ich komme am Montag wieder. Können Sie mir bitte die Hausaufgaben schicken?\nViele Grüße\nAli Khan", men:"Dear Ms Schulz, unfortunately I’m ill and can’t come to the German course this week. I’ll be back on Monday. Could you please send me the homework? Best regards, Ali Khan"}
+];
+
+/* Sprechen, Teil 2: topic cards (Thema + word). Ask a question with the word, answer your partner’s question. */
+const XS2 = [
+ ["Essen und Trinken","Frühstück","Was isst du zum Frühstück?","Ich esse Brot mit Käse und trinke Tee.","What do you eat for breakfast?","I eat bread with cheese and drink tea."],
+ ["Essen und Trinken","Lieblingsessen","Was ist dein Lieblingsessen?","Mein Lieblingsessen ist Reis mit Fisch.","What’s your favourite food?","My favourite food is rice with fish."],
+ ["Essen und Trinken","Obst","Welches Obst isst du gern?","Ich esse gern Äpfel und Bananen.","Which fruit do you like?","I like apples and bananas."],
+ ["Essen und Trinken","Kochen","Kochst du gern?","Ja, ich koche jeden Abend.","Do you like cooking?","Yes, I cook every evening."],
+ ["Freizeit","Wochenende","Was machst du am Wochenende?","Am Wochenende treffe ich Freunde.","What do you do at the weekend?","At the weekend I meet friends."],
+ ["Freizeit","Sport","Welchen Sport machst du?","Ich spiele Fußball und schwimme gern.","Which sport do you do?","I play football and like swimming."],
+ ["Freizeit","Musik","Was für Musik hörst du gern?","Ich höre gern Popmusik.","What kind of music do you like?","I like listening to pop music."],
+ ["Freizeit","Kino","Wie oft gehst du ins Kino?","Ich gehe einmal im Monat ins Kino.","How often do you go to the cinema?","I go to the cinema once a month."],
+ ["Wohnen","Wohnung","Wie groß ist deine Wohnung?","Meine Wohnung hat zwei Zimmer. Sie ist klein, aber schön.","How big is your flat?","My flat has two rooms. It’s small but nice."],
+ ["Wohnen","Stadt","Wo wohnst du?","Ich wohne in Berlin, im Zentrum.","Where do you live?","I live in Berlin, in the centre."],
+ ["Wohnen","Küche","Wie ist deine Küche?","Meine Küche ist neu und hell.","What is your kitchen like?","My kitchen is new and bright."],
+ ["Einkaufen","Supermarkt","Wann gehst du in den Supermarkt?","Ich gehe am Samstag in den Supermarkt.","When do you go to the supermarket?","I go to the supermarket on Saturday."],
+ ["Einkaufen","Kleidung","Wo kaufst du Kleidung?","Ich kaufe Kleidung im Internet.","Where do you buy clothes?","I buy clothes online."],
+ ["Einkaufen","Geld","Wofür brauchst du viel Geld?","Ich brauche viel Geld für die Miete.","What do you need a lot of money for?","I need a lot of money for the rent."],
+ ["Familie und Freunde","Geschwister","Hast du Geschwister?","Ja, ich habe einen Bruder und eine Schwester.","Do you have brothers or sisters?","Yes, I have a brother and a sister."],
+ ["Familie und Freunde","Geburtstag","Wann hast du Geburtstag?","Ich habe im Mai Geburtstag.","When is your birthday?","My birthday is in May."],
+ ["Familie und Freunde","Kinder","Hast du Kinder?","Nein, ich habe keine Kinder.","Do you have children?","No, I don’t have any children."],
+ ["Arbeit und Lernen","Beruf","Was bist du von Beruf?","Ich bin Krankenpfleger.","What do you do for a living?","I’m a nurse."],
+ ["Arbeit und Lernen","Arbeitszeit","Wann beginnt deine Arbeit?","Meine Arbeit beginnt um acht Uhr.","When does your work start?","My work starts at eight o’clock."],
+ ["Arbeit und Lernen","Deutschkurs","Warum lernst du Deutsch?","Ich lerne Deutsch, denn ich möchte in Deutschland arbeiten.","Why are you learning German?","I’m learning German because I want to work in Germany."],
+ ["Reisen","Urlaub","Wohin fährst du im Urlaub?","Im Urlaub fahre ich nach Italien.","Where do you go on holiday?","On holiday I go to Italy."],
+ ["Reisen","Auto","Hast du ein Auto?","Nein, ich fahre mit dem Bus.","Do you have a car?","No, I take the bus."],
+ ["Reisen","Wetter","Wie ist das Wetter in deinem Land?","In Bangladesch ist es oft heiß.","What’s the weather like in your country?","In Bangladesh it’s often hot."]
+];
+/* Sprechen, Teil 3: request cards (a picture in the real exam). Make a request; your partner reacts. */
+const XS3 = [
+ ["Stift","a pen","Kannst du mir bitte einen Stift geben?","Ja, natürlich. Hier, bitte.","Can you give me a pen, please?","Yes, of course. Here you are."],
+ ["Fenster","a window","Mach bitte das Fenster zu.","Ja, gern. Ist dir kalt?","Please close the window.","Sure. Are you cold?"],
+ ["Kaffee","a cup of coffee","Ich möchte bitte einen Kaffee.","Gern. Mit Milch und Zucker?","I’d like a coffee, please.","Sure. With milk and sugar?"],
+ ["Telefon","a phone","Darf ich bitte dein Handy benutzen?","Ja, kein Problem.","May I use your phone, please?","Yes, no problem."],
+ ["Uhr","a clock","Wie spät ist es, bitte?","Es ist halb drei.","What time is it, please?","It’s half past two."],
+ ["Wasser","a glass of water","Kann ich bitte ein Glas Wasser haben?","Ja, sicher. Hier ist dein Wasser.","Can I have a glass of water, please?","Yes, sure. Here’s your water."],
+ ["Tür","a door","Machen Sie bitte die Tür auf.","Ja, gern.","Please open the door.","Yes, of course."],
+ ["Fahrkarte","a ticket","Eine Fahrkarte nach Hamburg, bitte.","Einfach oder hin und zurück?","A ticket to Hamburg, please.","Single or return?"],
+ ["Regenschirm","an umbrella","Kannst du mir deinen Regenschirm leihen?","Ja, aber bring ihn morgen zurück.","Can you lend me your umbrella?","Yes, but bring it back tomorrow."],
+ ["Rauchen verboten","a no-smoking sign","Bitte rauchen Sie hier nicht.","Oh, Entschuldigung!","Please don’t smoke here.","Oh, sorry!"],
+ ["Radio","a radio","Mach bitte das Radio leiser.","Okay, kein Problem.","Please turn the radio down.","OK, no problem."],
+ ["Brot","bread","Bitte kauf noch Brot im Supermarkt.","Ja, mache ich.","Please buy some bread at the supermarket.","Yes, I will."],
+ ["Zettel und Adresse","a note with an address","Kannst du mir bitte deine Adresse aufschreiben?","Ja, klar. Hast du einen Stift?","Can you write down your address for me, please?","Yes, sure. Have you got a pen?"],
+ ["Taxi","a taxi","Können Sie mir bitte ein Taxi rufen?","Ja, sofort.","Could you call me a taxi, please?","Yes, right away."],
+ ["Licht","a light","Mach bitte das Licht an.","Ja, es ist wirklich dunkel hier.","Please turn the light on.","Yes, it’s really dark here."],
+ ["Koffer","a suitcase","Kannst du mir bitte mit dem Koffer helfen?","Ja, gern. Er ist aber schwer!","Can you help me with the suitcase, please?","Sure. It’s heavy though!"]
+];
+
+/* ---------- exam quiz questions ---------- */
+const XPART = {h1:"Hören, Teil 1",h2:"Hören, Teil 2",h3:"Hören, Teil 3",l1:"Lesen, Teil 1",l2:"Lesen, Teil 2",l3:"Lesen, Teil 3"};
+const nl2br = s => esc(s).replace(/\n/g,"<br>");
+const xTag = t => `<span class="rtag r-exam">${esc(t)}</span>`;
+function xHQ(it){
+  const i=XH.indexOf(it), rf=it.t===2, text=it.s.join(" "), part=XPART["h"+it.t];
+  const hint = it.t===2 ? "In the exam you hear this once." : "In the exam you hear this twice.";
+  return {key:"xh"+i, prompt:`${part} · Listen, then answer. ${hint}`, size:"small",
+    word:`<span class="xq">${esc(it.q)}</span>`, gloss: canSpeak ? esc(it.qen) : `${esc(it.qen)}<br><b>Text:</b> ${esc(text)}`,
+    layout: rf ? "two" : "", opts:(rf ? ["Richtig","Falsch"] : shuffle([it.a,...it.w])).map(x=>({v:x,html:esc(x)})), ans:it.a,
+    sayBefore:text, sayAfter:text,
+    feedback:ok=>`<div class="rulehint r-exam"><p class="rh-title">The clue</p><p>${esc(it.why)}</p></div><div class="xscript"><p class="hint" style="margin:0 0 4px">What you heard:</p>${it.s.map(l=>`<p>${sayBtn(l, esc(l))}</p>`).join("")}<p class="tip">${esc(it.sen)}</p></div>`,
+    miss:`<li><span>${esc(it.q)} ${xTag(part)}</span><span>${esc(it.a)}</span></li>`,
+    redo:()=>xHQ(it)};
+}
+function xLQ(it){
+  const i=XL.indexOf(it), part=XPART["l"+it.t];
+  if(it.t===2){
+    const ad=(k,j)=>`<div class="xtext xad"><b class="xlab">${k}</b>${nl2br(it.ads[j][0])}</div>`;
+    return {key:"xl"+i, prompt:`${part} · Which ad helps? a or b?`, size:"text",
+      word:`<p class="xq">${esc(it.q)} Wo finden Sie Informationen?</p>${ad("a",0)}${ad("b",1)}`, gloss:esc(it.qen), layout:"two",
+      opts:["a","b"].map(x=>({v:x,html:x})), ans:it.a, sayBefore:null, sayAfter:null,
+      feedback:ok=>`<div class="rulehint r-exam"><p class="rh-title">Why ${esc(it.a)}?</p><p>${esc(it.why)}</p></div><p class="tip">a: ${esc(it.ads[0][1])}<br>b: ${esc(it.ads[1][1])}</p>`,
+      miss:`<li><span>${esc(it.q)} ${xTag(part)}</span><span>${esc(it.a)}</span></li>`, redo:()=>xLQ(it)};
+  }
+  const [de,en] = it.t===1 ? XLT[it.x] : [it.x, it.xen];
+  return {key:"xl"+i, prompt:`${part} · Read, then choose Richtig or Falsch.`, size:"text",
+    word:`<div class="xtext${it.t===3?" xsign":""}">${nl2br(de)}</div><p class="xq">${esc(it.q)}</p>`, gloss:esc(it.qen), layout:"two",
+    opts:["Richtig","Falsch"].map(x=>({v:x,html:x})), ans:it.a, sayBefore:null, sayAfter:it.q,
+    feedback:ok=>`<div class="rulehint r-exam"><p class="rh-title">Why ${esc(it.a.toLowerCase())}?</p><p>${esc(it.why)}</p></div><details class="vbox"><summary>Show the text in English</summary><p class="tip">${esc(en)}</p></details>`,
+    miss:`<li><span>${esc(it.q)} ${xTag(part)}</span><span>${esc(it.a)}</span></li>`, redo:()=>xLQ(it)};
+}
+let quizTab = null;   // the exam tab that started the quiz
+function xPool(p){ const t=+p[1]; return p[0]==="h" ? XH.filter(x=>x.t===t).map(xHQ) : XL.filter(x=>x.t===t).map(xLQ); }
+function startExamQuiz(parts, per, tab){
+  quizFrom = null; quizTab = tab;
+  runQuiz(parts.flatMap(p=>take(shuffle(xPool(p)), per ? String(per[p]||"all") : "all")), "exam");
+}
+const MOCK = {h1:6,h2:4,h3:5,l1:5,l2:5,l3:5};
+const startMock = () => startExamQuiz(Object.keys(MOCK), MOCK, "xinfo");
+
+/* ---------- exam pages ---------- */
+const xGo = (view, label) => `<button class="btn ghost small" data-go="${view}">${esc(label)}</button>`;
+const xPartCard = (tag, title, html, btn) => `<article class="rule r-exam"><div class="rhead"><span class="badge">${esc(tag)}</span></div><h3>${esc(title)}</h3><div class="lesson">${html}</div>${btn||""}</article>`;
+const XWHERE = [
+ ["Nouns & articles","setup","Hören and Lesen: everyday words (Fahrkarte, Termin, Wohnung). Schreiben: einen Termin, eine Wohnung. Sprechen, Teil 3: Ich möchte einen Kaffee. Ich brauche eine Briefmarke."],
+ ["Verbs","vlearn","Everywhere. Schreiben, Teil 2: the verb in position 2, modal verbs (Ich kann nicht kommen. Können Sie …?), and the Perfekt for what happened. Sprechen, Teil 3: requests and the imperative (Mach bitte das Fenster zu)."],
+ ["Pronouns","plearn","Schreiben, Teil 1: the form asks for Ihr Name, Ihre Adresse. Teil 2: du, dich, dir to a friend, Sie, Ihnen to an office, never mixed. Hören and Lesen: work out who er, sie, ihn mean."],
+ ["Adjectives","alearn","Hören: weather and prices (sonnig, billig, im Angebot). Lesen: signs (geöffnet, geschlossen, kostenlos, kaputt). Schreiben: Die Wohnung ist groß und hell. Sprechen, Teil 2: Wie ist …? Was isst du am liebsten?"],
+ ["Numbers, times, dates","setup","Hören, Teil 1 and 3: times (halb acht = 7:30), prices, phone numbers. Schreiben, Teil 1: dates and numbers in the form. Sprechen, Teil 1: your age and phone number."],
+ ["Question words","plearn","Sprechen, Teil 2: you make W-questions (Was …? Wann …? Wo …? Wie …?). Hören and Lesen: every question starts with one, so check exactly what it asks."]
+];
+function renderXInfo(){
+  $("xinfo").innerHTML = `<div class="golden"><h2>The A1 exam</h2><p>Most learners take the <b>Goethe-Zertifikat A1: Start Deutsch 1</b>. <b>telc Deutsch A1 (Start Deutsch 1)</b> has the same four parts. This section explains each part, shows where your grammar comes up, and lets you practise questions in the same format.</p></div>
+  <h2 class="rgroup">The four parts</h2>
+  ${tbl([["part","what you do"],["<b>Hören</b><br>listening<br><small>about 20 min</small>","3 parts, 15 questions: short dialogues, announcements, phone messages"],["<b>Lesen</b><br>reading<br><small>about 25 min</small>","3 parts, 15 questions: emails, ads, signs"],["<b>Schreiben</b><br>writing<br><small>about 20 min</small>","fill in a form, then write a short message (about 30 words)"],["<b>Sprechen</b><br>speaking<br><small>about 15 min</small>","in a small group: introduce yourself, ask and answer, make requests"]])}
+  <p>The exam is out of <b>100 points</b>: 75 for the written exam and 25 for speaking. <b>You pass with 60 points</b>, and you must take every part. The written parts come first, and you mark your answers on an answer sheet (Antwortbogen). Grades: 60–69 ausreichend, 70–79 befriedigend, 80–89 gut, 90–100 sehr gut.</p>
+  <p class="hint">Times and details can change slightly. Check your exam centre’s website before you book.</p>
+  <div class="golden" style="margin-top:22px"><h2>Mock test</h2><p>30 questions in the exam’s order: Hören Teil 1, 2 and 3, then Lesen Teil 1, 2 and 3. Aim for at least 60% (18 of 30).</p><div class="row" style="margin-top:14px"><button class="btn" data-xmock style="background:var(--bg);color:var(--ink)">Start the mock test</button></div></div>
+  <h2 class="rgroup">Where each topic comes up</h2><p class="rgroup-sub">What you learn in the other sections, and the part of the exam where you need it.</p>
+  ${XWHERE.map(([t,v,d])=>`<article class="rule r-exam"><h3>${esc(t)}</h3><p style="color:var(--ink)">${esc(d)}</p>${xGo(v,"Go to "+t.toLowerCase())}</article>`).join("")}
+  <h2 class="rgroup">Exam topics</h2><p class="rgroup-sub">All texts and cards come from everyday life:</p>
+  <div class="exs">${["Person and family","Living","Food and drink","Shopping","Work and school","Free time and hobbies","Travel and transport","Health and the body","Weather","Time, dates, appointments","Services: post, bank, doctor"].map(t=>`<span class="rtag r-exam">${esc(t)}</span>`).join("")}</div>
+  <h2 class="rgroup">Tips for the day</h2>
+  <ul class="xtips"><li>Read the questions <b>before</b> you listen or read the text.</li><li>Don’t try to understand every word. Look for the key information: times, days, prices, places.</li><li>The exam often says the same thing with different words: nicht teuer = günstig, fällt aus = findet nicht statt.</li><li>In Hören, people often change their minds (Ach nein, lieber …). The last thing they say counts.</li><li>Never leave an answer empty: there are no minus points.</li><li>Bring your passport or ID card.</li></ul>
+  <div class="golden" style="margin-top:22px"><h2>About these questions</h2><p>The real exam papers are secret and change for every exam, so nobody can give you the exact questions. These are practice questions written in the <b>same format</b>, with the same kinds of texts and topics. For an official sample paper, download the free Übungssatz from the Goethe-Institut:</p><p><a href="https://www.goethe.de/pro/relaunch/prf/materialien/A1_sd1/sd_1_uebungssatz01.pdf" target="_blank" rel="noopener" style="color:var(--bg);font-weight:700">Goethe A1 Übungssatz (PDF)</a></p></div>`;
+}
+function renderXHoren(){
+  const n=t=>XH.filter(x=>x.t===t).length;
+  $("xhoren").innerHTML = `<div class="golden"><h2>Hören: listening</h2><p>About 20 minutes, 3 parts, 15 questions. Before each text, read the question. The audio is read by your device’s voice, so it sounds a little different from the exam’s recordings.</p></div>
+  <div class="field"><div class="chips" data-key="auto"><button class="chip" data-v="on">Play the audio automatically</button><button class="chip" data-v="off">Only when I tap Listen</button></div>
+  <div class="chips" data-key="rate" style="margin-top:8px"><button class="chip" data-v="normal">Normal speed</button><button class="chip" data-v="slow">Slow</button></div><div class="voiceHint"></div></div>
+  ${xPartCard("Teil 1","Short everyday dialogues", `<p><b>6 questions.</b> You hear a short conversation and choose a, b or c. <b>You hear each text twice.</b></p><p>Typical: times, prices, days, directions, what someone buys or orders.</p><p class="warn">Watch out for changes of mind: “Einen Kaffee. Ach nein, lieber einen Tee.” And for two numbers: “39 Euro statt 59 Euro”.</p>`, `<button class="btn ghost small" data-xs="h1">Practise Teil 1 (${n(1)} questions)</button>`)}
+  ${xPartCard("Teil 2","Announcements", `<p><b>4 questions.</b> You hear announcements at a station, airport, in a shop or on the radio. Richtig or falsch? <b>You hear each text only once.</b></p><p>Typical: delays (Verspätung), platforms (Gleis), gates, floors (Erdgeschoss, erster Stock), offers, weather.</p>`, `<button class="btn ghost small" data-xs="h2">Practise Teil 2 (${n(2)} questions)</button>`)}
+  ${xPartCard("Teil 3","Phone messages", `<p><b>5 questions.</b> You hear a message on an answering machine and choose a, b or c. <b>You hear each text twice.</b></p><p>Typical: new appointment times, what to bring or buy, where to meet. The request (Können Sie …? Bitte …) is often the answer.</p>`, `<button class="btn ghost small" data-xs="h3">Practise Teil 3 (${n(3)} questions)</button>`)}
+  <div class="row"><button class="btn" data-xs="h1,h2,h3">Practise all of Hören (${XH.length} questions)</button></div>
+  <p class="hint">Helps most: numbers and times (halb acht = 7:30), days of the week, and the adjectives for weather and prices.</p><div class="row">${xGo("alearn","Adjectives")}${xGo("setup","Numbers & words")}</div>`;
+  syncChips(); loadVoices();
+}
+function renderXLesen(){
+  const n=t=>XL.filter(x=>x.t===t).length;
+  $("xlesen").innerHTML = `<div class="golden"><h2>Lesen: reading</h2><p>About 25 minutes, 3 parts, 15 questions. Read the questions first, then look for the answer in the text. You don’t need to understand every word.</p></div>
+  ${xPartCard("Teil 1","Short emails and letters", `<p><b>5 questions.</b> You read two short texts, like an email from a friend or a letter from a school. Richtig or falsch?</p><p class="warn">The statement often uses other words: “nicht teuer” in the text = “günstig” in the question. “fällt aus” = “findet nicht statt”.</p>`, `<button class="btn ghost small" data-xs="l1">Practise Teil 1 (${n(1)} questions)</button>`)}
+  ${xPartCard("Teil 2","Ads and web pages: a or b?", `<p><b>5 questions.</b> You read a situation (Sie möchten …) and two short ads or web pages. Which one helps you, a or b?</p><p>Check the key detail: the day (Sonntag geschlossen), the price, the time of day (Abendkurs), new or used (gebraucht).</p>`, `<button class="btn ghost small" data-xs="l2">Practise Teil 2 (${n(2)} questions)</button>`)}
+  ${xPartCard("Teil 3","Signs and notices", `<p><b>5 questions.</b> You read signs and notices in a shop, at a doctor’s, at school or in your building. Richtig or falsch?</p><p>Learn the sign words: geöffnet, geschlossen, Öffnungszeiten, kaputt, verboten, Eintritt frei, Erdgeschoss, Stock, Anmeldung, Vertretung.</p>`, `<button class="btn ghost small" data-xs="l3">Practise Teil 3 (${n(3)} questions)</button>`)}
+  <div class="row"><button class="btn" data-xs="l1,l2,l3">Practise all of Lesen (${XL.length} questions)</button></div>`;
+}
+const XPHRASES = [["","to a friend (du)","formal (Sie)"],["Start","Liebe Anna, / Lieber Tom, / Hallo Max,","Sehr geehrte Damen und Herren, / Sehr geehrte Frau Schulz, / Sehr geehrter Herr Braun,"],["Thank","Vielen Dank für deine E-Mail / Einladung.","Vielen Dank für Ihre E-Mail."],["Can’t","Leider kann ich nicht kommen, denn …","Leider kann ich nicht kommen, denn …"],["Ask","Kannst du …? Hast du Zeit?","Können Sie mir bitte …? Haben Sie …?"],["Suggest","Wollen wir …? Treffen wir uns um …?","Haben Sie am … einen Termin frei?"],["End","Viele Grüße / Liebe Grüße / Bis bald, Ali","Mit freundlichen Grüßen, Ali Khan"]];
+let XFi=0, XWi=0;
+function renderXSchreiben(){
+  $("xschreiben").innerHTML = `<div class="golden"><h2>Schreiben: writing</h2><p>About 20 minutes, 2 parts. First a form, then a short message. Write clearly: in the exam you write by hand.</p></div>
+  ${xPartCard("Teil 1","Fill in a form", `<p><b>5 gaps.</b> You read a short text about a person and fill in 5 missing pieces of information in a form (name, age, address, dates, how they pay …). Write only the information, not whole sentences.</p>`)}
+  <div class="panel" id="xform"></div>
+  ${xPartCard("Teil 2","Write a short message", `<p>You write an email or note of <b>about 30 words</b>. The task gives you <b>three points</b>: write one or two sentences for each. Check if it’s to a friend (du) or formal (Sie).</p><p>Your message needs: a greeting, the three points, and an ending. Points come for the content, the greeting and ending, and the language.</p>`)}
+  <div class="panel" id="xmail"></div>
+  <h2 class="rgroup">Phrases to learn by heart</h2>${tbl(XPHRASES.map((r,i)=>i?r.map((c,j)=>j?esc(c):`<b>${esc(c)}</b>`):r))}
+  <div class="row">${xGo("plearn","Pronouns: du or Sie?")}${xGo("vlearn","Verbs: modal verbs")}</div>`;
+  renderXForm(); renderXMail();
+}
+function renderXForm(){
+  const f=XF[XFi];
+  $("xform").innerHTML = `<h2>Practice form ${XFi+1} of ${XF.length}: ${esc(f.title)}</h2>
+    <div class="chips" style="margin-top:10px">${XF.map((x,i)=>`<button class="chip" data-xf="${i}" aria-pressed="${i===XFi}">${i+1}</button>`).join("")}</div>
+    <div class="xtext" style="margin-top:14px">${esc(f.text)}</div><details class="vbox"><summary>Show the text in English</summary><p class="tip">${esc(f.en)}</p></details>
+    <div class="xformgrid">${f.given.map(([l,v])=>`<label><span>${esc(l)}</span><input class="search" value="${esc(v)}" disabled></label>`).join("")}${f.fields.map(([l],i)=>`<label><span>${i+1}. ${esc(l)}</span><input class="search" data-xfi="${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`).join("")}</div>
+    <div class="row"><button class="btn" data-xcheck="form">Check my form</button></div><div id="xformRes"></div>`;
+}
+function checkXForm(){
+  const f=XF[XFi]; let ok=0;
+  const rows=f.fields.map(([l,a,re],i)=>{ const inp=document.querySelector(`[data-xfi="${i}"]`), v=inp.value.trim().toLowerCase().replace(/\s+/g," "), good=re.test(v);
+    if(good) ok++; inp.style.borderColor = good ? "var(--das)" : "var(--die)";
+    return `<li><span>${i+1}. ${esc(l)}</span><span>${good?"✓":"✗ "+esc(a)}</span></li>`; });
+  $("xformRes").innerHTML = `<div class="feedback ${ok===f.fields.length?"ok":"no"}"><p class="verdict">${ok} of ${f.fields.length} right</p><ul class="miss">${rows.join("")}</ul></div>`;
+}
+function renderXMail(){
+  const w=XW[XWi];
+  $("xmail").innerHTML = `<h2>Practice task ${XWi+1} of ${XW.length}: ${esc(w.title)}</h2>
+    <div class="chips" style="margin-top:10px">${XW.map((x,i)=>`<button class="chip" data-xw="${i}" aria-pressed="${i===XWi}">${i+1}</button>`).join("")}</div>
+    <div class="xtext" style="margin-top:14px"><p style="margin:0 0 8px">${esc(w.sit)}</p><p style="margin:0 0 4px">Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter):</p><ul style="margin:0;padding-left:20px">${w.pts.map(p=>`<li>${esc(p[0])}</li>`).join("")}</ul></div>
+    <details class="vbox"><summary>Show the task in English</summary><p class="tip">${esc(w.sen)}</p><ul class="tip">${w.pts.map(p=>`<li>${esc(p[1])}</li>`).join("")}</ul></details>
+    <p class="hint">This one is ${w.to==="du"?"to a friend, so use <b>du</b>":"formal, so use <b>Sie</b>"}.</p>
+    <textarea class="search xarea" id="xmailText" rows="7" placeholder="${w.to==="du"?"Liebe … / Lieber …,":"Sehr geehrte …,"}" spellcheck="false"></textarea>
+    <p class="hint" id="xwc">0 words</p>
+    <div class="row"><button class="btn" data-xcheck="mail">Check my message</button><button class="btn ghost" data-xmodel>Show a model answer</button></div><div id="xmailRes"></div>`;
+}
+function checkXMail(){
+  const w=XW[XWi], t=$("xmailText").value, words=(t.match(/[A-Za-zÄÖÜäöüß]+/g)||[]).length, du=w.to==="du";
+  const start = du ? /^\s*(liebe|lieber|hallo|hi)\b/i.test(t) : /^\s*(sehr geehrte|liebe frau|lieber herr|guten tag)/i.test(t);
+  const end = du ? /(grüße|grüßen|bis bald|bis morgen|bis samstag|bis dann|tschüss|dein|deine)\b/i.test(t) : /mit freundlichen grüßen|freundliche grüße|viele grüße/i.test(t);
+  const mix = du ? /\b(Ihnen|Ihre|Ihren)\b/.test(t) || /\b(können|haben|möchten|kommen) Sie\b/.test(t) : /(^|[^A-Za-zÄÖÜäöüß])(du|dich|dir|dein|deine|deinen|kannst|hast)(?![A-Za-zÄÖÜäöüß])/i.test(t);
+  const q = /\?/.test(t);
+  const li=(good,txt)=>`<li><span>${good?"✓":"✗"} ${txt}</span></li>`;
+  const items=[li(words>=20, `About 30 words: you wrote ${words}.${words<20?" Add a sentence or two.":words>60?" That’s plenty; keep it short and correct.":""}`),
+    li(start, du?"A greeting for a friend: Liebe … / Lieber … / Hallo …":"A formal greeting: Sehr geehrte Damen und Herren, / Sehr geehrte Frau …"),
+    li(end, du?"An ending: Viele Grüße / Liebe Grüße / Bis bald":"A formal ending: Mit freundlichen Grüßen"),
+    li(!mix, du?"You use du (not Sie) all the way through.":"You use Sie (not du) all the way through.")];
+  $("xmailRes").innerHTML = `<div class="feedback ${items.every(x=>x.includes("✓"))?"ok":"no"}"><p class="verdict">Checklist</p><ul class="miss">${items.join("")}</ul>
+    <p style="margin-top:10px"><b>Now check yourself:</b> did you write about all three points?</p><ul>${w.pts.map(p=>`<li>${esc(p[0])} <span class="tip">(${esc(p[1])})</span></li>`).join("")}</ul>${q?"":`<p class="tip">Tip: a question is often an easy way to cover a point (Kannst du …? Haben Sie …?).</p>`}</div>`;
+}
+function showXModel(){
+  const w=XW[XWi];
+  $("xmailRes").innerHTML = `<div class="feedback ok"><p class="verdict">Model answer</p><p>${nl2br(w.model)}</p><p>${sayBtn(w.model.replace(/\n/g," "), "Listen")}</p><p class="tip">${esc(w.men)}</p></div>`;
+}
+const XS1 = [["name","Name","Ali"],["age","Alter","28"],["land","Land","Bangladesch"],["ort","Wohnort","Berlin"],["spr","Sprachen","Bengali, Englisch und ein bisschen Deutsch"],["beruf","Beruf","Ingenieur"],["hobby","Hobby","Kochen und Fußball"]];
+let XS2c=null, XS3c=null, XS2show=false, XS3show=false;
+function renderXSprechen(){
+  $("xsprechen").innerHTML = `<div class="golden"><h2>Sprechen: speaking</h2><p>About 15 minutes, in a small group with other candidates and two examiners. You get cards, and you talk to the others in the group. Speak in short, simple sentences. That’s exactly what A1 asks for.</p></div>
+  ${xPartCard("Teil 1","Introduce yourself", `<p>You get a card with keywords: <b>Name? Alter? Land? Wohnort? Sprachen? Beruf? Hobby?</b> Say one sentence for each. Then the examiner asks you to <b>spell</b> a word (often your name) and to say a <b>number</b> (your phone number or house number).</p>`)}
+  <div class="panel"><h2>Build your introduction</h2><p class="hint">Fill in your own details, then listen and repeat until it sounds natural.</p>
+    <div class="xformgrid">${XS1.map(([k,l,p])=>`<label><span>${esc(l)}?</span><input class="search" data-xs1="${k}" placeholder="${esc(p)}" autocomplete="off" spellcheck="false"></label>`).join("")}<label><span>Telefonnummer?</span><input class="search" data-xs1="tel" placeholder="0176 123 456" inputmode="tel" autocomplete="off"></label></div>
+    <div id="xIntro" class="xtext" style="margin-top:14px"></div>
+    <div class="row"><button class="btn" data-xsay="intro">Listen to my introduction</button><button class="btn ghost" data-xsay="spell">Spell my name</button><button class="btn ghost" data-xsay="tel">Say my number</button></div>
+    <div class="voiceHint"></div></div>
+  ${xPartCard("Teil 2","Ask and answer", `<p>Everyone gets a <b>topic</b> (Thema) and word cards, for example Thema: Essen und Trinken, word: Frühstück. You make a <b>question</b> with your word and ask the next person. Then you answer the question someone asks you.</p><p>Use W-questions (Was …? Wann …? Wo …? Wie …?) or yes/no questions (Hast du …? Isst du gern …?). Use du with the other candidates.</p>`)}
+  <div class="panel" id="xcard2"></div>
+  ${xPartCard("Teil 3","Make a request", `<p>You get cards with a <b>picture</b> (a pen, a window, a cup of coffee …). You make a <b>request</b> to someone in the group, and they react.</p><p>Ways to ask: <i>Kannst du mir bitte … geben? Kann ich bitte … haben? Ich möchte bitte … Mach bitte … zu / auf.</i> Ways to react: <i>Ja, gern. Hier, bitte. Natürlich. Kein Problem. Tut mir leid, …</i></p>`)}
+  <div class="panel" id="xcard3"></div>`;
+  updXIntro(); renderXCard(2); renderXCard(3); syncChips(); loadVoices();
+}
+const xv = k => { const el=document.querySelector(`[data-xs1="${k}"]`); return el ? (el.value.trim() || el.placeholder) : ""; };
+function xIntroText(){
+  const h=xv("hobby"), many=/,| und /.test(h);
+  return `Hallo! Ich heiße ${xv("name")}. Ich bin ${xv("age")} Jahre alt. Ich komme aus ${xv("land")} und wohne in ${xv("ort")}. Ich spreche ${xv("spr")}. Ich bin ${xv("beruf")} von Beruf. ${many?"Meine Hobbys sind":"Mein Hobby ist"} ${h}.`;
+}
+function updXIntro(){ if($("xIntro")) $("xIntro").textContent = xIntroText(); }
+function renderXCard(n){
+  const D = n===2 ? XS2 : XS3, c = n===2 ? XS2c : XS3c, sh = n===2 ? XS2show : XS3show, el=$("xcard"+n);
+  if(!c){ el.innerHTML = `<h2>Practise with cards</h2><p class="hint">${D.length} cards. Take a card, say your ${n===2?"question":"request"} out loud, then compare with the example.</p><div class="row"><button class="btn" data-xcard="${n}">Take a card</button></div>`; return; }
+  const [a,b,q,ans,qen,aen]=c;
+  el.innerHTML = `<div class="xcardbox">${n===2?`<p class="hint" style="margin:0">Thema: ${esc(a)}</p><p class="xcw">${esc(b)}</p>`:`<p class="hint" style="margin:0">Picture card</p><p class="xcw">${esc(a)}</p><p class="tip" style="margin:0">(${esc(b)})</p>`}</div>
+    <p>${n===2?"Make a question with this word. Say it out loud.":"Make a request with this card. Say it out loud."}</p>
+    ${sh?`<div class="feedback ok"><p class="verdict">Example</p><p>${sayBtn(q, esc(q))} <span class="tip">${esc(qen)}</span></p><p>${sayBtn(ans, esc(ans))} <span class="tip">${esc(aen)}</span></p></div>`:""}
+    <div class="row">${sh?"":`<button class="btn" data-xshow="${n}">Show an example</button>`}<button class="btn ${sh?"":"ghost"}" data-xcard="${n}">Next card</button></div>`;
+  if(sh) say(`${q} ${ans}`);
+}
+function nextXCard(n){
+  const D = n===2 ? XS2 : XS3, cur = n===2 ? XS2c : XS3c;
+  let c; do { c = D[Math.floor(Math.random()*D.length)]; } while(D.length>1 && c===cur);
+  if(n===2){ XS2c=c; XS2show=false; } else { XS3c=c; XS3show=false; }
+  renderXCard(n);
+}
+["xinfo","xhoren","xlesen","xschreiben","xsprechen"].forEach(id=>$(id).addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.hasAttribute("data-xmock")) startMock();
+  else if(b.dataset.xs) startExamQuiz(b.dataset.xs.split(","), null, id);
+  else if(b.dataset.xf){ XFi=+b.dataset.xf; renderXForm(); }
+  else if(b.dataset.xw){ XWi=+b.dataset.xw; renderXMail(); }
+  else if(b.dataset.xcheck==="form") checkXForm();
+  else if(b.dataset.xcheck==="mail") checkXMail();
+  else if(b.hasAttribute("data-xmodel")) showXModel();
+  else if(b.dataset.xcard) nextXCard(+b.dataset.xcard);
+  else if(b.dataset.xshow){ if(b.dataset.xshow==="2") XS2show=true; else XS3show=true; renderXCard(+b.dataset.xshow); }
+  else if(b.dataset.xsay==="intro") say(xIntroText(), b);
+  else if(b.dataset.xsay==="spell") say(xv("name").toUpperCase().split("").filter(ch=>/\S/.test(ch)).join(", "), b);
+  else if(b.dataset.xsay==="tel") say(xv("tel").replace(/\D/g,"").split("").join(", "), b);
+}));
+$("xschreiben").addEventListener("input",e=>{ if(e.target.id==="xmailText"){ const n=(e.target.value.match(/[A-Za-zÄÖÜäöüß]+/g)||[]).length; $("xwc").textContent=`${n} word${n===1?"":"s"}`; } });
+$("xsprechen").addEventListener("input",e=>{ if(e.target.dataset.xs1) updXIntro(); });
+
 /* ===================== navigation ===================== */
 const MODULES=[
   {id:"nouns", name:"Nouns & words", desc:`${WORDS.length} words · der, die, das`, tabs:[["setup","Quiz"],["rules","Rules"],["nteach","Teacher"],["list","Word list"]], home:"setup"},
   {id:"verbs", name:"Verbs", desc:`${VERBS.length} verbs · forms & Perfekt`, tabs:[["vlearn","Learn"],["vteach","Teacher"],["vsetup","Quiz"],["vlist","Verb list"]], home:"vlearn"},
-  {id:"pron", name:"Pronouns", desc:"ich, mich, mir, mein …", tabs:[["plearn","Learn"],["pteach","Teacher"],["psetup","Quiz"]], home:"plearn"}
+  {id:"pron", name:"Pronouns", desc:"ich, mich, mir, mein …", tabs:[["plearn","Learn"],["pteach","Teacher"],["psetup","Quiz"]], home:"plearn"},
+  {id:"adj", name:"Adjectives", desc:`${ADJ.length} words · gut, besser …`, tabs:[["alearn","Learn"],["ateach","Teacher"],["asetup","Quiz"],["alist","Word list"]], home:"alearn"},
+  {id:"exam", name:"A1 exam", desc:"format, practice, mock test", tabs:[["xinfo","Overview"],["xhoren","Hören"],["xlesen","Lesen"],["xschreiben","Schreiben"],["xsprechen","Sprechen"]], home:"xinfo"}
 ];
-const VIEWS=["setup","rules","list","nteach","vlearn","vteach","plearn","pteach","psetup","vsetup","vlist","quiz","results"];
-const VIEW_MOD={setup:"nouns",rules:"nouns",list:"nouns",nteach:"nouns",plearn:"pron",pteach:"pron",psetup:"pron",vlearn:"verbs",vteach:"verbs",vsetup:"verbs",vlist:"verbs"};
-let curMod="nouns"; const lastView={nouns:"setup",verbs:"vlearn",pron:"plearn"};
+const VIEWS=["setup","rules","list","nteach","vlearn","vteach","plearn","pteach","psetup","alearn","ateach","asetup","alist","xinfo","xhoren","xlesen","xschreiben","xsprechen","vsetup","vlist","quiz","results"];
+const VIEW_MOD={setup:"nouns",rules:"nouns",list:"nouns",nteach:"nouns",plearn:"pron",pteach:"pron",psetup:"pron",vlearn:"verbs",vteach:"verbs",vsetup:"verbs",vlist:"verbs",alearn:"adj",ateach:"adj",asetup:"adj",alist:"adj",xinfo:"exam",xhoren:"exam",xlesen:"exam",xschreiben:"exam",xsprechen:"exam"};
+let curMod="nouns"; const lastView={nouns:"setup",verbs:"vlearn",pron:"plearn",adj:"alearn",exam:"xinfo"};
 function show(id){
   curMod = (id==="quiz"||id==="results") ? quizMod : VIEW_MOD[id];
   lastView[curMod]=id;
   if(id==="rules") renderRules(); if(id==="list") renderList(); if(id==="vlearn") renderVLearn(); if(id==="vlist") renderVList();
-  if(id==="vteach"||id==="nteach"||id==="pteach") openTeach(id); else stopLecture();
+  if(id==="vteach"||id==="nteach"||id==="pteach"||id==="ateach") openTeach(id); else stopLecture();
   if(id==="plearn") renderPLearn(); if(id==="psetup") renderPHint();
+  if(id==="alearn") renderALearn(); if(id==="asetup") renderAHint(); if(id==="alist") renderAList();
+  if(id==="xinfo") renderXInfo(); if(id==="xhoren") renderXHoren(); if(id==="xlesen") renderXLesen();
+  if(id==="xschreiben" && !$("xschreiben").innerHTML) renderXSchreiben(); if(id==="xsprechen" && !$("xsprechen").innerHTML) renderXSprechen();
   if(id==="vsetup") renderVHint(); if(id==="setup") renderCats();
   VIEWS.forEach(v=>$(v).hidden = v!==id);
-  $("mods").innerHTML = MODULES.map(m=>`<button class="mod" data-mod="${m.id}" aria-pressed="${m.id===curMod}"><strong>${m.name}</strong><span>${m.desc}</span></button>`).join("")+`<div class="mod soon" aria-hidden="true"><strong>More topics</strong><span>coming soon</span></div>`;
+  $("mods").innerHTML = MODULES.map(m=>`<button class="mod" data-mod="${m.id}" aria-pressed="${m.id===curMod}"><strong>${m.name}</strong><span>${m.desc}</span></button>`).join("");
   const m=MODULES.find(x=>x.id===curMod);
-  $("subnav").innerHTML = m.tabs.map(([v,l])=>`<button data-view="${v}" aria-pressed="${v===id || ((id==="quiz"||id==="results") && /setup/.test(v))}">${l}</button>`).join("");
+  $("subnav").innerHTML = m.tabs.map(([v,l])=>`<button data-view="${v}" aria-pressed="${v===id || ((id==="quiz"||id==="results") && isQuizTab(v))}">${l}</button>`).join("");
   try { if(location.hash!=="#"+curMod) location.hash = curMod; } catch(err) {}
   window.scrollTo(0,0);
 }
+const isQuizTab = v => quizMod==="exam" ? v===quizTab : /setup/.test(v);
 const inQuiz = m => (lastView[m]==="quiz"||lastView[m]==="results") && quizMod===m;
 $("mods").addEventListener("click",e=>{
   const b=e.target.closest(".mod[data-mod]"); if(!b) return;
@@ -2584,8 +3594,9 @@ $("mods").addEventListener("click",e=>{
 $("subnav").addEventListener("click",e=>{
   const b=e.target.closest("[data-view]"); if(!b) return;
   const v=b.dataset.view;
-  show(/setup/.test(v) && inQuiz(curMod) && lastView[curMod]!==v ? lastView[curMod] : v);
+  show(isQuizTab(v) && inQuiz(curMod) && lastView[curMod]!==v ? lastView[curMod] : v);
 });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b && VIEWS.includes(b.dataset.go)) show(b.dataset.go); });
 window.addEventListener("hashchange",()=>{ const m=location.hash.slice(1); if(MODULES.some(x=>x.id===m) && m!==curMod) show(MODULES.find(x=>x.id===m).home); });
 syncChips();
 show((MODULES.find(m=>"#"+m.id===location.hash)||MODULES[0]).home);
