@@ -32,4 +32,5 @@ To run it, open the HTML file in a browser. The only external resource is Google
 - When adding words, keep the field count consistent, and don't let a `|` or backtick slip into a field: the parsers split on `|` and the data lives in template literals. Notes and the Bangla column can be blank but the separators must be there.
 - Article rules match on the word text (regex in `test`), so a new noun can be picked up by a rule automatically. Check that it doesn't land in the wrong rule.
 - UI text is English, apart from German examples and Bangla meanings. Keep the plain, learner-friendly tone of the existing copy.
+- A lesson's Practise button (Learn tab, Teacher, Rules) must quiz **only that lesson's content**; the Quiz tab is for wider practice. Pronoun lessons narrow their mode with `pr.f` (a filter on `PBANK` items, passed to `pPool` / `startPronQuiz`); adjective lessons give `pr.pool()` (items for `aMake`); a verb-by-verb Teacher lesson runs `startOneVerbQuiz(v)`. When adding a lesson, give it its own question set of at least about 6 questions.
 - Layout must keep working on phones (safe-area insets, `clamp()` font sizes, 760px max width).

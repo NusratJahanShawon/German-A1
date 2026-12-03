@@ -1820,6 +1820,12 @@ function startVerbQuiz(type, filter, count, persons){
   runQuiz(take(shuffle(pool), count).map(v=>vQ(v,type,persons)), "verbs");
 }
 $("vStartBtn").onclick=()=>startVerbQuiz(S.vmode, VSETS[S.vset], S.count);
+// one verb: meaning, three present-tense forms, an example, and its Perfekt
+function startOneVerbQuiz(v){
+  quizFrom = null;
+  const ps=shuffle([0,1,2,3,4,5]).slice(0,3);
+  runQuiz(["meaning",...ps.map(p=>[p]),"example"].concat(v.pp?["aux","pp"]:[]).map(t=>Array.isArray(t)?vQ(v,"present",t):vQ(v,t)), "verbs");
+}
 
 /* ---------- verb lessons ---------- */
 const ex2 = (de,en) => `<button class="ex" data-t="${esc(de)}">${canSpeak?ICON+" ":""}${esc(de)}<span class="en">${esc(en)}</span></button>`;
@@ -2155,7 +2161,7 @@ function verbCourse(){
   return {id:"verbs", unit:"Verb", groups:G, items:VERBS.map(v=>{
     const g=Math.min(3,Math.floor((v.n-1)/25));
     return {grp:g, tag:v.inf, title:v.en, a:"verb", steps:verbSteps(v), notes:()=>`<p>${vTags(v)}</p>${verbInfo(v)}`,
-      pr:{label:`Practise ${G[g].toLowerCase()}`, run:()=>startVerbQuiz("mixed", VSETS[String(g+1)], "20")}};
+      pr:{label:`Practise ${v.inf}`, run:()=>startOneVerbQuiz(v)}};
   })};
 }
 function nounCourse(){
@@ -2416,10 +2422,27 @@ refl|Er interessiert _ für Musik.|sich|ihn,ihm,er|He’s interested in music.|F
 little|Ich habe heute _ gegessen. Ich habe Hunger!|nichts|etwas,alles,niemand|I haven’t eaten anything today. I’m hungry!|nichts means nothing.
 little|Möchtest du _ trinken?|etwas|nichts,niemand,jemand|Would you like something to drink?|etwas means something.
 little|Ist _ zu Hause? – Nein, niemand.|jemand|niemand,etwas,nichts|Is anyone at home? – No, nobody.|jemand means someone or anyone. niemand means nobody.
-little|Ist das _? – Ja, danke.|alles|nichts,jemand,niemand|Is that everything? – Yes, thanks.|alles means everything. You’ll hear “Ist das alles?” in shops.`;
+little|Ist das _? – Ja, danke.|alles|nichts,jemand,niemand|Is that everything? – Yes, thanks.|alles means everything. You’ll hear “Ist das alles?” in shops.
+nom|Frau Weber, haben _ morgen Zeit?|Sie|du,ihr,sie|Ms Weber, do you have time tomorrow?|Frau Weber is someone you address politely, so use Sie (with a capital S) and the verb ends in -en.
+nom|Mama, kannst _ mir helfen?|du|Sie,ihr,er|Mum, can you help me?|Family members are du. kannst ends in -st, which goes with du.
+nom|Kinder, habt _ Hunger?|ihr|du,Sie,wir|Children, are you hungry?|Talking to several children or friends: ihr. habt is the ihr form of haben.
+nom|Entschuldigung, können _ mir sagen, wo der Bahnhof ist?|Sie|du,ihr,er|Excuse me, can you tell me where the station is?|Asking a stranger in the street: always the polite Sie.
+poss|Lisa wohnt mit _ Bruder in Berlin.|ihrem|seinem,ihren,ihr|Lisa lives with her brother in Berlin.|Lisa is a woman, so her = ihr-. mit takes the Dativ, so ihrem Bruder.
+poss|Herr Klein fährt mit _ Auto zur Arbeit.|seinem|ihrem,seinen,sein|Mr Klein drives his car to work.|Herr Klein is a man, so his = sein-. mit takes the Dativ: seinem Auto.
+poss|Maria sucht _ Handy.|ihr|sein,ihre,ihren|Maria is looking for her phone.|Maria is a woman: ihr. das Handy is a das word, so no ending in the Akkusativ.
+es|_ gibt hier viele Restaurants.|Es|Er,Sie,Man|There are lots of restaurants here.|es gibt = there is / there are. It is always es.
+es|Wie geht _ Ihnen? – Gut, danke.|es|er,sie,Sie|How are you? – Fine, thanks.|Wie geht es …? always uses es.
+man|Wo kann _ hier Brot kaufen?|man|wir,es,sie|Where can you buy bread here?|man = people in general, “you”. It takes the er form: man kann.
+man|In der Bibliothek darf _ nicht laut sprechen.|man|es,er,wir|You mustn’t talk loudly in the library.|Rules on signs and in buildings often use man: man darf nicht …
+man|Wie schreibt _ das?|man|es,er,Sie|How do you spell that?|A useful question: Wie schreibt man das? man takes the er form, schreibt.
+man|Im Kino isst _ oft Popcorn.|man|es,ihr,wir|People often eat popcorn at the cinema.|man = people in general. isst is the er form.
+refl|Wie fühlst du _ heute?|dich|mich,sich,dir|How are you feeling today?|sich fühlen: the pronoun matches the subject. du → dich.
+refl|Wir treffen _ um acht Uhr.|uns|sich,euch,mich|We’re meeting at eight o’clock.|sich treffen: wir → uns.
+little|_ ist da. Das Büro ist leer.|Niemand|Jemand,Alles,Etwas|Nobody is there. The office is empty.|niemand = nobody. The office is empty, so nobody is there.
+little|Hast du _ verstanden? – Ja, alles.|alles|nichts,niemand,jemand|Did you understand everything? – Yes, everything.|alles = everything. The answer “Ja, alles” repeats it.`;
 const PBANK = PRAW.split("\n").map((l,i)=>{ const [t,s,a,w,en,why]=l.split("|"); return {id:i,t,s,a,w:w.split(","),en,why}; });
 const PTOPIC = {nom:"personal pronoun",thing:"pronoun for a thing",akk:"Akkusativ",dat:"Dativ",poss:"my, your, his …",es:"es",man:"man",wer:"question word",refl:"sich",little:"little words"};
-const PMODES = {nom:["nom","thing"], akk:["akk"], dat:["dat"], poss:["poss"], more:["es","man","wer","refl","little"], exam:Object.keys(PTOPIC)};
+const PMODES = {things:["thing"], nom:["nom","thing"], akk:["akk"], dat:["dat"], poss:["poss"], more:["es","man","wer","refl","little"], exam:Object.keys(PTOPIC)};
 
 /* ---------- pronoun questions ---------- */
 function pFill(t){ const s=$("slot"); if(!s) return; s.textContent=t; s.style.color="var(--pron)"; s.style.borderColor="var(--pron)"; }
@@ -2450,10 +2473,10 @@ function pFormQ(r, c){
     redo:()=>pFormQ(r,c)};
 }
 const pFormPool = () => PT.flatMap((_,r)=>["akk","dat","poss"].map(c=>[r,c]));
-function pPool(mode){ return mode==="forms" ? pFormPool() : PBANK.filter(it=>PMODES[mode].includes(it.t)); }
-function startPronQuiz(mode, count){
+function pPool(mode, f){ return mode==="forms" ? pFormPool() : PBANK.filter(it=>PMODES[mode].includes(it.t) && (!f || f(it))); }
+function startPronQuiz(mode, count, f){
   quizFrom = null;
-  const pool=shuffle(pPool(mode));
+  const pool=shuffle(pPool(mode, f));
   runQuiz(take(pool, count).map(x=>mode==="forms" ? pFormQ(x[0],x[1]) : pQ(x)), "pron");
 }
 function renderPHint(){ const n=pPool(S.pmode).length; $("pHint").textContent=`${n} ${S.pmode==="forms"?"forms":"exam-style sentences"} in this set.`; }
@@ -2472,15 +2495,15 @@ const PLESSONS = [
  {grp:0, tag:"ich du er sie es", title:"Personal pronouns",
   html:`<p>These replace a name or a noun. They are the subject of the sentence: the person or thing doing the action.</p>`+ptbl([["German",0],["English",1],["বাংলা",r=>`<span class="bn">${esc(r[2])}</span>`]])+`<p class="warn"><b>sie</b> can mean <b>she</b> or <b>they</b>, and <b>Sie</b> with a capital S is the polite <b>you</b>. The verb tells you which: sie wohn<b>t</b> = she lives, sie wohn<b>en</b> = they live.</p>`,
   ex:[["Ich heiße Anna.","My name is Anna."],["Er kommt aus Spanien.","He comes from Spain."],["Wir lernen Deutsch.","We’re learning German."],["Woher kommen Sie?","Where are you from? (polite)"]],
-  pr:{label:"Practise personal pronouns", mode:"nom"}},
+  pr:{label:"Practise personal pronouns", mode:"nom", f:it=>it.t==="nom"}},
  {grp:0, tag:"der → er", title:"er, sie, es for things",
   html:`<p>In German, things are also he, she or it, depending on their article. A table is <b>er</b> because it’s <b>der</b> Tisch. All plurals are <b>sie</b>.</p>`+tbl([["article","subject","object (Akk)","Dativ","example"],["der","er","ihn","ihm","Der Tisch ist neu. <b>Er</b> ist schön."],["die","sie","sie","ihr","Die Lampe ist alt. <b>Sie</b> ist kaputt."],["das","es","es","ihm","Das Auto ist neu. <b>Es</b> ist rot."],["plural","sie","sie","ihnen","Die Schuhe sind toll. <b>Sie</b> sind neu."]]),
   ex:[["Der Kaffee ist kalt. Ich trinke ihn nicht.","The coffee is cold. I’m not drinking it."],["Wie findest du die Jacke? Ich finde sie toll.","What do you think of the jacket? I think it’s great."]],
-  pr:{label:"Practise pronouns for things", mode:"nom"}},
+  pr:{label:"Practise pronouns for things", mode:"things"}},
  {grp:0, tag:"du · ihr · Sie", title:"du, ihr or Sie?",
   html:`<ul><li><b>du</b>: one friend, family member or child.</li><li><b>ihr</b>: several of them.</li><li><b>Sie</b>: polite, for one or more people you don’t know well. Always with a capital S, and the same goes for <b>Ihnen</b> and <b>Ihr</b>.</li></ul><p>Choose one and stick to it. In an email you start with Liebe/Lieber for du, or Sehr geehrte/Sehr geehrter for Sie.</p>`,
   ex:[["Wie heißt du?","What’s your name? (informal)"],["Wie heißen Sie?","What’s your name? (polite)"],["Kommt ihr heute?","Are you coming today? (to several friends)"]],
-  pr:{label:"Practise personal pronouns", mode:"nom"}},
+  pr:{label:"Practise du, ihr and Sie", mode:"nom", f:it=>["du","ihr","Sie"].includes(it.a) && /\byou/i.test(it.en)}},
 
  {grp:1, tag:"Nom · Akk · Dat", title:"What is a case?",
   html:`<p>A pronoun changes its form depending on its job in the sentence. German calls these jobs <b>cases</b>. At A1 you need three:</p>`+tbl([["case","job","question","example"],["Nominativ","the subject: who does it","wer?","<b>Ich</b> sehe Tom."],["Akkusativ","the person or thing directly affected","wen?","Tom sieht <b>mich</b>."],["Dativ","the person who receives, or to whom","wem?","Tom gibt <b>mir</b> das Buch."]])+`<p>Some verbs and prepositions always take the same case, so you can learn them in groups.</p>`,
@@ -2504,32 +2527,32 @@ const PLESSONS = [
  {grp:2, tag:"mein · meine · meinen", title:"Endings on mein, dein …",
   html:`<p>They take the same endings as <b>ein</b> and <b>kein</b>:</p>`+tbl([["","der","die","das","plural"],["Nominativ","mein","meine","mein","meine"],["Akkusativ","mein<b>en</b>","meine","mein","meine"],["Dativ (good to know)","meinem","meiner","meinem","meinen"]])+`<p>The Akkusativ only changes for <b>der</b> words: Ich suche mein<b>en</b> Schlüssel. <b>euer</b> drops its middle e when it gets an ending: eure Kinder.</p>`,
   ex:[["Ich suche meinen Schlüssel.","I’m looking for my key."],["Das ist meine Schwester.","That’s my sister."],["Ich wohne mit meiner Familie in Dhaka.","I live in Dhaka with my family."]],
-  pr:{label:"Practise the endings", mode:"poss"}},
+  pr:{label:"Practise the endings", mode:"poss", f:it=>/(e|en|er|em)$/.test(it.a)}},
  {grp:2, tag:"his · her", title:"sein or ihr?",
   html:`<p>Two questions decide the word:</p><ol><li><b>Whose is it?</b> A man or a der/das word → <b>sein</b>. A woman, a die word or a plural → <b>ihr</b>.</li><li><b>What is it?</b> The ending follows the thing owned: Tom und sein<b>e</b> Schwester, Anna und ihr Bruder.</li></ol>`,
   ex:[["Anna und ihr Mann haben zwei Kinder.","Anna and her husband have two children."],["Tom und seine Schwester wohnen in Köln.","Tom and his sister live in Cologne."],["Peter liebt seinen Hund.","Peter loves his dog."]],
-  pr:{label:"Practise my, your, his …", mode:"poss"}},
+  pr:{label:"Practise sein or ihr", mode:"poss", f:it=>/^(sein|ihr)/.test(it.a)}},
 
  {grp:3, tag:"es regnet · es gibt", title:"es: the “it” that means nothing",
   html:`<p>Some phrases always use <b>es</b>, even though it doesn’t refer to anything:</p><ul><li>Weather: Es regnet. Es schneit. Es ist kalt.</li><li>Time: Wie spät ist es? Es ist drei Uhr.</li><li>There is / there are: <b>es gibt</b> + Akkusativ: Es gibt einen Park.</li><li>Fixed phrases: Wie geht es dir? Es tut mir leid.</li></ul>`,
   ex:[["Es regnet heute.","It’s raining today."],["Es gibt hier keinen Supermarkt.","There’s no supermarket here."],["Wie spät ist es?","What time is it?"]],
-  pr:{label:"Practise es, man, wer …", mode:"more"}},
+  pr:{label:"Practise es", mode:"more", f:it=>it.t==="es"}},
  {grp:3, tag:"man", title:"man: people in general",
   html:`<p><b>man</b> means “you”, “one” or “people” in general. It takes the <b>er</b> form of the verb. You’ll see it on signs and in rules. Don’t confuse it with <b>der Mann</b> (the man).</p>`,
   ex:[["Hier darf man nicht rauchen.","You’re not allowed to smoke here."],["Wie sagt man das auf Deutsch?","How do you say that in German?"],["Man kann hier gut essen.","You can eat well here."]],
-  pr:{label:"Practise es, man, wer …", mode:"more"}},
+  pr:{label:"Practise man", mode:"more", f:it=>it.t==="man"}},
  {grp:3, tag:"wer · wen · wem", title:"Question words for people",
   html:tbl([["word","case","example"],["wer","Nominativ (who does it)","Wer ist das?"],["wen","Akkusativ","Wen besuchst du?"],["wem","Dativ","Wem hilfst du?"],["was","things","Was machst du?"],["welcher / welche / welches","like der / die / das","Welche Farbe magst du?"]]),
   ex:[["Wer ist das?","Who’s that?"],["Wen rufst du an?","Who are you calling?"],["Wem gehört das?","Who does this belong to?"]],
-  pr:{label:"Practise es, man, wer …", mode:"more"}},
+  pr:{label:"Practise wer, wen, wem", mode:"more", f:it=>it.t==="wer"}},
  {grp:3, tag:"mich · dich · sich", title:"sich: a few reflexive phrases",
   html:`<p>Some verbs come with a pronoun that points back to the subject. At A1 you only need a few set phrases.</p>`+tbl([["subject","pronoun"],["ich","mich"],["du","dich"],["er / sie / es","sich"],["wir","uns"],["ihr","euch"],["sie / Sie","sich"]]),
   ex:[["Darf ich mich vorstellen?","May I introduce myself?"],["Ich freue mich auf das Wochenende.","I’m looking forward to the weekend."],["Wie fühlst du dich?","How do you feel?"]],
-  pr:{label:"Practise es, man, wer …", mode:"more"}},
+  pr:{label:"Practise sich", mode:"more", f:it=>it.t==="refl"}},
  {grp:3, tag:"etwas · nichts · alles", title:"Little words: something, nothing, everything",
   html:tbl([["German","English"],["etwas","something"],["nichts","nothing"],["alles","everything"],["jemand","someone"],["niemand","nobody"]]),
   ex:[["Möchtest du etwas trinken?","Would you like something to drink?"],["Ich verstehe nichts.","I don’t understand anything."],["Ist das alles?","Is that everything?"]],
-  pr:{label:"Practise es, man, wer …", mode:"more"}},
+  pr:{label:"Practise etwas, nichts, alles", mode:"more", f:it=>it.t==="little"}},
 
  {grp:4, tag:"Goethe · telc A1", title:"Where pronouns come up in the exam",
   html:`<ul><li><b>Lesen and Hören:</b> short texts use er, sie, ihn and ihm instead of repeating names. Ask yourself who each pronoun means.</li><li><b>Schreiben, part 1 (form):</b> the form asks for <b>Ihr</b> Name, <b>Ihre</b> Adresse, <b>Ihr</b> Geburtsdatum. That polite Ihr means “your”.</li><li><b>Schreiben, part 2 (email):</b> to a friend use du, dich, dir, dein. To an office or a teacher use Sie, Ihnen, Ihr, with capitals. Don’t mix them.</li><li><b>Sprechen:</b> introduce yourself (Ich heiße … Mein Name ist …), ask and answer with word cards (Was ist dein Hobby?), and make requests (Können Sie mir helfen? Gib mir bitte das Buch.).</li></ul>`+tbl([["email to a friend","formal email"],["Liebe Anna, / Lieber Ben,","Sehr geehrte Frau Klein, / Sehr geehrter Herr Braun,"],["Wie geht es dir?","Vielen Dank für Ihre E-Mail."],["Ich lade dich ein.","Können Sie mir bitte helfen?"],["Viele Grüße, dein Ali","Mit freundlichen Grüßen"]]),
@@ -2555,7 +2578,7 @@ function renderPLearn(){
   let g=-1;
   PLESSONS.forEach((l,i)=>{
     if(l.grp!==g){ g=l.grp; h+=`<h2 class="rgroup" id="pg-${g}" tabindex="-1">${g+1}. ${esc(PGROUPS[g][0])}</h2><p class="rgroup-sub">${esc(PGROUPS[g][1])}</p>`; }
-    const n = l.pr ? pPool(l.pr.mode).length : 0;
+    const n = l.pr ? pPool(l.pr.mode, l.pr.f).length : 0;
     h+=`<article class="rule r-pron"><div class="rhead"><span class="badge">${esc(l.tag)}</span></div><h3>${esc(l.title)}</h3><div class="lesson">${l.html}</div>
       ${l.ex.length?`<div class="exs col">${l.ex.map(([d,e])=>ex2(d,e)).join("")}</div>`:""}
       ${l.pr&&n?`<button class="btn ghost small" data-pp="${i}">${esc(l.pr.label)} (${n>20?"20 of "+n:n})</button>`:""}</article>`;
@@ -2567,7 +2590,7 @@ $("plearn").addEventListener("click",e=>{
   const j=e.target.closest("[data-jump]");
   if(j){ const t=$("pg-"+j.dataset.jump); if(t){ t.scrollIntoView({behavior:"smooth",block:"start"}); t.focus({preventScroll:true}); } return; }
   const b=e.target.closest("[data-pp]"); if(!b) return;
-  startPronQuiz(PLESSONS[+b.dataset.pp].pr.mode, "20");
+  { const pr=PLESSONS[+b.dataset.pp].pr; startPronQuiz(pr.mode, "20", pr.f); }
   quizFrom = {cid:"pron", i:+b.dataset.pp};
 });
 
@@ -2637,7 +2660,7 @@ const PLECT = [
 function pronCourse(){
   return {id:"pron", unit:"Lesson", groups:PGROUPS.map((g,i)=>`Chapter ${i+1}: ${g[0]}`), items:PLESSONS.map((l,i)=>({grp:l.grp, tag:l.tag, title:l.title, a:"pron", steps:PLECT[i],
     notes:()=>`<div class="lesson">${l.html}</div>${l.ex.length?`<div class="exs col">${l.ex.map(([d,e])=>ex2(d,e)).join("")}</div>`:""}`,
-    pr: l.pr ? {label:l.pr.label, run:()=>startPronQuiz(l.pr.mode, "20")} : null}))};
+    pr: l.pr ? {label:l.pr.label, run:()=>startPronQuiz(l.pr.mode, "20", l.pr.f)} : null}))};
 }
 
 /* ===================== adjectives module ===================== */
@@ -2871,14 +2894,14 @@ col|Die Sonne scheint und der Himmel ist _.|blau|grau,schwarz,braun|The sun is s
 col|Welche _ hat dein Auto? – Rot.|Farbe|Größe,Zeit,Nummer|What colour is your car? – Red.|Ask about colour with “Welche Farbe hat …?”. Answer with the colour alone, no ending.
 comp|Berlin ist _ als Bonn.|größer|groß,am größten,großer|Berlin is bigger than Bonn.|To compare two things: adjective + er + als. Short words often get an umlaut: groß → größer.
 comp|Mein Bruder ist zwei Jahre _ als ich.|älter|alter,alt,am ältesten|My brother is two years older than me.|alt → älter (with umlaut) → am ältesten.
-comp|Ich trinke _ Tee als Kaffee.|lieber|gerner,mehr gern,am liebsten|I prefer tea to coffee.|gern is irregular: gern → lieber → am liebsten. Never “gerner”.
-comp|Pizza ist gut, aber Döner ist _.|besser|guter,mehr gut,bester|Pizza is good, but döner is better.|gut is irregular: gut → besser → am besten.
-comp|Tom hat viel Geld, aber Anna hat noch _.|mehr|vieler,viel,meisten|Tom has a lot of money, but Anna has even more.|viel is irregular: viel → mehr → am meisten.
+irr|Ich trinke _ Tee als Kaffee.|lieber|gerner,mehr gern,am liebsten|I prefer tea to coffee.|gern is irregular: gern → lieber → am liebsten. Never “gerner”.
+irr|Pizza ist gut, aber Döner ist _.|besser|guter,mehr gut,bester|Pizza is good, but döner is better.|gut is irregular: gut → besser → am besten.
+irr|Tom hat viel Geld, aber Anna hat noch _.|mehr|vieler,viel,meisten|Tom has a lot of money, but Anna has even more.|viel is irregular: viel → mehr → am meisten.
 comp|Im Sommer ist es _ als im Winter.|wärmer|warmer,mehr warm,am wärmsten|In summer it’s warmer than in winter.|warm → wärmer → am wärmsten (with umlaut).
 comp|Der ICE ist _ als der Bus.|schneller|schnell,mehr schnell,am schnellsten|The ICE is faster than the bus.|schnell → schneller. Two things compared: -er + als.
 comp|Das Kleid ist _ als die Bluse.|teurer|teuerer,teuer,am teuersten|The dress is more expensive than the blouse.|teuer drops an e: teurer (not teuerer). The same with dunkel → dunkler.
-comp|Wer ist am _ in deiner Familie?|größten|größer,groß,größte|Who is the tallest in your family?|The highest degree: am + adjective + sten. groß → am größten.
-comp|Am _ esse ich Pizza.|liebsten|lieber,gernsten,meisten|Most of all I like eating pizza.|gern → lieber → am liebsten. “Am liebsten …” = what I like most.
+sup|Wer ist am _ in deiner Familie?|größten|größer,groß,größte|Who is the tallest in your family?|The highest degree: am + adjective + sten. groß → am größten.
+irr|Am _ esse ich Pizza.|liebsten|lieber,gernsten,meisten|Most of all I like eating pizza.|gern → lieber → am liebsten. “Am liebsten …” = what I like most.
 comp|Anna ist so groß _ ihre Mutter.|wie|als,so,dann|Anna is as tall as her mother.|Equal: so … wie (as … as). Different: -er + als.
 comp|Mein Auto ist kleiner _ dein Auto.|als|wie,dann,so|My car is smaller than your car.|After a comparative (kleiner, größer …) use als (than).
 wie|Wie _ du das Buch? – Ich finde es toll.|findest|gefällt,bist,hast|What do you think of the book? – I think it’s great.|Wie findest du …? – Ich finde … + adjective. A typical speaking question.
@@ -2907,8 +2930,8 @@ exam|Mit _ Grüßen|freundlichen|freundliche,freundlicher,freundlich|Kind regard
 exam|Mein Deutsch ist noch nicht so _.|gut|guter,gute,besser|My German isn’t that good yet.|A useful sentence for the speaking test. After sein: no ending.
 exam|Der Arzt sagt: Sie sind _. Bleiben Sie drei Tage im Bett.|krank|gesund,fertig,pünktlich|The doctor says: you are ill. Stay in bed for three days.|krank = ill. A typical phone message in Hören, Teil 3, or an email in Schreiben.`;
 const ABANK = ARAWQ.split("\n").map((l,i)=>{ const [t,s,a,w,en,why]=l.split("|"); return {id:i,t,s,a,w:w.split(","),en,why}; });
-const ATOPIC = {pred:"after sein: no ending",mean:"meaning in context",deg:"sehr, zu, nicht",opp:"opposites",col:"colours",comp:"comparing",wie:"Wie ist …? Wie findest du …?",end:"endings (good to know)",exam:"exam situations"};
-const AMODES = {exam:Object.keys(ATOPIC), basics:["pred","deg","wie","mean"], comp:["comp"], end:["end"], col:["col"]};
+const ATOPIC = {pred:"after sein: no ending",mean:"meaning in context",deg:"sehr, zu, nicht",opp:"opposites",col:"colours",comp:"comparing: -er + als",irr:"gut, besser, am besten",sup:"the most: am …sten",wie:"Wie ist …? Wie findest du …?",end:"endings (good to know)",exam:"exam situations"};
+const AMODES = {exam:Object.keys(ATOPIC), basics:["pred","deg","wie","mean"], comp:["comp","irr","sup"], end:["end"], col:["col"]};
 
 /* ---------- adjective questions ---------- */
 function aFill(t){ const s=$("slot"); if(!s) return; s.textContent=t; s.style.color="var(--adj)"; s.style.borderColor="var(--adj)"; }
@@ -2968,9 +2991,12 @@ function aCompQ(c, sup){
     redo:()=>aCompQ(c, sup)};
 }
 const aSetWords = () => S.aset==="all" ? ADJ : ADJ.filter(a=>a.g===+S.aset);
-function aPool(mode){
-  if(mode==="meaning") return aSetWords().map(a=>["m",a]);
-  if(mode==="opp") return aSetWords().filter(oppOf).map(a=>["o",a]);
+const aGaps = t => ABANK.filter(it=>it.t===t).map(it=>["g",it]);
+const aWordsIn = gs => ADJ.filter(a=>gs.includes(a.g)).map(a=>["m",a]);
+function aPool(mode, allWords){
+  const ws = allWords ? ADJ : aSetWords();
+  if(mode==="meaning") return ws.map(a=>["m",a]);
+  if(mode==="opp") return ws.filter(oppOf).map(a=>["o",a]);
   const gaps = ABANK.filter(it=>AMODES[mode].includes(it.t)).map(it=>["g",it]);
   if(mode==="comp") return gaps.concat(ACOMP.flatMap(c=>[["c",c,false],["c",c,true]]));
   if(mode==="col") return gaps.concat(ADJ.filter(a=>a.g===2).map(a=>["m",a]));
@@ -3017,55 +3043,55 @@ const ALESSONS = [
  {grp:0, tag:"Das ist gut.", title:"What is an adjective?",
   html:`<p>An adjective describes a person or a thing: <b>big, cheap, red, tired</b>. At A1, it mostly comes <b>after sein</b> (ist, sind, bin …). Then it is easy: <b>it never changes</b>. No ending, ever.</p>`+tbl([["German","English"],["Das Hotel <b>ist</b> gut.","The hotel is good."],["Die Wohnung <b>ist</b> gut.","The flat is good."],["Die Zimmer <b>sind</b> gut.","The rooms are good."],["Ich <b>bin</b> müde.","I am tired."]])+`<p>The same is true after <b>werden</b> (become), <b>finden</b> (think), <b>schmecken</b> (taste) and <b>aussehen</b> (look): <i>Es wird kalt. Ich finde den Film gut. Die Suppe schmeckt lecker. Du siehst müde aus.</i></p><p>Many adjectives also work as adverbs, with no change at all: <i>Er fährt <b>schnell</b>.</i> (He drives fast.)</p>`,
   ex:[["Das Wetter ist schön.","The weather is nice."],["Ich finde den Film langweilig.","I think the film is boring."],["Er fährt schnell.","He drives fast."]],
-  pr:{label:"Practise adjectives after sein", mode:"basics"}},
+  pr:{label:"Practise adjectives after sein", pool:()=>aGaps("pred")}},
  {grp:0, tag:"sehr · zu · nicht", title:"sehr, zu, ziemlich, nicht",
   html:tbl([["word","meaning","example"],["sehr","very","Das ist <b>sehr</b> gut."],["zu","too (a problem!)","Das ist <b>zu</b> teuer. Ich kaufe es nicht."],["ziemlich","quite, rather","Es ist <b>ziemlich</b> kalt."],["ein bisschen","a bit","Ich bin <b>ein bisschen</b> müde."],["nicht","not","Das ist <b>nicht</b> schwer."],["nicht so","not that","Mein Deutsch ist <b>nicht so</b> gut."],["gar nicht","not at all","Das ist <b>gar nicht</b> teuer."]])+`<p class="warn">Careful: <b>zu</b> does not mean very. “zu teuer” means it costs too much, so you don’t buy it. And before an adjective you say <b>nicht</b>, never kein: <i>nicht groß</i>, but <i>kein Balkon</i>.</p>`,
   ex:[["Der Koffer ist zu schwer.","The suitcase is too heavy."],["Die Wohnung ist nicht groß, aber sehr schön.","The flat isn’t big, but very nice."],["Mein Deutsch ist noch nicht so gut.","My German isn’t that good yet."]],
-  pr:{label:"Practise sehr, zu, nicht", mode:"basics"}},
+  pr:{label:"Practise sehr, zu, nicht", pool:()=>aGaps("deg")}},
  {grp:1, tag:"groß ↔ klein", title:"Learn adjectives in pairs",
   html:`<p>Most adjectives have an opposite. Learn them as pairs and you learn twice as many words.</p>`+tbl([["","",""],["groß ↔ klein","alt ↔ neu / jung","gut ↔ schlecht"],["teuer ↔ billig","schnell ↔ langsam","laut ↔ leise"],["voll ↔ leer","hell ↔ dunkel","nass ↔ trocken"],["sauber ↔ schmutzig","heiß ↔ kalt","schwer ↔ leicht"],["reich ↔ arm","stark ↔ schwach","dick ↔ schlank"],["glücklich ↔ traurig","krank ↔ gesund","früh ↔ spät"],["offen ↔ geschlossen","frei ↔ besetzt","richtig ↔ falsch"]]).replace(/<tr><th><\/th><th><\/th><th><\/th><\/tr>/,"")+`<p><b>un-</b> makes an opposite: freundlich → <b>un</b>freundlich, möglich → <b>un</b>möglich, klar → <b>un</b>klar, bequem → <b>un</b>bequem.</p><p class="warn"><b>alt</b> has two opposites: an old car is new (<b>neu</b>), an old man is young (<b>jung</b>). <b>schwer</b> means heavy and also difficult.</p>`,
   ex:[["Das Auto ist nicht neu, es ist alt.","The car isn’t new, it’s old."],["Der Verkäufer ist unfreundlich.","The salesman is unfriendly."]],
-  pr:{label:"Practise opposites", mode:"opp"}},
+  pr:{label:"Practise opposites", pool:()=>aGaps("opp").concat(aPool("opp",true))}},
  {grp:1, tag:"rot · blau · grün", title:"Colours",
   html:aWords(["rot","blau","grün","gelb","weiß","schwarz","grau","braun","orange","rosa","lila","bunt"])+`<p>Ask: <b>Welche Farbe hat …?</b> (What colour is …?) Answer: <i>Mein Auto ist rot.</i></p><p><b>hell-</b> and <b>dunkel-</b> make a colour light or dark, written as one word: <b>hellblau</b> (light blue), <b>dunkelgrün</b> (dark green).</p><p>As a noun, a colour has a capital letter and is <b>das</b>: <i>Meine Lieblingsfarbe ist Blau.</i></p>`,
   ex:[["Welche Farbe hat dein Fahrrad? – Es ist schwarz.","What colour is your bike? – It’s black."],["Ich möchte die Jacke in Dunkelblau.","I’d like the jacket in dark blue."],["Meine Lieblingsfarbe ist Grün.","My favourite colour is green."]],
-  pr:{label:"Practise colours", mode:"col"}},
+  pr:{label:"Practise colours", pool:()=>aPool("col")}},
  {grp:1, tag:"Wie ist er?", title:"Describing people",
   html:`<p><b>Looks:</b> groß, klein, schlank, dick, jung, alt, hübsch, blond. <i>Er hat kurze Haare und braune Augen.</i></p><p><b>Character:</b> nett, freundlich, lustig, sympathisch, fleißig, faul, ruhig, interessant.</p>`+aWords(["nett","freundlich","lustig","sympathisch","fleißig","faul","ruhig","schlank","hübsch"])+`<p>Ask: <b>Wie ist dein Lehrer?</b> (What is your teacher like?) – <i>Er ist sehr nett und ein bisschen lustig.</i></p>`,
   ex:[["Wie ist deine Schwester? – Sie ist klein und sehr lustig.","What is your sister like? – She’s small and very funny."],["Meine Nachbarn sind nett.","My neighbours are nice."]],
-  pr:{label:"Practise words for people", mode:"meaning", set:"3"}},
+  pr:{label:"Practise words for people", pool:()=>aWordsIn([3])}},
  {grp:1, tag:"Mir ist kalt.", title:"Feelings and health",
   html:aWords(["glücklich","traurig","froh","müde","krank","gesund","hungrig","durstig","satt","nervös","zufrieden","fertig"])+`<p>With feelings you use <b>sein</b>: <i>Ich bin müde. Bist du krank?</i></p><p class="warn">Cold and hot are different! For your body, say <b>Mir ist kalt</b> / <b>Mir ist warm</b>. “Ich bin kalt” sounds like you are an unfriendly person.</p><p><b>Wie geht es dir?</b> – <i>Sehr gut! / Gut, danke. / Es geht. / Nicht so gut, ich bin krank.</i></p>`,
   ex:[["Mir ist kalt.","I’m cold."],["Ich bin krank. Ich gehe zum Arzt.","I’m ill. I’m going to the doctor."],["Danke, ich bin satt.","Thanks, I’m full."]],
-  pr:{label:"Practise feelings and health", mode:"meaning", set:"4"}},
+  pr:{label:"Practise feelings and health", pool:()=>aWordsIn([4]).concat(ABANK.filter(it=>it.t==="mean"&&ADJ_BY[it.a]&&ADJ_BY[it.a].g===4).map(it=>["g",it]))}},
  {grp:1, tag:"lecker · sonnig", title:"Food, temperature and weather",
   html:`<p><b>Food:</b> lecker, süß, sauer, salzig, scharf, frisch, heiß, kalt. <i>Die Suppe schmeckt lecker.</i></p><p><b>Weather:</b> sonnig, windig, bewölkt, regnerisch, warm, heiß, kühl, kalt.</p>`+aWords(["lecker","süß","salzig","scharf","frisch","sonnig","windig","bewölkt","regnerisch","kühl"])+`<p>Weather sentences start with <b>es</b>: <i>Es ist kalt. Es ist sonnig. Morgen wird es warm.</i> And: <i>Es regnet. Es schneit.</i> (verbs).</p>`,
   ex:[["Wie ist das Wetter? – Es ist sonnig und warm.","What’s the weather like? – It’s sunny and warm."],["Das Essen ist zu scharf.","The food is too spicy."],["Morgen wird es kalt und windig.","Tomorrow it’ll be cold and windy."]],
-  pr:{label:"Practise food and weather words", mode:"meaning", set:"5"}},
+  pr:{label:"Practise food and weather words", pool:()=>aWordsIn([5,6])}},
  {grp:1, tag:"Wie findest du …?", title:"Giving your opinion",
   html:tbl([["question","answer"],["Wie findest du das Buch?","Ich finde es <b>toll</b> / <b>interessant</b> / <b>langweilig</b>."],["Wie ist das Essen?","Es ist <b>super</b>. / Es schmeckt <b>lecker</b>."],["Gefällt dir die Jacke?","Ja, sie gefällt mir. Sie ist <b>schön</b>."],["Wie war der Urlaub?","Er war <b>wunderbar</b>!"]])+`<p>Positive: toll, super, prima, wunderbar, schön, gut, interessant, lecker. Negative: schlecht, langweilig, schrecklich, hässlich.</p>`,
   ex:[["Wie findest du Berlin? – Ich finde Berlin super.","What do you think of Berlin? – I think Berlin is great."],["Das Kleid gefällt mir. Es ist sehr schön.","I like the dress. It’s very nice."]],
-  pr:{label:"Practise Wie ist …? and Wie findest du …?", mode:"basics"}},
+  pr:{label:"Practise Wie ist …? and Wie findest du …?", pool:()=>aGaps("wie")}},
  {grp:2, tag:"größer als", title:"Comparing two things: -er + als",
   html:`<p>Add <b>-er</b> to the adjective, then <b>als</b> (than).</p>`+tbl([["","comparative","example"],["klein","klein<b>er</b>","Mein Zimmer ist kleiner <b>als</b> dein Zimmer."],["schnell","schnell<b>er</b>","Der Zug ist schneller als der Bus."],["billig","billig<b>er</b>","Der Bus ist billiger als der Zug."]])+`<p>Short words with a, o or u often get an <b>umlaut</b>: alt → <b>ä</b>lter, groß → gr<b>ö</b>ßer, jung → j<b>ü</b>nger, warm → w<b>ä</b>rmer, kalt → k<b>ä</b>lter, lang → l<b>ä</b>nger, kurz → k<b>ü</b>rzer.</p><p>teuer → <b>teurer</b> and dunkel → <b>dunkler</b> drop an e.</p><p>To say two things are the same: <b>so … wie</b>. <i>Anna ist so groß wie ihre Mutter.</i></p>`,
   ex:[["Berlin ist größer als Bonn.","Berlin is bigger than Bonn."],["Mein Bruder ist älter als ich.","My brother is older than me."],["Tee ist so teuer wie Kaffee.","Tea is as expensive as coffee."]],
-  pr:{label:"Practise comparing", mode:"comp"}},
+  pr:{label:"Practise -er + als", pool:()=>aGaps("comp").concat(ACOMP.filter(c=>!c.irr).map(c=>["c",c,false]))}},
  {grp:2, tag:"gut · besser", title:"The irregular ones: gut, viel, gern",
   html:tbl([["","comparative","the most"],["gut (good)","<b>besser</b>","am <b>besten</b>"],["viel (a lot)","<b>mehr</b>","am <b>meisten</b>"],["gern (like to)","<b>lieber</b>","am <b>liebsten</b>"],["groß (big)","größer","am <b>größten</b>"],["hoch (high)","<b>höher</b>","am höchsten"],["nah (near)","näher","am <b>nächsten</b>"]])+`<p>These come up all the time. <b>gern → lieber → am liebsten</b> is how you say what you like, prefer and like most: <i>Ich trinke gern Tee, lieber Kaffee, und am liebsten Wasser.</i></p>`,
   ex:[["Ich spiele gern Fußball, aber noch lieber Tennis.","I like playing football, but I prefer tennis."],["Am liebsten esse ich Reis mit Fisch.","Most of all I like eating rice with fish."],["Dein Deutsch ist besser als mein Deutsch.","Your German is better than mine."]],
-  pr:{label:"Practise comparing", mode:"comp"}},
+  pr:{label:"Practise gut, besser, am besten", pool:()=>aGaps("irr").concat(ACOMP.filter(c=>c.irr).flatMap(c=>[["c",c,false],["c",c,true]]))}},
  {grp:2, tag:"am größten", title:"The most: am …sten",
   html:`<p>For the highest degree, say <b>am</b> + adjective + <b>sten</b>.</p>`+tbl([["","the most"],["schnell","am schnell<b>sten</b>"],["klein","am klein<b>sten</b>"],["alt","am ält<b>esten</b>"],["heiß","am heiß<b>esten</b>"],["interessant","am interessant<b>esten</b>"]])+`<p>Words ending in <b>t, d, s, ß, z</b> add an extra e: am ält<b>e</b>sten, am heiß<b>e</b>sten, am kürz<b>e</b>sten.</p>`,
   ex:[["Wer ist am größten in deiner Familie?","Who is the tallest in your family?"],["Im August ist es am heißesten.","It’s hottest in August."]],
-  pr:{label:"Practise comparing", mode:"comp"}},
+  pr:{label:"Practise am …sten", pool:()=>aGaps("sup").concat(ACOMP.filter(c=>!c.irr).map(c=>["c",c,true]))}},
  {grp:3, tag:"ein neues Auto", title:"Adjective endings: good to know",
   html:`<p>When the adjective comes <b>before a noun</b>, it gets an ending. At A1 you mainly need to <b>recognise</b> this in texts. In your own sentences you can usually put the adjective after sein: <i>Das Auto ist neu.</i></p>`+tbl([["","der word","die word","das word","plural"],["ein / eine (subject)","ein neu<b>er</b> Tisch","eine neu<b>e</b> Lampe","ein neu<b>es</b> Bett","neu<b>e</b> Stühle"],["einen / eine (object)","einen neu<b>en</b> Tisch","eine neu<b>e</b> Lampe","ein neu<b>es</b> Bett","neu<b>e</b> Stühle"],["der / die / das (subject)","der neu<b>e</b> Tisch","die neu<b>e</b> Lampe","das neu<b>e</b> Bett","die neu<b>en</b> Stühle"],["den / die / das (object)","den neu<b>en</b> Tisch","die neu<b>e</b> Lampe","das neu<b>e</b> Bett","die neu<b>en</b> Stühle"]])+`<p>A trick: after <b>ein</b> with no ending, the adjective shows the gender: ein neu<b>er</b> (der), ein neu<b>es</b> (das). After <b>einen</b> and <b>den</b>, it’s always <b>-en</b>.</p><p>Fixed phrases to learn by heart: <i>Guten Morgen! Guten Tag! Schönes Wochenende! Herzlichen Glückwunsch! Mit freundlichen Grüßen. Sehr geehrte Damen und Herren.</i></p>`,
   ex:[["Ich habe eine kleine Wohnung.","I have a small flat."],["Wir suchen einen neuen Tisch.","We’re looking for a new table."],["Schönes Wochenende!","Have a nice weekend!"]],
-  pr:{label:"Practise endings", mode:"end"}},
+  pr:{label:"Practise endings", pool:()=>aGaps("end")}},
  {grp:4, tag:"Goethe · telc A1", title:"Where adjectives come up in the exam",
   html:`<ul><li><b>Hören:</b> weather reports (sonnig, kalt, 25 Grad), prices in shop announcements (billig, im Angebot), and opinions in short dialogues (Die rote Tasche ist schön, aber zu klein).</li><li><b>Lesen, Teil 2 and 3:</b> ads and signs: geöffnet / geschlossen, kostenlos, günstig, neu, kaputt, frei / besetzt.</li><li><b>Schreiben, Teil 1 (form):</b> ledig / verheiratet / geschieden.</li><li><b>Schreiben, Teil 2 (email):</b> describe something in one easy sentence: <i>Die Wohnung ist groß und hell.</i> And learn the fixed phrases: <i>Sehr geehrte …, Mit freundlichen Grüßen, Liebe Grüße.</i></li><li><b>Sprechen, Teil 2:</b> questions with Wie: <i>Wie ist das Wetter in deinem Land? Wie findest du Deutsch? Was isst du am liebsten?</i></li></ul><p>Tip: after sein, never add an ending. If a sentence feels difficult, use <b>ist + adjective</b>. It’s always correct.</p>`,
   ex:[["Die Wohnung ist groß und hell, aber ein bisschen teuer.","The flat is big and bright, but a bit expensive."],["Was isst du am liebsten? – Am liebsten esse ich Fisch.","What do you like eating most? – Most of all, fish."]],
-  pr:{label:"Exam-style practice: everything mixed", mode:"exam"}}
+  pr:{label:"Exam-style practice: everything mixed", pool:()=>aPool("exam")}}
 ];
 const ACHECK = [
   "After sein, werden and finden: no ending. Das ist gut. Ich finde es gut.",
@@ -3088,12 +3114,12 @@ function renderALearn(){
     if(l.grp!==g){ g=l.grp; h+=`<h2 class="rgroup" id="ag-${g}" tabindex="-1">${g+1}. ${esc(AGROUPS_L[g][0])}</h2><p class="rgroup-sub">${esc(AGROUPS_L[g][1])}</p>`; }
     h+=`<article class="rule r-adj"><div class="rhead"><span class="badge">${esc(l.tag)}</span></div><h3>${esc(l.title)}</h3><div class="lesson">${l.html}</div>
       ${l.ex.length?`<div class="exs col">${l.ex.map(([d,e])=>ex2(d,e)).join("")}</div>`:""}
-      <button class="btn ghost small" data-ap="${i}">${esc(l.pr.label)}</button></article>`;
+      ${(n=>`<button class="btn ghost small" data-ap="${i}">${esc(l.pr.label)} (${n>20?"20 of "+n:n})</button>`)(l.pr.pool().length)}</article>`;
   });
   h+=`<div class="golden" id="ag-check" tabindex="-1" style="margin-top:32px"><h2>Exam checklist</h2><p>Before the exam, check that you can do each of these without thinking:</p><ul>${ACHECK.map(c=>`<li>${esc(c)}</li>`).join("")}</ul><div class="row" style="margin-top:14px"><button class="btn small" data-go="xinfo" style="background:var(--bg);color:var(--ink)">See the whole A1 exam</button></div></div>`;
   $("alearn").innerHTML=h;
 }
-function aRunLesson(l){ if(l.pr.set){ S.aset=l.pr.set; syncChips(); } startAdjQuiz(l.pr.mode, "20"); }
+function aRunLesson(l){ quizFrom = null; runQuiz(take(shuffle(l.pr.pool()), "20").map(aMake), "adj"); }
 $("alearn").addEventListener("click",e=>{
   const j=e.target.closest("[data-jump]");
   if(j){ const t=$("ag-"+j.dataset.jump); if(t){ t.scrollIntoView({behavior:"smooth",block:"start"}); t.focus({preventScroll:true}); } return; }
