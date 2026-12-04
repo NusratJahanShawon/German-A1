@@ -224,6 +224,147 @@ details.notes .lesson{margin-top:10px}
 .xtips li{margin:6px 0}
 #xschreiben .panel,#xsprechen .panel{margin-bottom:12px}
 #xschreiben .panel h2,#xsprechen .panel h2{font-size:19px}
+/* exam library */
+.xl-head h2{font-size:clamp(26px,6vw,34px);letter-spacing:-0.02em;margin:0}
+.xl-head p{color:var(--muted);margin:6px 0 0}
+.xl-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:18px}
+.xl-pill{font:inherit;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 14px;cursor:pointer}
+.xl-pill svg{width:20px;height:20px}
+.xl-pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.xl-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 10px 30px -22px rgba(20,30,50,.35)}
+.xl-card h3{margin:0;font-size:20px;letter-spacing:-0.01em}
+.xl-chead{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.xl-cover{flex:none;width:64px;height:84px;border-radius:8px;background:linear-gradient(160deg,var(--ink),var(--exam));color:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:800;font-size:24px;line-height:1;box-shadow:4px 6px 0 -1px var(--line)}
+.xl-cover small{font-size:9px;font-weight:600;letter-spacing:.04em;opacity:.85;margin:3px 0}
+.xl-skills{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.xl-skills.one{grid-template-columns:1fr}
+@media (max-width:700px){.xl-skills{grid-template-columns:1fr 1fr}}
+.xl-tile{--c:var(--ink);border:1.5px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:2px;text-align:center;align-items:center}
+.xl-skills.one .xl-tile{flex-direction:row;flex-wrap:wrap;text-align:left;gap:6px 14px}
+.xl-skills.one .xl-tname{flex:1 1 160px;justify-content:flex-start}
+.xl-tname{display:flex;align-items:center;gap:8px;color:var(--c)}
+.xl-tname svg{width:26px;height:26px;flex:none}
+.xl-tname span{display:flex;flex-direction:column;text-align:left;line-height:1.15}
+.xl-tname b{font-size:17px}
+.xl-tname small{color:var(--muted);font-size:12.5px}
+.xl-meta,.xl-best{margin:0;font-size:13.5px;color:var(--muted)}
+.xl-best{color:var(--ink);font-weight:600;margin-bottom:8px}
+.xl-take{font:inherit;font-weight:700;font-size:15px;border:none;border-radius:10px;padding:10px 16px;background:var(--c);color:var(--surface);cursor:pointer;width:100%;margin-top:auto}
+.xl-skills.one .xl-take{width:auto}
+.c-der{--c:var(--der)} .c-die{--c:var(--die)} .c-das{--c:var(--das)} .c-verb{--c:var(--verb)}
+.xl-full{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;background:var(--bg);border-radius:16px;padding:12px 14px}
+.xl-ftitle{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.xl-ftitle svg{width:24px;height:24px;flex:none}
+.xl-ftitle span{display:flex;flex-direction:column;line-height:1.2}
+.xl-ftitle small{color:var(--muted);font-size:13px}
+.xl-prog{position:relative;flex:1 1 140px;height:22px;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.xl-prog span{position:absolute;inset:0 auto 0 0;background:var(--exam-soft)}
+.xl-prog b{position:relative;display:block;text-align:center;font-size:12.5px;line-height:19px}
+.xl-full .btn{display:inline-flex;align-items:center;gap:6px}
+.xl-full .btn svg{width:16px;height:16px}
+/* focused test screen */
+body.xfocus header,body.xfocus #subnav,body.xfocus footer{display:none}
+body.xfocus .wrap{max-width:1120px;padding-top:0}
+.xt-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.xt-ttl{display:flex;align-items:center;gap:10px;min-width:0}
+.xt-ttl span{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.xt-ttl small{color:var(--muted);font-size:13px}
+.xt-ttl b{font-size:20px;letter-spacing:-0.01em}
+.xt-ic{--c:var(--ink);display:inline-flex !important;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--c);color:var(--surface);flex:none}
+.xt-ic svg{width:22px;height:22px}
+.xt-ic.big{width:60px;height:60px;border-radius:18px}
+.xt-ic.big svg{width:32px;height:32px}
+.xt-tr{display:flex;align-items:center;gap:8px;flex:none}
+.xt-time{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-variant-numeric:tabular-nums;font-size:18px;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--surface)}
+.xt-time svg{width:18px;height:18px}
+.xt-time.prac{font-weight:600;color:var(--muted)}
+.xt-time.low{border-color:var(--die);color:var(--die)}
+.xt-parts{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.xt-parts button{font:inherit;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 14px;cursor:pointer;font-weight:700}
+.xt-parts button small{font-weight:400;color:var(--muted);font-size:12.5px}
+.xt-parts button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--exam)}
+.xt-instr{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--exam);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.xt-instr p{margin:2px 0}
+.xt-split{display:grid;gap:14px;margin-bottom:14px}
+@media (min-width:860px){.xt-split{grid-template-columns:1fr 1fr;align-items:start}.xt-pane{position:sticky;top:84px}}
+.xt-pane .xtext{margin:0;font-size:16.5px}
+.xt-list{display:grid;gap:12px}
+.xt-q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;scroll-margin:90px 0 140px}
+.xt-list .xt-q{margin-bottom:0}
+.xt-q.flagged{border-color:var(--focus)}
+.xt-qh{display:flex;gap:10px;align-items:flex-start}
+.xt-qtop{flex:1;min-width:0}
+.xt-no{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:800;font-size:15px}
+.xt-flag{margin-left:auto;flex:none;font:inherit;border:1.5px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;width:34px;height:32px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.xt-flag svg{width:16px;height:16px}
+.xt-flag[aria-pressed="true"]{color:var(--focus);border-color:var(--focus);background:var(--bg)}
+.xt-stem{font-weight:700;font-size:17.5px;margin:10px 0 0}
+.xt-sit{margin:4px 0 8px;font-weight:600}
+.xt-ads{display:grid;gap:8px}
+@media (min-width:700px){.xt-ads{grid-template-columns:1fr 1fr}}
+.xt-ads .xtext{margin:0}
+.xt-audio{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.xt-audio small{color:var(--muted)}
+.xt-play{font:inherit;font-weight:700;display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:9px 18px;background:var(--der);color:var(--surface);cursor:pointer}
+.xt-play svg{width:16px;height:16px}
+.xt-play:disabled{opacity:.45;cursor:not-allowed}
+.xt-eq{display:none;align-items:flex-end;gap:3px;height:18px}
+.xt-eq i{width:4px;background:var(--der);border-radius:2px;animation:xteq .8s ease-in-out infinite}
+.xt-eq i:nth-child(2){animation-delay:.15s} .xt-eq i:nth-child(3){animation-delay:.3s} .xt-eq i:nth-child(4){animation-delay:.45s}
+.xt-play.playing+.xt-eq{display:inline-flex}
+@keyframes xteq{0%,100%{height:4px}50%{height:18px}}
+.xt-opts{display:grid;gap:8px;margin-top:10px}
+.xt-opts.two{grid-template-columns:1fr 1fr}
+.xt-opt{font:inherit;font-size:16.5px;text-align:left;display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer}
+.xt-opts.two .xt-opt{justify-content:center;font-weight:700}
+.xt-opt b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);font-size:14px}
+.xt-opt:hover:not(:disabled){border-color:var(--ink)}
+.xt-opt[aria-checked="true"]{border-color:var(--ink);background:var(--bg)}
+.xt-opt[aria-checked="true"] b{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.xt-opt.right{border-color:var(--das);background:var(--das-soft)} .xt-opt.wrong{border-color:var(--die);background:var(--die-soft)} .xt-opt.dim{opacity:.5}
+.xt-opt:disabled{cursor:default}
+.xt-fb{margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line)}
+.xt-fb.ok{border-color:var(--das)} .xt-fb.no{border-color:var(--die)}
+.xt-fb p{margin:4px 0}
+.xt-form{display:grid;gap:10px}
+.xt-form label span{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+.xt-form label{scroll-margin:90px 0 140px}
+.xt-bot{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);margin:18px -18px 0;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.xt-pal{display:flex;gap:5px;overflow-x:auto;flex:1 1 280px;padding:2px}
+.xt-cell{font:inherit;font-size:14px;font-weight:700;flex:none;min-width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;position:relative}
+.xt-cell.wide{padding:0 12px}
+.xt-cell.cur{border-color:var(--ink);color:var(--ink)}
+.xt-cell.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.xt-cell.flag::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--focus);border:2px solid var(--bg)}
+.xt-nav{display:flex;gap:8px;margin-left:auto}
+.xt-modal{position:fixed;inset:0;z-index:20;background:rgba(10,14,22,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.xt-modal .panel{max-width:460px;width:100%}
+.xt-modal .row{margin-top:16px}
+.xt-done{text-align:center;margin-top:30px}
+.xt-done .row{justify-content:center}
+.xt-score{--c:var(--exam);display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:20px;margin-bottom:14px}
+.xt-score>div:last-child{flex:1 1 260px}
+.xt-score h2{margin:0 0 4px}
+.xt-big{display:flex;flex-direction:column;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;border:8px solid var(--c);flex:none}
+.xt-big b{font-size:40px;line-height:1;letter-spacing:-0.03em}
+.xt-big span{font-size:13px;color:var(--muted)}
+.xt-meter{position:relative;height:10px;border-radius:999px;background:var(--line);margin-top:12px}
+.xt-meter span{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--c)}
+.xt-meter i{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.xt-teile{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.xt-teile span{background:var(--bg);border-radius:999px;padding:4px 12px;font-size:14.5px}
+.xt-rh{font-size:18px;margin:22px 0 10px}
+.xt-rev{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--das);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.xt-rev.no{border-left-color:var(--die)}
+.xt-rev>div{min-width:0;flex:1}
+.xt-rev p{margin:2px 0}
+.xt-rq{font-weight:700}
+.xt-tick{display:flex;gap:8px;align-items:baseline;margin:6px 0;cursor:pointer}
+.xt-tick input{width:18px;height:18px;flex:none}
+.xt-sec{margin-bottom:12px}
+.xt-sec .xt-score{margin-top:12px}
+.xcardbox.wide{max-width:none}
+@media (max-width:520px){.xt-ttl b{font-size:17px}.xt-time{font-size:16px;padding:4px 10px}.xt-opts.two{grid-template-columns:1fr 1fr}.xt-big{width:100px;height:100px}.xt-big b{font-size:34px}}
 footer{color:var(--muted);font-size:13px;margin-top:34px}
 [hidden]{display:none !important}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
@@ -403,6 +544,8 @@ footer{color:var(--muted);font-size:13px;margin-top:34px}
   </section>
 
   <!-- ===== A1 EXAM ===== -->
+  <section id="xtests" hidden></section>
+  <section id="xtest" hidden></section>
   <section id="xinfo" hidden></section>
   <section id="xhoren" hidden></section>
   <section id="xlesen" hidden></section>
@@ -1310,7 +1453,7 @@ const VRAW = `1|sein|to be|হওয়া / থাকা|sein|gewesen|H|||Ich b
 
 /* ===================== shared helpers ===================== */
 const $ = id => document.getElementById(id);
-const S = {mode:"article",lang:"en",cats:new Set(CATS.map((_,i)=>i)),count:"20",auto:"on",rate:"normal",vmode:"present",vset:"all",pmode:"exam",amode:"exam",aset:"all"};
+const S = {mode:"article",lang:"en",cats:new Set(CATS.map((_,i)=>i)),count:"20",auto:"on",rate:"normal",vmode:"present",vset:"all",pmode:"exam",amode:"exam",aset:"all",xmode:"exam",xfilter:"all"};
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 const mean = w => S.lang==="en" ? w.en : w.bn;
@@ -1331,6 +1474,7 @@ document.addEventListener("click",e=>{
   if(key==="vmode"||key==="vset") renderVHint();
   if(key==="pmode") renderPHint();
   if(key==="amode"||key==="aset") renderAHint();
+  if(key==="xmode") renderXLib();
 });
 
 /* ---------- voice ---------- */
@@ -1520,7 +1664,7 @@ $("rNext").addEventListener("click",e=>{
   goLesson(i);
   if(play) playStep();
 });
-$("newBtn").onclick=()=>show({verbs:"vsetup",pron:"psetup",adj:"asetup",exam:quizTab||"xinfo"}[quizMod]||"setup");
+$("newBtn").onclick=()=>show({verbs:"vsetup",pron:"psetup",adj:"asetup",exam:quizTab||"xtests"}[quizMod]||"setup");
 
 /* ===================== NOUNS & WORDS module ===================== */
 
@@ -3255,13 +3399,22 @@ const XH = [
  {t:3, s:["Hallo, hier ist Mama. Dein Bus fährt heute nicht. Papa holt dich um vier an der Schule ab. Warte bitte vor dem Eingang."], q:"Wo soll das Kind warten?", a:"Vor der Schule.", w:["An der Bushaltestelle.","Zu Hause."],
   sen:"Hi, it’s Mum. Your bus isn’t running today. Dad will pick you up at four at school. Please wait in front of the entrance.", qen:"Where should the child wait?", why:"“vor dem Eingang” of the school = in front of the school. The bus isn’t running, so not at the bus stop."},
  {t:3, s:["Guten Tag, hier ist die Stadtbibliothek. Ihre Bücher sind seit einer Woche zu spät. Bitte bringen Sie sie bis Montag zurück. Wir haben von 10 bis 18 Uhr geöffnet."], q:"Was soll die Person machen?", a:"Die Bücher bis Montag zurückbringen.", w:["Neue Bücher kaufen.","Am Montag um 10 Uhr anrufen."],
-  sen:"Hello, this is the city library. Your books are a week overdue. Please bring them back by Monday. We’re open from 10 am to 6 pm.", qen:"What should the person do?", why:"“Bitte bringen Sie sie bis Montag zurück” is the request. 10 bis 18 Uhr are just the opening hours."}
+  sen:"Hello, this is the city library. Your books are a week overdue. Please bring them back by Monday. We’re open from 10 am to 6 pm.", qen:"What should the person do?", why:"“Bitte bringen Sie sie bis Montag zurück” is the request. 10 bis 18 Uhr are just the opening hours."},
+ {t:1, s:["Wie viele Brötchen möchten Sie?","Sechs, bitte. Ach nein, warten Sie: acht. Heute kommen meine Eltern zum Frühstück."], q:"Wie viele Brötchen kauft der Kunde?", a:"Acht.", w:["Sechs.","Sieben."],
+  sen:"How many bread rolls would you like? – Six, please. Oh no, wait: eight. My parents are coming for breakfast today.", qen:"How many rolls does the customer buy?", why:"“Ach nein, warten Sie: acht.” The second number replaces the first."},
+ {t:3, s:["Hallo Anna, hier ist Sophie. Wir treffen uns heute nicht am Marktplatz, sondern im Café Rosa in der Gartenstraße. Ich bin um drei Uhr da. Bis dann!"], q:"Wo treffen sich Anna und Sophie?", a:"Im Café in der Gartenstraße.", w:["Am Marktplatz.","Bei Sophie zu Hause."],
+  sen:"Hi Anna, it’s Sophie. We’re not meeting at the market square today, but at Café Rosa on Gartenstraße. I’ll be there at three. See you!", qen:"Where are Anna and Sophie meeting?", why:"“nicht am Marktplatz, sondern im Café Rosa”: the new place comes after sondern."},
+ {t:3, s:["Guten Tag, hier ist das Reisebüro Sonne. Ihre Flugtickets für Spanien sind da. Sie können sie morgen ab 10 Uhr bei uns abholen. Bitte bringen Sie Ihren Pass mit."], q:"Was soll die Person mitbringen?", a:"Ihren Pass.", w:["Die Flugtickets.","Ein Foto."],
+  sen:"Hello, this is Sonne travel agency. Your plane tickets for Spain have arrived. You can pick them up from us tomorrow from 10 am. Please bring your passport.", qen:"What should the person bring?", why:"“Bitte bringen Sie Ihren Pass mit.” The tickets are what they collect, not what they bring."},
+ {t:3, s:["Hallo Papa, ich bin’s, Lena. Ich bin am Bahnhof, aber mein Zug hat 30 Minuten Verspätung. Ich komme also erst um halb sieben an. Kannst du mich abholen?"], q:"Wann kommt Lena an?", a:"Um 18:30 Uhr.", w:["Um 18 Uhr.","Um 19:30 Uhr."],
+  sen:"Hi Dad, it’s me, Lena. I’m at the station, but my train is 30 minutes late. So I won’t arrive until half past six. Can you pick me up?", qen:"When does Lena arrive?", why:"halb sieben = 6:30 (half to seven). In German, halb looks forward to the next hour."}
 ];
 
 /* Lesen. Teil 1: short texts, Richtig / Falsch. Teil 2: two ads, a or b. Teil 3: signs and notices, Richtig / Falsch. */
 const XLT = {
  lena:["Liebe Sara,\nvielen Dank für deine E-Mail. Am Samstag habe ich Geburtstag und mache eine Party. Sie beginnt um 19 Uhr bei mir zu Hause. Kannst du kommen? Bring bitte deine Gitarre mit! Mein Bruder macht das Essen.\nViele Grüße\nLena","Dear Sara, thanks for your email. On Saturday it’s my birthday and I’m having a party. It starts at 7 pm at my place. Can you come? Please bring your guitar! My brother is making the food. Best wishes, Lena"],
  vhs:["Sehr geehrte Frau Hoffmann,\nder Deutschkurs am Dienstag fällt leider aus. Die Lehrerin ist krank. Wir machen den Kurs am Donnerstag zur gleichen Zeit, um 18 Uhr, in Raum 204.\nMit freundlichen Grüßen\nVolkshochschule Bremen","Dear Ms Hoffmann, unfortunately the German course on Tuesday is cancelled. The teacher is ill. We’ll hold the course on Thursday at the same time, 6 pm, in room 204. Kind regards, Bremen adult education centre"],
+ zahn:["Sehr geehrter Herr Nowak,\nIhr Termin in der Zahnarztpraxis Dr. Schmitt ist am Mittwoch, 12. März, um 15 Uhr. Bitte bringen Sie Ihre Versichertenkarte mit. Wenn Sie nicht kommen können, rufen Sie uns bitte bis Montag an.\nIhr Praxisteam","Dear Mr Nowak, your appointment at Dr Schmitt’s dental practice is on Wednesday 12 March at 3 pm. Please bring your health insurance card. If you can’t come, please call us by Monday. Your practice team"],
  wien:["Hallo Tom,\nich bin jetzt in Wien! Die Stadt ist sehr schön, aber das Wetter ist schlecht. Es regnet jeden Tag. Mein Hotel ist klein, aber sehr sauber und nicht teuer. Morgen fahre ich mit dem Zug nach Salzburg.\nBis bald\nAli","Hi Tom, I’m in Vienna now! The city is very beautiful, but the weather is bad. It rains every day. My hotel is small but very clean and not expensive. Tomorrow I’m taking the train to Salzburg. See you soon, Ali"]
 };
 const XL = [
@@ -3273,6 +3426,8 @@ const XL = [
  {t:1, x:"wien", q:"Ali ist jetzt in Salzburg.", a:"Falsch", qen:"Ali is in Salzburg now.", why:"He is in Wien now. He goes to Salzburg tomorrow (morgen)."},
  {t:1, x:"wien", q:"Das Hotel ist günstig.", a:"Richtig", qen:"The hotel is good value.", why:"“nicht teuer” means the same as günstig. The exam often uses different words with the same meaning."},
  {t:1, x:"wien", q:"In Wien scheint die Sonne.", a:"Falsch", qen:"The sun is shining in Vienna.", why:"“Es regnet jeden Tag.”"},
+ {t:1, x:"zahn", q:"Herr Nowak hat am Mittwochnachmittag einen Termin.", a:"Richtig", qen:"Mr Nowak has an appointment on Wednesday afternoon.", why:"15 Uhr is in the afternoon (Nachmittag)."},
+ {t:1, x:"zahn", q:"Herr Nowak soll am Montag zum Arzt kommen.", a:"Falsch", qen:"Mr Nowak should come to the doctor on Monday.", why:"The appointment is on Mittwoch. He only calls by Monday if he can’t come."},
 
  {t:2, q:"Sie möchten am Sonntag schwimmen gehen.", qen:"You want to go swimming on Sunday.", ads:[["Hallenbad Mitte\nÖffnungszeiten: Montag bis Samstag 7 bis 21 Uhr. Sonntag geschlossen.","Indoor pool: open Monday to Saturday 7 am to 9 pm. Closed on Sunday."],["Freizeitbad Aqua\nJeden Tag geöffnet, auch am Sonntag: 9 bis 20 Uhr. Sauna und Kinderbecken.","Aqua leisure pool: open every day, Sundays too: 9 am to 8 pm. Sauna and children’s pool."]], a:"b", why:"Ad a: “Sonntag geschlossen”. Ad b is open on Sunday."},
  {t:2, q:"Sie suchen eine Wohnung mit Balkon.", qen:"You’re looking for a flat with a balcony.", ads:[["2-Zimmer-Wohnung, 55 m², Küche, Bad, Balkon, 650 € warm.","Two-room flat, 55 m², kitchen, bathroom, balcony, €650 including heating."],["WG-Zimmer, 18 m², möbliert, ohne Balkon, 380 €.","Room in a shared flat, 18 m², furnished, no balcony, €380."]], a:"a", why:"Ad b says “ohne Balkon” (without a balcony)."},
@@ -3289,7 +3444,12 @@ const XL = [
  {t:3, x:"Deutschkurs A1: Raum 12, 2. Stock\nAnmeldung im Büro, Erdgeschoss", xen:"German course A1: room 12, 2nd floor. Registration in the office, ground floor.", q:"Für die Anmeldung gehen Sie in den 2. Stock.", qen:"To register, you go to the 2nd floor.", a:"Falsch", why:"The course is on the 2nd floor, but registration (Anmeldung) is on the ground floor (Erdgeschoss)."},
  {t:3, x:"Sommerschlussverkauf!\nAlle T-Shirts 50 % billiger", xen:"Summer sale! All T-shirts 50% cheaper.", q:"T-Shirts kosten jetzt die Hälfte.", qen:"T-shirts now cost half.", a:"Richtig", why:"50 % billiger = half price (die Hälfte)."},
  {t:3, x:"Liebe Hausbewohner,\nam Mittwoch kommt der Hausmeister von 8 bis 12 Uhr und prüft die Heizung. Bitte seien Sie zu Hause.", xen:"Dear residents, on Wednesday the caretaker is coming from 8 am to 12 noon to check the heating. Please be at home.", q:"Der Hausmeister kommt am Mittwochnachmittag.", qen:"The caretaker is coming on Wednesday afternoon.", a:"Falsch", why:"8 bis 12 Uhr is the morning (Vormittag), not the afternoon."},
- {t:3, x:"Stadtbibliothek\nHeute Lesenacht für Kinder, 19 Uhr\nEintritt frei!", xen:"City library: reading night for children today, 7 pm. Free entry!", q:"Die Lesenacht kostet Geld.", qen:"The reading night costs money.", a:"Falsch", why:"Eintritt frei = free entry."}
+ {t:3, x:"Stadtbibliothek\nHeute Lesenacht für Kinder, 19 Uhr\nEintritt frei!", xen:"City library: reading night for children today, 7 pm. Free entry!", q:"Die Lesenacht kostet Geld.", qen:"The reading night costs money.", a:"Falsch", why:"Eintritt frei = free entry."},
+ {t:2, q:"Sie möchten am Abend essen gehen. Sie essen kein Fleisch.", qen:"You want to eat out in the evening. You don’t eat meat.", ads:[["Gasthaus Krone\nDeutsche Küche: Fleisch und Fisch. Täglich 11 bis 22 Uhr.","Krone inn: German food, meat and fish. Daily 11 am to 10 pm."],["Restaurant Grünes Blatt\nVegetarisch und vegan. Montag bis Samstag 12 bis 23 Uhr.","Green Leaf restaurant: vegetarian and vegan. Monday to Saturday noon to 11 pm."]], a:"b", why:"kein Fleisch = vegetarisch. The Krone serves meat and fish."},
+ {t:2, q:"Ihr Handy ist kaputt. Sie möchten es reparieren lassen.", qen:"Your phone is broken. You want to have it repaired.", ads:[["Handy-Doktor\nReparatur in einer Stunde, alle Marken","Phone doctor: repairs in one hour, all brands."],["Handy-Shop Mega\nNeue Smartphones und günstige Verträge","Mega phone shop: new smartphones and cheap contracts."]], a:"a", why:"Reparatur = repair. Shop b only sells new phones."},
+ {t:2, q:"Sie suchen eine Arbeit am Wochenende.", qen:"You’re looking for a job at the weekend.", ads:[["Bäckerei Krause sucht Verkäufer/in\nSamstag und Sonntag, 6 bis 12 Uhr","Krause bakery is looking for a sales assistant: Saturday and Sunday, 6 am to noon."],["Büro sucht Sekretär/in\nMontag bis Freitag, 8 bis 16 Uhr","Office is looking for a secretary: Monday to Friday, 8 am to 4 pm."]], a:"a", why:"Samstag und Sonntag = am Wochenende."},
+ {t:3, x:"Liebe Gäste,\ndas Frühstück gibt es heute im Restaurant im 1. Stock, von 7 bis 10 Uhr.", xen:"Dear guests, today breakfast is served in the restaurant on the 1st floor, from 7 to 10 am.", q:"Das Frühstück ist heute im Erdgeschoss.", qen:"Breakfast is on the ground floor today.", a:"Falsch", why:"It’s im 1. Stock (first floor), not im Erdgeschoss (ground floor)."},
+ {t:3, x:"Stadtbus\nFahrkarten gibt es auch beim Busfahrer.", xen:"City bus: you can also buy tickets from the driver.", q:"Man kann die Fahrkarte im Bus kaufen.", qen:"You can buy your ticket on the bus.", a:"Richtig", why:"beim Busfahrer = from the bus driver, so on the bus."}
 ];
 
 /* Schreiben, Teil 1: fill in a form. ok = a pattern the answer must match (lower case). */
@@ -3421,8 +3581,6 @@ function startExamQuiz(parts, per, tab){
   quizFrom = null; quizTab = tab;
   runQuiz(parts.flatMap(p=>take(shuffle(xPool(p)), per ? String(per[p]||"all") : "all")), "exam");
 }
-const MOCK = {h1:6,h2:4,h3:5,l1:5,l2:5,l3:5};
-const startMock = () => startExamQuiz(Object.keys(MOCK), MOCK, "xinfo");
 
 /* ---------- exam pages ---------- */
 const xGo = (view, label) => `<button class="btn ghost small" data-go="${view}">${esc(label)}</button>`;
@@ -3441,7 +3599,7 @@ function renderXInfo(){
   ${tbl([["part","what you do"],["<b>Hören</b><br>listening<br><small>about 20 min</small>","3 parts, 15 questions: short dialogues, announcements, phone messages"],["<b>Lesen</b><br>reading<br><small>about 25 min</small>","3 parts, 15 questions: emails, ads, signs"],["<b>Schreiben</b><br>writing<br><small>about 20 min</small>","fill in a form, then write a short message (about 30 words)"],["<b>Sprechen</b><br>speaking<br><small>about 15 min</small>","in a small group: introduce yourself, ask and answer, make requests"]])}
   <p>The exam is out of <b>100 points</b>: 75 for the written exam and 25 for speaking. <b>You pass with 60 points</b>, and you must take every part. The written parts come first, and you mark your answers on an answer sheet (Antwortbogen). Grades: 60–69 ausreichend, 70–79 befriedigend, 80–89 gut, 90–100 sehr gut.</p>
   <p class="hint">Times and details can change slightly. Check your exam centre’s website before you book.</p>
-  <div class="golden" style="margin-top:22px"><h2>Mock test</h2><p>30 questions in the exam’s order: Hören Teil 1, 2 and 3, then Lesen Teil 1, 2 and 3. Aim for at least 60% (18 of 30).</p><div class="row" style="margin-top:14px"><button class="btn" data-xmock style="background:var(--bg);color:var(--ink)">Start the mock test</button></div></div>
+  <div class="golden" style="margin-top:22px"><h2>Practice tests</h2><p>Complete tests in this format, with a timer and a full review of your answers, are in the Tests tab.</p><div class="row" style="margin-top:14px"><button class="btn" data-go="xtests" style="background:var(--bg);color:var(--ink)">Go to the practice tests</button></div></div>
   <h2 class="rgroup">Where each topic comes up</h2><p class="rgroup-sub">What you learn in the other sections, and the part of the exam where you need it.</p>
   ${XWHERE.map(([t,v,d])=>`<article class="rule r-exam"><h3>${esc(t)}</h3><p style="color:var(--ink)">${esc(d)}</p>${xGo(v,"Go to "+t.toLowerCase())}</article>`).join("")}
   <h2 class="rgroup">Exam topics</h2><p class="rgroup-sub">All texts and cards come from everyday life:</p>
@@ -3566,8 +3724,7 @@ function nextXCard(n){
 }
 ["xinfo","xhoren","xlesen","xschreiben","xsprechen"].forEach(id=>$(id).addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return;
-  if(b.hasAttribute("data-xmock")) startMock();
-  else if(b.dataset.xs) startExamQuiz(b.dataset.xs.split(","), null, id);
+  if(b.dataset.xs) startExamQuiz(b.dataset.xs.split(","), null, id);
   else if(b.dataset.xf){ XFi=+b.dataset.xf; renderXForm(); }
   else if(b.dataset.xw){ XWi=+b.dataset.xw; renderXMail(); }
   else if(b.dataset.xcheck==="form") checkXForm();
@@ -3582,24 +3739,311 @@ function nextXCard(n){
 $("xschreiben").addEventListener("input",e=>{ if(e.target.id==="xmailText"){ const n=(e.target.value.match(/[A-Za-zÄÖÜäöüß]+/g)||[]).length; $("xwc").textContent=`${n} word${n===1?"":"s"}`; } });
 $("xsprechen").addEventListener("input",e=>{ if(e.target.dataset.xs1) updXIntro(); });
 
+/* ---------- practice test library + focused test player ---------- */
+/* Each Übungstest takes the next slice of XH / XL items per Teil (XK = items per Teil), one form (XF) and one email task (XW), and Sprechen cards (XSPK). */
+const XN = 2;
+const XK = {h:[6,4,5], l:[5,5,5]};
+const SVG = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const XSK = {
+ h:{de:"Hören", en:"Listening", min:20, c:"der", n:"15 questions", ic:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>'},
+ l:{de:"Lesen", en:"Reading", min:25, c:"das", n:"15 questions", ic:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'},
+ s:{de:"Schreiben", en:"Writing", min:20, c:"verb", n:"form + message", ic:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'},
+ p:{de:"Sprechen", en:"Speaking", min:15, c:"die", n:"3 parts, cards", ic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>'}
+};
+const xIc = k => SVG(XSK[k].ic);
+const IC_CLOCK = SVG('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), IC_FLAG = SVG('<path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/>'),
+  IC_GRID = SVG('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
+  IC_PLAY = SVG('<path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/>'), IC_BOLT = SVG('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>');
+/* Sprechen per test: a Thema with two word cards, a question to answer, and two request cards */
+const XSPK = [{thema:"Essen und Trinken", words:[0,1], answer:3, req:[0,2]}, {thema:"Freizeit", words:[4,5], answer:7, req:[1,3]}];
+const XINTRO = "Hallo! Ich heiße Ali Khan. Ich bin 28 Jahre alt. Ich komme aus Bangladesch und wohne jetzt in Berlin. Ich spreche Bengali, Englisch und ein bisschen Deutsch. Ich bin Ingenieur von Beruf. Mein Hobby ist Kochen.";
+const XTEIL = {
+ h:[["Sie hören sechs kurze Texte. Sie hören jeden Text zweimal. Kreuzen Sie an: a, b oder c.","Six short texts, each played twice. Choose a, b or c."],
+    ["Sie hören vier Ansagen. Sie hören jeden Text einmal. Richtig oder falsch?","Four announcements, each played once. True or false?"],
+    ["Sie hören fünf Ansagen am Telefon. Sie hören jeden Text zweimal. Kreuzen Sie an: a, b oder c.","Five phone messages, each played twice. Choose a, b or c."]],
+ l:[["Lesen Sie die zwei Texte. Richtig oder falsch?","Read the two texts. True or false?"],
+    ["Lesen Sie die Situationen und die Anzeigen. Wo finden Sie Informationen? Kreuzen Sie an: a oder b.","Read each situation and the two ads. Which one helps you, a or b?"],
+    ["Lesen Sie die Schilder und Texte. Richtig oder falsch?","Read the signs and notices. True or false?"]],
+ s:[["Ihre Freundin / Ihr Freund braucht Hilfe. Füllen Sie das Formular aus.","Read the text and fill in the five gaps in the form."],
+    ["Schreiben Sie eine kurze Nachricht (circa 30 Wörter). Schreiben Sie zu jedem Punkt ein bis zwei Sätze.","Write a short message of about 30 words: one or two sentences for each point."]],
+ p:[["Stellen Sie sich vor.","Introduce yourself, then spell your name and say a number."],
+    ["Fragen stellen und antworten.","Make a question with each word card, then answer a question."],
+    ["Bitten formulieren und darauf reagieren.","Make a request with each picture card."]]
+};
+function xItems(k, n){
+  let no=0;
+  return XK[k].flatMap((cnt,ti)=>(k==="h"?XH:XL).filter(x=>x.t===ti+1).slice((n-1)*cnt, n*cnt).map(it=>({it, t:ti+1, no:++no})));
+}
+const RF = ["Richtig","Falsch"];
+const xOptsFor = (k,q) => k==="h" ? (q.t===2 ? RF : shuffle([q.it.a,...q.it.w])) : (q.t===2 ? ["a","b"] : RF);
+const xStore = {
+  get(key){ try { return JSON.parse(localStorage.getItem("xres:"+key)||"null"); } catch(err) { return null; } },
+  set(key,v){ try { localStorage.setItem("xres:"+key, JSON.stringify(v)); } catch(err) {} }
+};
+function xSaveBest(key, r){ const b=xStore.get(key); if(!b || r.pts>=b.pts) xStore.set(key, {...r, date:Date.now()}); }
+const xPts = (raw,max) => Math.round(raw/max*25);
+
+/* ---- state ---- */
+let X = null, xTimer = null;
+function xStart(n, what){
+  clearInterval(xTimer);
+  X = {n, full: what==="full", queue: what==="full" ? ["h","l","s"] : [what], qi:0, mode:S.xmode, sec:{}, trans:false, sub:false, modal:null};
+  xBegin(); show("xtest");
+}
+function xBegin(){
+  const k=X.queue[X.qi];
+  const C = {k, part:1, ans:{}, flags:{}, plays:{}, opts:{}, form:{}, mail:"", ticks:[], shown:{}, start:Date.now(), endAt: X.mode==="exam" && k!=="p" ? Date.now()+XSK[k].min*60000 : 0};
+  if(k==="h"||k==="l"){ C.items=xItems(k,X.n); C.items.forEach(q=>C.opts[q.no]=xOptsFor(k,q)); }
+  X.k=k; X.sec[k]=C; X.trans=false; X.sub=false;
+  clearInterval(xTimer); xTimer=setInterval(xTick, 1000);
+}
+const xC = () => X && X.sec[X.k];
+const mmss = ms => { const s=Math.max(0,Math.round(ms/1000)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; };
+function xTimeText(){ const C=xC(); if(!C) return ""; return C.endAt ? mmss(C.endAt-Date.now()) : mmss(Date.now()-C.start); }
+function xTick(){
+  const C=xC(); if(!C || X.sub || X.trans){ clearInterval(xTimer); return; }
+  const el=$("xtTime"); if(el){ el.textContent=xTimeText(); el.parentElement.classList.toggle("low", !!C.endAt && C.endAt-Date.now()<120000); }
+  if(C.endAt && Date.now()>=C.endAt){ C.timeUp=true; xSubmit(); }
+}
+
+/* ---- library ---- */
+function renderXLib(){
+  const f=S.xfilter, sk = f==="all" ? ["h","l","s","p"] : [f];
+  const tile = (n,k) => { const K=XSK[k], b=xStore.get(`${n}:${k}`), cont = X && X.n===n && !X.full && X.queue[0]===k && !X.sub;
+    const best = !b ? "Not taken yet" : k==="p" ? "Done ✓" : k==="s" ? `Best: ${b.pts} / 25 points` : `Best: ${b.raw} / ${b.max} · ${b.pts} points`;
+    return `<div class="xl-tile c-${K.c}"><div class="xl-tname">${xIc(k)}<span><b>${K.de}</b><small>${K.en}</small></span></div><p class="xl-meta">${K.min} min · ${K.n}</p><p class="xl-best">${best}</p><button class="xl-take" data-xstart="${n}:${k}">${cont?"Continue":b?"Take again":"Take test"}</button></div>`; };
+  const fullBar = n => { const b=xStore.get(`${n}:full`), cont = X && X.n===n && X.full && !X.sub, pct = cont ? Math.round(X.qi/X.queue.length*100) : b ? 100 : 0;
+    return `<div class="xl-full"><div class="xl-ftitle">${IC_GRID}<span><b>Full test</b><small>Hören, Lesen and Schreiben back to back, about 65 min${b?` · best ${b.pts} / 75`:""}</small></span></div>
+      <div class="xl-prog" role="img" aria-label="${pct}% done"><span style="width:${pct}%"></span><b>${pct}%</b></div>
+      <button class="btn" data-xstart="${n}:full">${IC_BOLT} ${cont?"Continue":"Start"}</button></div>`; };
+  $("xtests").innerHTML = `<div class="xl-head"><h2>A1 exam library</h2><p>Full practice tests in the Goethe-Zertifikat A1 format. Take one skill at a time, or the whole written exam in one go.</p></div>
+    <div class="xl-pills" role="group" aria-label="Skill">${[["all","All skills",IC_GRID],...["h","l","s","p"].map(k=>[k,XSK[k].de,xIc(k)])].map(([v,l,ic])=>`<button class="xl-pill" data-xfilter="${v}" aria-pressed="${f===v}">${ic}<span>${l}</span></button>`).join("")}</div>
+    <div class="chips" data-key="xmode" style="margin-top:12px"><button class="chip" data-v="exam">Exam mode</button><button class="chip" data-v="practice">Practice mode</button></div>
+    <p class="hint">${S.xmode==="exam" ? "Like the real exam: a timer, the audio plays only as often as in the exam, and you see your answers at the end." : "No timer, play the audio as often as you like, and see the answer and the reason after each question."}</p>
+    ${[...Array(XN).keys()].map(i=>i+1).map(n=>`<article class="xl-card"><header class="xl-chead"><div class="xl-cover"><small>Start Deutsch 1</small>A1<small>Test ${n}</small></div><div><h3>Übungstest ${n}</h3><p class="hint" style="margin:2px 0 0">Practice test · Goethe A1 format</p></div></header>
+      <div class="xl-skills${sk.length===1?" one":""}">${sk.map(k=>tile(n,k)).join("")}</div>${f==="all"||f==="h"||f==="l"||f==="s" ? fullBar(n) : ""}</article>`).join("")}
+    <article class="xl-card"><h3>Practise one part at a time</h3><p class="hint" style="margin:2px 0 12px">Short drills for each Teil, with the answer after every question.</p><div class="row" style="margin-top:0">${["xhoren","xlesen","xschreiben","xsprechen"].map((v,i)=>xGo(v, ["Hören","Lesen","Schreiben","Sprechen"][i])).join("")}${xGo("xinfo","About the exam")}</div></article>
+    <p class="hint">These are practice tests written in the official format, not real exam papers. For the official sample paper, see “About the exam”.</p>`;
+  syncChips();
+}
+$("xtests").addEventListener("click",e=>{
+  const p=e.target.closest("[data-xfilter]"); if(p){ S.xfilter=p.dataset.xfilter; renderXLib(); return; }
+  const b=e.target.closest("[data-xstart]"); if(!b) return;
+  const [n,what]=b.dataset.xstart.split(":");
+  if(X && X.n===+n && !X.sub && (X.full ? what==="full" : X.queue[0]===what)) show("xtest"); else xStart(+n, what);
+});
+
+/* ---- the focused test screen ---- */
+function xTop(){
+  const k=X.k, K=XSK[k], C=xC();
+  const time = k==="p" ? "" : `<span class="xt-time${C.endAt?"":" prac"}" title="${C.endAt?"Time left":"Time so far"}">${IC_CLOCK}<span id="xtTime">${xTimeText()}</span></span>`;
+  return `<div class="xt-top"><div class="xt-ttl"><span class="xt-ic c-${K.c}">${xIc(k)}</span><span><small>Übungstest ${X.n}${X.full?` · Full test, part ${X.qi+1} of ${X.queue.length}`:""}${X.mode==="practice"?" · Practice mode":""}</small><b>${K.de}</b></span></div>
+    <div class="xt-tr">${time}<button class="btn ghost small" data-xt="exit">Exit</button></div></div>`;
+}
+function xParts(labels){
+  const C=xC();
+  return `<nav class="xt-parts" aria-label="Parts">${labels.map((l,i)=>`<button data-xpart="${i+1}" aria-pressed="${C.part===i+1}">Teil ${i+1}<small>${esc(l)}</small></button>`).join("")}</nav>`;
+}
+const xInstr = (k,t) => `<div class="xt-instr"><p><b>Teil ${t}.</b> ${esc(XTEIL[k][t-1][0])}</p><p class="tip">${esc(XTEIL[k][t-1][1])}</p></div>`;
+function xQ(q){
+  const C=xC(), k=X.k, it=q.it, opts=C.opts[q.no], a=C.ans[q.no], lock = X.mode==="practice" && a!=null;
+  const letters = opts.length===3 ? ["a","b","c"] : null;
+  let top="";
+  if(k==="h"){ const lim = X.mode==="exam" ? (q.t===2?1:2) : 0, used=C.plays[q.no]||0;
+    top=`<div class="xt-audio"><button class="xt-play" data-xplay="${q.no}"${lim&&used>=lim?" disabled":""}>${IC_PLAY}<span>${lim&&used>=lim?"Played":"Listen"}</span></button><span class="xt-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>${lim ? `${Math.max(0,lim-used)} of ${lim} play${lim>1?"s":""} left` : "Play as often as you like"}</small></div>`; }
+  if(k==="l" && q.t===2) top=`<p class="xt-sit">${esc(it.q)} <span class="tip">${esc(it.qen)}</span></p><div class="xt-ads">${it.ads.map((ad,j)=>`<div class="xtext xad"><b class="xlab">${"ab"[j]}</b>${nl2br(ad[0])}</div>`).join("")}</div>`;
+  if(k==="l" && q.t===3) top=`<div class="xtext xsign">${nl2br(it.x)}</div>`;
+  const stem = k==="l" && q.t===2 ? `<p class="xt-stem">Wo finden Sie Informationen?</p>` : `<p class="xt-stem">${esc(it.q)}</p>`;
+  return `<article class="xt-q${C.flags[q.no]?" flagged":""}" id="xq-${q.no}"><div class="xt-qh"><span class="xt-no">${q.no}</span>${top?`<div class="xt-qtop">${top}</div>`:""}<button class="xt-flag" data-xflag="${q.no}" aria-pressed="${!!C.flags[q.no]}" title="Mark to check later">${IC_FLAG}</button></div>
+    ${stem}<div class="xt-opts${opts.length===2?" two":""}" role="radiogroup">${opts.map((o,j)=>{ const cls = lock ? (o===it.a ? " right" : o===a ? " wrong" : " dim") : "";
+      return `<button class="xt-opt${cls}" role="radio" aria-checked="${a===o}" data-xa="${q.no}" data-v="${esc(o)}"${lock?" disabled":""}>${letters?`<b>${letters[j]}</b>`:""}<span>${esc(o)}</span></button>`; }).join("")}</div>
+    ${lock?xFb(q):""}</article>`;
+}
+function xFb(q){
+  const C=xC(), it=q.it, ok=C.ans[q.no]===it.a;
+  return `<div class="xt-fb ${ok?"ok":"no"}"><p><b>${ok?"Richtig!":`Not quite. The answer is “${esc(it.a)}”.`}</b> ${esc(it.why)}</p>${X.k==="h"?`<p class="tip">${esc(it.s.join(" "))}</p>`:""}</div>`;
+}
+function xPal(){
+  const C=xC();
+  if(X.k==="s") return [...XF[(X.n-1)%XF.length].fields.map((_,i)=>`<button class="xt-cell${(C.form[i]||"").trim()?" done":""}${C.part===1?" cur":""}" data-xgo="f${i}">${i+1}</button>`), `<button class="xt-cell wide${C.mail.trim()?" done":""}${C.part===2?" cur":""}" data-xgo="mail">E-Mail</button>`].join("");
+  if(X.k==="p") return [1,2,3].map(i=>`<button class="xt-cell wide${C.part===i?" cur":""}${C.part>i?" done":""}" data-xpart="${i}">Teil ${i}</button>`).join("");
+  return C.items.map(q=>`<button class="xt-cell${C.ans[q.no]!=null?" done":""}${C.flags[q.no]?" flag":""}${q.t===C.part?" cur":""}" data-xgo="${q.no}" aria-label="Question ${q.no}">${q.no}</button>`).join("");
+}
+function xBottom(){
+  const C=xC(), last = C.part === (X.k==="s"?2:3);
+  return `<div class="xt-bot"><div class="xt-pal" id="xtPal">${xPal()}</div><div class="xt-nav">
+    <button class="btn ghost small" data-xt="prev"${C.part===1?" disabled":""}>‹ Back</button>
+    ${last ? `<button class="btn small" data-xt="submit">${X.k==="p"?"Finish":"Submit"}</button>` : `<button class="btn small" data-xt="next">Next ›</button>`}</div></div>`;
+}
+function renderXTest(){
+  const el=$("xtest");
+  if(!X){ el.innerHTML=""; return; }
+  if(X.trans){ const nk=X.queue[X.qi+1], K=XSK[nk];
+    el.innerHTML = `<div class="xt-done panel"><span class="xt-ic big c-${XSK[X.k].c}">${xIc(X.k)}</span><h2>${XSK[X.k].de} finished</h2><p>Next: <b>${K.de}</b> (${K.en}), about ${K.min} minutes. In the real exam the parts follow each other with no break.</p>
+      <div class="row"><button class="btn" data-xt="nextsec">Start ${K.de}</button><button class="btn ghost" data-xt="leave">Stop here</button></div></div>`; return; }
+  if(X.sub){ el.innerHTML = xResults(); return; }
+  const C=xC(), k=X.k; let body="";
+  if(k==="h"||k==="l"){
+    const qs=C.items.filter(q=>q.t===C.part), cnt=t=>C.items.filter(q=>q.t===t);
+    const labels=[1,2,3].map(t=>`${cnt(t).filter(q=>C.ans[q.no]!=null).length} of ${cnt(t).length}`);
+    body = xParts(labels) + xInstr(k,C.part);
+    if(k==="l" && C.part===1){ const xs=[...new Set(qs.map(q=>q.it.x))];
+      body += xs.map(x=>`<div class="xt-split"><div class="xt-pane"><div class="xtext">${nl2br(XLT[x][0])}</div></div><div>${qs.filter(q=>q.it.x===x).map(xQ).join("")}</div></div>`).join(""); }
+    else body += `<div class="xt-list">${qs.map(xQ).join("")}</div>`;
+  } else if(k==="s") body = xWriteBody();
+  else body = xSpeakBody();
+  el.innerHTML = xTop() + `<div class="xt-body">${body}</div>` + xBottom() + (X.modal ? xModal() : "");
+  syncChips();
+}
+function xWriteBody(){
+  const C=xC(), f=XF[(X.n-1)%XF.length], w=XW[(X.n-1)%XW.length];
+  let h = xParts([`${f.fields.filter((_,i)=>(C.form[i]||"").trim()).length} of 5`, `${(C.mail.match(/[A-Za-zÄÖÜäöüß]+/g)||[]).length} words`]) + xInstr("s",C.part);
+  if(C.part===1) h += `<div class="xt-split"><div class="xt-pane"><div class="xtext">${esc(f.text)}</div></div><div class="xt-form">${f.given.map(([l,v])=>`<label><span>${esc(l)}</span><input class="search" value="${esc(v)}" disabled></label>`).join("")}${f.fields.map(([l],i)=>`<label id="xq-f${i}"><span>${i+1}. ${esc(l)}</span><input class="search" data-xform="${i}" value="${esc(C.form[i]||"")}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`).join("")}</div></div>`;
+  else h += `<div class="xt-split"><div class="xt-pane"><div class="xtext"><p style="margin:0 0 8px">${esc(w.sit)}</p><ul style="margin:0;padding-left:20px">${w.pts.map(p=>`<li>${esc(p[0])}</li>`).join("")}</ul></div><p class="hint">${w.to==="du"?"To a friend: use du.":"Formal: use Sie."} ${esc(w.sen)}</p></div>
+    <div id="xq-mail"><textarea class="search xarea" data-xmail rows="10" placeholder="${w.to==="du"?"Liebe … / Lieber …,":"Sehr geehrte …,"}" spellcheck="false">${esc(C.mail)}</textarea><p class="hint" id="xtWc">${(C.mail.match(/[A-Za-zÄÖÜäöüß]+/g)||[]).length} words · aim for about 30</p></div></div>`;
+  return h;
+}
+function xSpeakBody(){
+  const C=xC(), P=XSPK[(X.n-1)%XSPK.length], rev=(id,ex)=>C.shown[id] ? ex : `<button class="btn ghost small" data-xshow2="${id}">Show an example</button>`;
+  const pair = (q,a,qe,ae) => `<div class="xt-fb ok"><p>${sayBtn(q,esc(q))} <span class="tip">${esc(qe)}</span></p><p>${sayBtn(a,esc(a))} <span class="tip">${esc(ae)}</span></p></div>`;
+  let h = xParts(["Introduce yourself","Ask and answer","Requests"]) + xInstr("p",C.part);
+  if(C.part===1) h += `<div class="xt-q"><div class="xcardbox wide"><p class="xcw" style="font-size:20px">Name? · Alter? · Land? · Wohnort? · Sprachen? · Beruf? · Hobby?</p></div>
+    <p>Say one sentence for each word, out loud. Then press the button: the examiner asks you to spell your name and to say a number.</p>
+    <div class="row" style="margin-top:8px"><button class="btn small" data-xsay2="Buchstabieren Sie bitte Ihren Vornamen. Und wie ist Ihre Telefonnummer?">${IC_PLAY} Hear the examiner</button></div>
+    <div style="margin-top:12px">${rev("i", `<div class="xt-fb ok"><p>${sayBtn(XINTRO, esc(XINTRO))}</p></div>`)}</div></div>`;
+  if(C.part===2){ const cards=P.words.map(i=>XS2[i]), qa=XS2[P.answer];
+    h += cards.map((c,j)=>`<div class="xt-q"><div class="xcardbox"><p class="hint" style="margin:0">Thema: ${esc(P.thema)}</p><p class="xcw">${esc(c[1])}</p></div><p>Make a question with this word and ask your partner.</p>${rev("w"+j, pair(c[2],c[3],c[4],c[5]))}</div>`).join("")
+      + `<div class="xt-q"><p><b>Now answer.</b> Your partner asks you:</p><div class="row" style="margin-top:4px"><button class="btn small" data-xsay2="${esc(qa[2])}">${IC_PLAY} Hear the question</button></div><p class="tip">Answer in one or two sentences.</p>${rev("a", pair(qa[2],qa[3],qa[4],qa[5]))}</div>`; }
+  if(C.part===3) h += P.req.map((i,j)=>{ const c=XS3[i]; return `<div class="xt-q"><div class="xcardbox"><p class="hint" style="margin:0">Picture card</p><p class="xcw">${esc(c[0])}</p><p class="tip" style="margin:0">(${esc(c[1])})</p></div><p>Make a request with this card.</p>${rev("r"+j, pair(c[2],c[3],c[4],c[5]))}</div>`; }).join("");
+  return h;
+}
+function xModal(){
+  const C=xC(), m=X.modal;
+  if(m==="submit"){ const n = C.items ? C.items.filter(q=>C.ans[q.no]==null).length : 0;
+    return `<div class="xt-modal" role="dialog" aria-modal="true"><div class="panel"><h2>Submit ${XSK[X.k].de}?</h2><p>${n ? `You haven’t answered ${n} question${n>1?"s":""}. In the exam there are no minus points, so it’s worth guessing.` : "You’ve answered every question."}</p><div class="row"><button class="btn" data-xt="dosubmit">Submit</button><button class="btn ghost" data-xt="close">Keep going</button></div></div></div>`; }
+  return `<div class="xt-modal" role="dialog" aria-modal="true"><div class="panel"><h2>Leave the test?</h2><p>You can submit now and see your result, or leave and come back later from the library${C.endAt?" (the timer keeps running)":""}.</p><div class="row"><button class="btn" data-xt="dosubmit">Submit and see my result</button><button class="btn ghost" data-xt="leave">Leave for now</button><button class="btn ghost" data-xt="close">Keep going</button></div></div></div>`;
+}
+
+/* ---- scoring and results ---- */
+function xMailCheck(w, t){
+  const words=(t.match(/[A-Za-zÄÖÜäöüß]+/g)||[]).length, du=w.to==="du";
+  const start = du ? /^\s*(liebe|lieber|hallo|hi)\b/i.test(t) : /^\s*(sehr geehrte|liebe frau|lieber herr|guten tag)/i.test(t);
+  const end = du ? /(grüße|grüßen|bis bald|bis morgen|bis samstag|bis dann|tschüss|dein|deine)\b/i.test(t) : /mit freundlichen grüßen|freundliche grüße|viele grüße/i.test(t);
+  const mix = du ? /\b(Ihnen|Ihre|Ihren)\b/.test(t) || /\b(können|haben|möchten|kommen) Sie\b/.test(t) : /(^|[^A-Za-zÄÖÜäöüß])(du|dich|dir|dein|deine|deinen|kannst|hast)(?![A-Za-zÄÖÜäöüß])/i.test(t);
+  return {words, start, end, mix};
+}
+function xScore(k){
+  const C=X.sec[k];
+  if(k==="h"||k==="l"){ const raw=C.items.filter(q=>C.ans[q.no]===q.it.a).length; return {raw, max:15, pts:xPts(raw,15)}; }
+  if(k==="s"){ const f=XF[(X.n-1)%XF.length], w=XW[(X.n-1)%XW.length];
+    const form=f.fields.filter(([l,a,re],i)=>re.test((C.form[i]||"").trim().toLowerCase().replace(/\s+/g," "))).length;
+    const m=xMailCheck(w, C.mail), mail = !C.mail.trim() ? 0 : (m.start?1:0)+(m.end?1:0)+(m.words>=20?1:0)+(m.mix?0:1)+C.ticks.filter(Boolean).length*2;
+    return {raw:form+mail, max:15, form, mail, pts:xPts(form+mail,15)}; }
+  return {raw:0, max:0, pts:0};
+}
+function xSubmit(){
+  const k=X.k; clearInterval(xTimer); X.modal=null;
+  const r=xScore(k); X.sec[k].res=r; if(!X.full) xSaveBest(`${X.n}:${k}`, r);
+  if(X.full && X.qi < X.queue.length-1) X.trans=true; else { X.sub=true; if(X.full) xSaveBest(`${X.n}:full`, {pts:X.queue.reduce((s,q)=>s+X.sec[q].res.pts,0)}); }
+  if(!$("xtest").hidden) { renderXTest(); window.scrollTo(0,0); }
+}
+const xVerdict = (p,max) => p/max>=0.8 ? "Sehr gut! You’re well prepared for this part." : p/max>=0.6 ? "That’s a pass. Review the mistakes below to make it safer." : "Not a pass yet: 60% is needed. Go through the review below, then try again.";
+function xSecResult(k){
+  const C=X.sec[k], r=C.res, K=XSK[k];
+  if(k==="p") return `<div class="xt-score c-${K.c}"><span class="xt-ic big c-${K.c}">${xIc(k)}</span><h2>Sprechen practice done</h2><p>Speaking can’t be marked automatically. Ask yourself:</p><ul class="xtips"><li>Did I say a full sentence for every keyword in Teil 1?</li><li>Did I make a real question with each word in Teil 2 (verb in first or second place)?</li><li>Did I use “bitte” and a polite form in Teil 3 (Können Sie …? Kannst du …?)?</li><li>Did I speak slowly and clearly, without long pauses?</li></ul></div>`;
+  let h = `<div class="xt-score c-${K.c}"><div class="xt-big"><b>${r.pts}</b><span>/ 25 points</span></div><div><h2>${K.de}: ${r.raw} of ${r.max} ${k==="s"?"marks":"right"}</h2><p>${xVerdict(r.pts,25)}</p>
+    <div class="xt-meter"><span style="width:${Math.round(r.pts/25*100)}%"></span><i style="left:60%" title="Pass mark"></i></div><p class="hint" style="margin:4px 0 0">The line marks 60%, the pass level.${C.timeUp?" Time ran out, so the test was submitted automatically.":""}</p></div></div>`;
+  if(k==="h"||k==="l") h += `<div class="xt-teile">${[1,2,3].map(t=>{ const qs=C.items.filter(q=>q.t===t); return `<span>Teil ${t}: <b>${qs.filter(q=>C.ans[q.no]===q.it.a).length} / ${qs.length}</b></span>`; }).join("")}</div>
+    <h3 class="xt-rh">Review your answers</h3>${C.items.map(q=>{ const it=q.it, a=C.ans[q.no], ok=a===it.a;
+      const ctx = k==="h" ? `<details class="vbox"><summary>What you heard</summary>${it.s.map(l=>`<p>${sayBtn(l,esc(l))}</p>`).join("")}<p class="tip">${esc(it.sen)}</p></details>`
+        : q.t===1 ? `<details class="vbox"><summary>The text in English</summary><p class="tip">${esc(XLT[it.x][1])}</p></details>` : q.t===3 ? `<p class="tip">${esc(it.xen)}</p>` : `<p class="tip">a: ${esc(it.ads[0][1])}<br>b: ${esc(it.ads[1][1])}</p>`;
+      return `<div class="xt-rev ${ok?"ok":"no"}"><span class="xt-no">${q.no}</span><div><p class="xt-rq">${esc(q.t===2&&k==="l"?it.q:it.q)} <span class="tip">${esc(it.qen)}</span></p>
+        <p>${ok?`✓ <b>${esc(a)}</b>`:`✗ ${a==null?"No answer":`You chose <s>${esc(a)}</s>`} · Right answer: <b>${esc(it.a)}</b>`}</p><p class="tip">${esc(it.why)}</p>${ctx}</div></div>`; }).join("")}`;
+  if(k==="s"){ const f=XF[(X.n-1)%XF.length], w=XW[(X.n-1)%XW.length], m=xMailCheck(w,C.mail), li=(g,t)=>`<li><span>${g?"✓":"✗"} ${t}</span></li>`;
+    h += `<h3 class="xt-rh">Teil 1: the form (${r.form} / 5)</h3><ul class="miss">${f.fields.map(([l,a,re],i)=>{ const v=(C.form[i]||"").trim(), g=re.test(v.toLowerCase().replace(/\s+/g," ")); return `<li><span>${g?"✓":"✗"} ${esc(l)}: <b>${esc(v||"–")}</b></span><span>${g?"":"Answer: "+esc(a)}</span></li>`; }).join("")}</ul>
+    <h3 class="xt-rh">Teil 2: your message (${r.mail} / 10)</h3><div class="xtext">${C.mail.trim()?nl2br(C.mail):"<i>You didn’t write anything.</i>"}</div>
+    <ul class="miss">${li(m.words>=20,`Length: ${m.words} words (about 30)`)}${li(m.start,"A greeting")}${li(m.end,"An ending")}${li(!m.mix,w.to==="du"?"du all the way through":"Sie all the way through")}</ul>
+    <p style="margin-top:12px"><b>Tick each point your message covers</b> (2 marks each). Be honest!</p>${w.pts.map((p,i)=>`<label class="xt-tick"><input type="checkbox" data-xtick="${i}"${C.ticks[i]?" checked":""}> ${esc(p[0])} <span class="tip">(${esc(p[1])})</span></label>`).join("")}
+    <details class="vbox" style="margin-top:12px"><summary>Model answer</summary><div class="xtext">${nl2br(w.model)}</div><p>${sayBtn(w.model.replace(/\n/g," "),"Listen")}</p><p class="tip">${esc(w.men)}</p></details>`; }
+  return h;
+}
+function xResults(){
+  const again = X.full ? `${X.n}:full` : `${X.n}:${X.queue[0]}`;
+  let h = `<div class="xt-top"><div class="xt-ttl"><span><small>Übungstest ${X.n}${X.full?" · Full test":""}</small><b>Your result</b></span></div><div class="xt-tr"><button class="btn ghost small" data-xt="lib">Back to tests</button></div></div><div class="xt-body">`;
+  if(X.full){ const tot=X.queue.reduce((s,k)=>s+X.sec[k].res.pts,0);
+    h += `<div class="xt-score"><div class="xt-big"><b>${tot}</b><span>/ 75 points</span></div><div><h2>Written exam</h2><p>${tot>=45?"On track! With a good speaking test (25 points) you would pass.":"To pass you need 60 of 100 points in total, so aim for at least 45 here, plus speaking."}</p>
+      <div class="xt-meter"><span style="width:${Math.round(tot/75*100)}%"></span><i style="left:60%"></i></div><div class="xt-teile">${X.queue.map(k=>`<span>${XSK[k].de}: <b>${X.sec[k].res.pts} / 25</b></span>`).join("")}</div></div></div>
+      ${X.queue.map(k=>`<details class="notes xt-sec"${k==="s"?" open":""}><summary>${XSK[k].de}: review</summary>${xSecResult(k)}</details>`).join("")}`;
+  } else h += xSecResult(X.k);
+  return h + `<div class="row"><button class="btn" data-xstart="${again}">Take it again</button><button class="btn ghost" data-xt="lib">Back to tests</button></div></div>`;
+}
+
+/* ---- events ---- */
+function xUpdQ(no){
+  const C=xC(), el=$("xq-"+no), q=C.items.find(x=>x.no===+no);
+  if(el) el.outerHTML = xQ(q);
+  $("xtPal").innerHTML = xPal();
+  document.querySelectorAll(".xt-parts button").forEach((b,i)=>{ const qs=C.items.filter(x=>x.t===i+1); b.querySelector("small").textContent=`${qs.filter(x=>C.ans[x.no]!=null).length} of ${qs.length}`; });
+}
+function xGoPart(p, target){
+  const C=xC(); C.part=p; renderXTest();
+  const el = target && $("xq-"+target);
+  if(el) el.scrollIntoView({block:"center"}); else window.scrollTo(0,0);
+}
+$("xtest").addEventListener("click",e=>{
+  if(!X) return;
+  const s=e.target.closest("[data-xstart]"); if(s){ const [n,w]=s.dataset.xstart.split(":"); xStart(+n,w); window.scrollTo(0,0); return; }
+  const tk=e.target.closest("[data-xtick]"); if(tk){ const C=X.sec.s; C.ticks[+tk.dataset.xtick]=tk.checked; C.res=xScore("s"); if(!X.full) xSaveBest(`${X.n}:s`, C.res); else xSaveBest(`${X.n}:full`, {pts:X.queue.reduce((a,k)=>a+X.sec[k].res.pts,0)}); const y=scrollY; renderXTest(); window.scrollTo(0,y); return; }
+  const b=e.target.closest("button"); if(!b) return;
+  const C=xC(), d=b.dataset;
+  if(d.xa){ if(X.mode==="practice" && C.ans[d.xa]!=null) return; C.ans[d.xa]=d.v; xUpdQ(d.xa); return; }
+  if(d.xflag){ C.flags[d.xflag]=!C.flags[d.xflag]; xUpdQ(d.xflag); return; }
+  if(d.xplay){ const q=C.items.find(x=>x.no===+d.xplay), lim = X.mode==="exam" ? (q.t===2?1:2) : 0, used=C.plays[q.no]||0;
+    if(lim && used>=lim) return; C.plays[q.no]=used+1; say(q.it.s.join(" "), b);
+    const sm=b.parentElement.querySelector("small"); if(lim){ sm.textContent=`${lim-used-1} of ${lim} play${lim>1?"s":""} left`; if(used+1>=lim) setTimeout(()=>{ b.disabled=true; b.querySelector("span").textContent="Played"; }, 300); }
+    return; }
+  if(d.xpart){ xGoPart(+d.xpart); return; }
+  if(d.xgo){ const g=d.xgo; if(X.k==="s"){ xGoPart(g==="mail"?2:1, g); } else { const q=C.items.find(x=>x.no===+g); xGoPart(q.t, g); } return; }
+  if(d.xshow2){ C.shown[d.xshow2]=true; const y=scrollY; renderXTest(); window.scrollTo(0,y); return; }
+  if(d.xsay2){ say(d.xsay2, b); return; }
+  const a=d.xt;
+  if(a==="next") xGoPart(C.part+1);
+  else if(a==="prev") xGoPart(C.part-1);
+  else if(a==="submit"){ if(X.k==="p") xSubmit(); else { X.modal="submit"; renderXTest(); } }
+  else if(a==="exit"){ X.modal="exit"; renderXTest(); }
+  else if(a==="close"){ X.modal=null; renderXTest(); }
+  else if(a==="dosubmit") xSubmit();
+  else if(a==="nextsec"){ X.qi++; xBegin(); renderXTest(); window.scrollTo(0,0); }
+  else if(a==="leave"){ X.modal=null; show("xtests"); }
+  else if(a==="lib") show("xtests");
+});
+$("xtest").addEventListener("input",e=>{
+  const C=xC(); if(!C) return;
+  if(e.target.dataset.xform!=null){ C.form[e.target.dataset.xform]=e.target.value; $("xtPal").innerHTML=xPal(); }
+  if(e.target.hasAttribute("data-xmail")){ C.mail=e.target.value; const n=(C.mail.match(/[A-Za-zÄÖÜäöüß]+/g)||[]).length; $("xtWc").textContent=`${n} words · aim for about 30`; $("xtPal").innerHTML=xPal(); }
+});
+
 /* ===================== navigation ===================== */
 const MODULES=[
   {id:"nouns", name:"Nouns & words", desc:`${WORDS.length} words · der, die, das`, tabs:[["setup","Quiz"],["rules","Rules"],["nteach","Teacher"],["list","Word list"]], home:"setup"},
   {id:"verbs", name:"Verbs", desc:`${VERBS.length} verbs · forms & Perfekt`, tabs:[["vlearn","Learn"],["vteach","Teacher"],["vsetup","Quiz"],["vlist","Verb list"]], home:"vlearn"},
   {id:"pron", name:"Pronouns", desc:"ich, mich, mir, mein …", tabs:[["plearn","Learn"],["pteach","Teacher"],["psetup","Quiz"]], home:"plearn"},
   {id:"adj", name:"Adjectives", desc:`${ADJ.length} words · gut, besser …`, tabs:[["alearn","Learn"],["ateach","Teacher"],["asetup","Quiz"],["alist","Word list"]], home:"alearn"},
-  {id:"exam", name:"A1 exam", desc:"format, practice, mock test", tabs:[["xinfo","Overview"],["xhoren","Hören"],["xlesen","Lesen"],["xschreiben","Schreiben"],["xsprechen","Sprechen"]], home:"xinfo"}
+  {id:"exam", name:"A1 exam", desc:"format, practice, mock test", tabs:[["xtests","Tests"],["xinfo","About the exam"],["xhoren","Hören"],["xlesen","Lesen"],["xschreiben","Schreiben"],["xsprechen","Sprechen"]], home:"xtests"}
 ];
-const VIEWS=["setup","rules","list","nteach","vlearn","vteach","plearn","pteach","psetup","alearn","ateach","asetup","alist","xinfo","xhoren","xlesen","xschreiben","xsprechen","vsetup","vlist","quiz","results"];
-const VIEW_MOD={setup:"nouns",rules:"nouns",list:"nouns",nteach:"nouns",plearn:"pron",pteach:"pron",psetup:"pron",vlearn:"verbs",vteach:"verbs",vsetup:"verbs",vlist:"verbs",alearn:"adj",ateach:"adj",asetup:"adj",alist:"adj",xinfo:"exam",xhoren:"exam",xlesen:"exam",xschreiben:"exam",xsprechen:"exam"};
-let curMod="nouns"; const lastView={nouns:"setup",verbs:"vlearn",pron:"plearn",adj:"alearn",exam:"xinfo"};
+const VIEWS=["setup","rules","list","nteach","vlearn","vteach","plearn","pteach","psetup","alearn","ateach","asetup","alist","xtests","xtest","xinfo","xhoren","xlesen","xschreiben","xsprechen","vsetup","vlist","quiz","results"];
+const VIEW_MOD={setup:"nouns",rules:"nouns",list:"nouns",nteach:"nouns",plearn:"pron",pteach:"pron",psetup:"pron",vlearn:"verbs",vteach:"verbs",vsetup:"verbs",vlist:"verbs",alearn:"adj",ateach:"adj",asetup:"adj",alist:"adj",xtests:"exam",xtest:"exam",xinfo:"exam",xhoren:"exam",xlesen:"exam",xschreiben:"exam",xsprechen:"exam"};
+let curMod="nouns"; const lastView={nouns:"setup",verbs:"vlearn",pron:"plearn",adj:"alearn",exam:"xtests"};
 function show(id){
+  if(id==="xtest" && !X) id="xtests";
+  document.body.classList.toggle("xfocus", id==="xtest");
   curMod = (id==="quiz"||id==="results") ? quizMod : VIEW_MOD[id];
   lastView[curMod]=id;
   if(id==="rules") renderRules(); if(id==="list") renderList(); if(id==="vlearn") renderVLearn(); if(id==="vlist") renderVList();
   if(id==="vteach"||id==="nteach"||id==="pteach"||id==="ateach") openTeach(id); else stopLecture();
   if(id==="plearn") renderPLearn(); if(id==="psetup") renderPHint();
   if(id==="alearn") renderALearn(); if(id==="asetup") renderAHint(); if(id==="alist") renderAList();
+  if(id==="xtests") renderXLib(); if(id==="xtest") renderXTest();
   if(id==="xinfo") renderXInfo(); if(id==="xhoren") renderXHoren(); if(id==="xlesen") renderXLesen();
   if(id==="xschreiben" && !$("xschreiben").innerHTML) renderXSchreiben(); if(id==="xsprechen" && !$("xsprechen").innerHTML) renderXSprechen();
   if(id==="vsetup") renderVHint(); if(id==="setup") renderCats();
